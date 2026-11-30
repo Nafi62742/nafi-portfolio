@@ -46,17 +46,8 @@ export class PortfolioService {
         skills: ['MySQL', 'PostgreSQL', 'DynamoDB', 'Firebase RTDB', 'NoSQL', 'PL/SQL', 'SQL']
       },
       {
-<<<<<<< HEAD
-        key: 'cat_cloud', icon: 'fa-cloud',
-        skills: ['AWS EC2', 'AWS S3', 'AWS Lambda', 'SQS', 'SNS', 'Route53', 'Microsoft Fabric', 'Docker', 'CI/CD']
-      },
-      {
-        key: 'cat_tools', icon: 'fa-screwdriver-wrench',
-        skills: ['Git', 'GitHub', 'Postman', 'Power Automate', 'Jira', 'VS Code', 'Tableau', 'Power BI']
-=======
         key: 'cat_tools', icon: 'fa-screwdriver-wrench',
         skills: ['PyTorch', 'YOLOv8', 'Claude', 'GitHub Copilot', 'Cursor', 'Git', 'GitHub', 'Postman', 'Jira', 'VS Code', 'Tableau', 'Power BI']
->>>>>>> live
       }
     ];
   }
