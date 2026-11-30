@@ -1,0 +1,37 @@
+To: israat@dal.ca
+Subject: Prospective PhD/MSc Student – PINet Lab (Programmable Data-Driven Systems & Applied ML) – Nafi Ahmed [IEEE Published]
+University: Dalhousie University
+Lab: Programmable and Intelligent Networking (PINet) Lab
+Project: Programmable Data-Driven Systems
+Status: Draft
+
+---
+
+Dear Dr. Israat Haque,
+
+I am Nafi Ahmed from Bangladesh, and I am writing to express my keen interest in pursuing a PhD (or research-based MSc) under your supervision in the Programmable and Intelligent Networking (PINet) Lab at Dalhousie University. I am particularly excited to contribute to your research in Programmable Data-Driven Systems, combining AI/ML with reliable, high-performance networked systems.
+
+I earned my B.Sc. in Computer Science and Engineering from Ahsanullah University of Science and Technology (AUST), Bangladesh, on 13 June 2023 (Second Class Upper Division, CGPA: 3.208/4.0) and hold an IELTS Academic score of 7.0 overall. Currently, I work as a Software Developer at XORGeek with over 3 years of industry experience.
+
+My research interests align closely with PINet Lab’s focus on applying machine learning, real-time telemetry, and data-driven architectures to solve reliability and anomaly-detection challenges across cloud, edge, and IoT systems. While my background is in distributed cloud pipelines and applied ML, I am eager to expand into programmable data planes (such as P4 and SDN) under your mentorship.
+
+Academic and Research Background
+My research began with my thesis publication, “Traditional Bengali Food Classification and Calorie Measurement Using Machine Learning” (JSTR, 2025), which built an ML pipeline for multi-class recognition and quantitative estimation on noisy real-world inputs.
+
+Building on this, I co-authored “A Deep Learning Approach to Analyze the Relationship Between Gender, Height, Weight, and Basal Metabolic Rate from Face Images” (IEEE, 2025) using CNNs for multi-parameter prediction, and “Drought Forecast Using Traditional and Custom Models for Dhaka, Bangladesh” (Research in Ecology, 2025) using hybrid time-series and ML models on large historical datasets.
+
+Industry Experience
+At XORGeek, I have served as a core engineer architecting and deploying 6 production platforms across web, mobile, and AWS cloud infrastructure, including:
+
+- RunMate Club (Real-Time Telemetry & Anomaly Detection): Engineered a cross-platform tracking system featuring resilient background telemetry, sub-second live streaming via Firebase RTDB, and a 3-layer anti-cheat engine analyzing spatio-temporal streams for real-time anomaly detection.
+- Cloud Data Pipelines & Enterprise Systems (Pet Auction, Koyama Shokai & Ginsen): Built high-throughput REST APIs, JSON ingestion pipelines, and optimized SQL/NoSQL architectures (PostgreSQL, MySQL, AWS DynamoDB, Lambda, S3, SQS, Route53) with 4-tier RBAC.
+
+These experiences give me a solid foundation in applied ML, real-time telemetry, and scalable cloud systems for PINet Lab’s research.
+
+I have attached my CV, academic transcript, and published papers for your reference. Please let me know if you need any additional details. Thank you for your time and consideration.
+
+Best regards,
+Nafi Ahmed
+Dhaka, Bangladesh
+Email: nafiahmed318@gmail.com | Phone: +8801760887297
+Portfolio: https://nafi-ahmed.vercel.app

@@ -26,28 +26,37 @@ export class PortfolioService {
   public getSkillCategories(): Array<SkillCategory> {
     return [
       {
+        key: 'cat_cloud', icon: 'fa-cloud',
+        skills: ['AWS EC2', 'AWS S3', 'AWS Lambda', 'AWS CodeBuild', 'CloudFront', 'API Gateway', 'SQS', 'SNS', 'Route53', 'Docker', 'CI/CD']
+      },
+      {
+        key: 'cat_backend', icon: 'fa-server',
+        skills: ['Node.js', 'Python', 'REST APIs', 'SSLCommerz / Payments', 'PHP', 'Laravel']
+      },
+      {
         key: 'cat_mobile', icon: 'fa-mobile-screen',
         skills: ['Flutter', 'Dart', 'Firebase', 'Android Dev', 'iOS Dev', 'FlutterFlow']
       },
       {
         key: 'cat_frontend', icon: 'fa-layer-group',
-        skills: ['Angular', 'RxJS', 'TypeScript', 'SCSS/SASS', 'HTML5']
-      },
-      {
-        key: 'cat_backend', icon: 'fa-server',
-        skills: ['Laravel', 'PHP', 'Node.js', 'REST APIs', 'Python']
+        skills: ['Angular', 'RxJS', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'SCSS/SASS', 'HTML5']
       },
       {
         key: 'cat_database', icon: 'fa-database',
         skills: ['MySQL', 'PostgreSQL', 'DynamoDB', 'Firebase RTDB', 'NoSQL', 'PL/SQL', 'SQL']
       },
       {
+<<<<<<< HEAD
         key: 'cat_cloud', icon: 'fa-cloud',
         skills: ['AWS EC2', 'AWS S3', 'AWS Lambda', 'SQS', 'SNS', 'Route53', 'Microsoft Fabric', 'Docker', 'CI/CD']
       },
       {
         key: 'cat_tools', icon: 'fa-screwdriver-wrench',
         skills: ['Git', 'GitHub', 'Postman', 'Power Automate', 'Jira', 'VS Code', 'Tableau', 'Power BI']
+=======
+        key: 'cat_tools', icon: 'fa-screwdriver-wrench',
+        skills: ['PyTorch', 'YOLOv8', 'Claude', 'GitHub Copilot', 'Cursor', 'Git', 'GitHub', 'Postman', 'Jira', 'VS Code', 'Tableau', 'Power BI']
+>>>>>>> live
       }
     ];
   }
@@ -59,36 +68,6 @@ export class PortfolioService {
    */
   public getExperiences(): Array<Experience> {
     return [
-      {
-        company:    'Software & Application Development',
-        location:   'Dhaka, Bangladesh',
-        role:       'Software Developer (Project-Based)',
-        type:       'contract',
-        startDate:  'Jan 2021',
-        endDate:    'May 2023',
-        icon:       'fa-laptop-code',
-        bullets: [
-          'Delivered commercial web applications and cross-platform mobile apps with Flutter, JavaScript, and TypeScript for diverse client requirements.',
-          'Designed relational database schemas in MySQL and PostgreSQL, architected RESTful API endpoints, and integrated secure payment & auth gateways.',
-          'Optimized database queries, streamlined client-server data flows, and engineered reusable, responsive UI component libraries.'
-        ],
-        tech: ['Flutter', 'Dart', 'JavaScript', 'TypeScript', 'MySQL', 'PostgreSQL', 'PHP', 'Laravel', 'REST APIs', 'Git']
-      },
-      {
-        company:    'XORGeek',
-        location:   'Dhaka, Bangladesh',
-        role:       'Software Development Intern',
-        type:       'internship',
-        startDate:  'Jun 2023',
-        endDate:    'Jul 2023',
-        icon:       'fa-graduation-cap',
-        bullets: [
-          'Developed modular mobile UI components and state-managed screens using Flutter and Dart under senior engineering mentorship.',
-          'Assisted in designing normalized MySQL database schemas, indexing strategies, and structuring RESTful API integration points.',
-          'Participated in agile sprints, code reviews, and hands-on mobile-to-backend application architecture workflows.'
-        ],
-        tech: ['Flutter', 'Dart', 'Laravel', 'PHP', 'MySQL', 'REST APIs']
-      },
       {
         company:    'XORGeek',
         location:   'Dhaka, Bangladesh',
@@ -105,6 +84,21 @@ export class PortfolioService {
           'Implemented strict 4-tier Role-Based Access Control (RBAC) with custom Angular route guards, action-level permission matrices, and automated PDF export pipelines.'
         ],
         tech: ['Angular', 'TypeScript', 'Flutter', 'Dart', 'AWS (Lambda, S3, DynamoDB)', 'Firebase', 'Laravel', 'MySQL', 'RxJS', 'REST APIs']
+      },
+      {
+        company:    'XORGeek',
+        location:   'Dhaka, Bangladesh',
+        role:       'Software Development Intern',
+        type:       'internship',
+        startDate:  'Jun 2023',
+        endDate:    'Jul 2023',
+        icon:       'fa-graduation-cap',
+        bullets: [
+          'Developed modular mobile UI components and state-managed screens using Flutter and Dart under senior engineering mentorship.',
+          'Assisted in designing normalized MySQL database schemas, indexing strategies, and structuring RESTful API integration points.',
+          'Participated in agile sprints, code reviews, and hands-on mobile-to-backend application architecture workflows.'
+        ],
+        tech: ['Flutter', 'Dart', 'Laravel', 'PHP', 'MySQL', 'REST APIs']
       }
     ];
   }
@@ -201,6 +195,25 @@ export class PortfolioService {
         appstore:        'https://apps.apple.com/jp/app/%E3%82%B0%E3%83%A9%E3%83%A0%E6%9F%93%E8%89%B2%E3%82%A2%E3%83%88%E3%83%A9%E3%82%B9/id1454593922',
         screenshots:     getProjectScreenshots('gramstain'),
         shortRole:       'Bacteria Microscopic Atlas'
+      },
+      {
+        name:            'MELO',
+        description:     'A light-luxury jewelry e-commerce storefront and ERP admin suite with Supabase PostgreSQL sync, bKash TrxID checkout, and landed-cost profit analytics.',
+        longDescription: 'MELO is a full-stack bilingual (English & Bengali) light-luxury jewelry e-commerce platform and business operations console tailored for Bangladesh. The customer storefront features curated collections of hypoallergenic French-style ear clips, 316L stainless steel rings, and bracelets with instant category filtering, search, wishlist, shopping bag, Cash-on-Delivery (COD), and bKash TrxID verification, plus live order tracking. Behind the storefront, the MELO Business & Store Administration console connects live to Supabase (PostgreSQL) and provides end-to-end inventory and financial management: diff-only CSV import/export, manual WhatsApp/Facebook order entry, RMB (¥) to BDT (৳) landed-cost and net-profit-per-piece calculations, one-click stock and sold-out controls, dynamic bKash collection number updates, and homepage hero customization.',
+        highlights:      'Engineered a bilingual e-commerce storefront and Supabase-backed ERP admin dashboard featuring diff-only CSV inventory sync, RMB-to-BDT landed cost & profit margin analytics, and bKash/COD order workflows.',
+        tech:            ['TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Vercel'],
+        icon:            'fa-gem',
+        color:           '#d97706',
+        category:        'personal',
+        type:            'E-Commerce & Admin ERP',
+        link:            'https://melo-bd.vercel.app/',
+        github:          'https://github.com/Nafi62742/melo',
+        screenshots:     getProjectScreenshots('melo'),
+        additionalLinks: [
+          { label: 'Live Storefront', url: 'https://melo-bd.vercel.app/',        icon: 'fa-store' },
+          { label: 'GitHub Repo',     url: 'https://github.com/Nafi62742/melo', icon: 'fa-github' }
+        ],
+        shortRole:       'Full-Stack E-Commerce & Admin ERP'
       },
       {
         name:            'Nearest Area Finder',
@@ -378,7 +391,7 @@ export class PortfolioService {
       },
       {
         title:           'A Deep Learning Approach to Analyze the Relationship Between Gender, Height, Weight, and Basal Metabolic Rate from Face Images',
-        venue:           '2024 IEEE International Conference on Power, Electrical, Electronics and Industrial Applications (PEEIACON) — Rajshahi, Bangladesh, 12–13 September 2024',
+        venue:           '2024 IEEE International Conference on Power, Electrical, Electronics and Industrial Applications (PEEIACON) — Rajshahi, Bangladesh',
         year:            '2024',
         authors:         'Shykul Islam Siam, S. A. H. Chowdhury, Nafi Ahmed & Swapneel Biswas',
         icon:            'fa-microchip',
@@ -428,24 +441,6 @@ export class PortfolioService {
         gpa:         'CGPA: 3.208 / 4.00',
         icon:        'fa-university',
         coursework:  ['Data Structures & Algorithms', 'OOP', 'Database Systems', 'Operating Systems', 'Computer Networks', 'Software Engineering', 'API Development']
-      },
-      {
-        institution: 'Dhaka City College',
-        location:    'Dhaka, Bangladesh',
-        degree:      'Higher Secondary Certificate (HSC) — Science',
-        period:      '2017 – 2018',
-        gpa:         'GPA: 4.88 / 5.00',
-        icon:        'fa-school',
-        coursework:  []
-      },
-      {
-        institution: 'Monipur High School and College',
-        location:    'Dhaka, Bangladesh',
-        degree:      'Secondary School Certificate (SSC) — Science',
-        period:      '2010 – 2016',
-        gpa:         'GPA: 5.00 / 5.00',
-        icon:        'fa-school-flag',
-        coursework:  []
       }
     ];
   }

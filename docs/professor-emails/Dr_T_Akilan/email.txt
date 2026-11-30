@@ -1,0 +1,38 @@
+To: takilan@lakeheadu.ca
+University: Lakehead University
+Lab: Vision Intelligence and Data Laboratory (VIDLab)
+Status: Sent
+
+---
+
+Dear Dr. T. Akilan, P.Eng.,
+
+I am Nafi Ahmed from Bangladesh, and I am writing to express my keen interest in pursuing a PhD under your supervision in the Vision Intelligence and Data Laboratory (VIDLab) at Lakehead University. I am particularly excited about the opportunity to contribute to your research in Computer Vision, Deep Learning, and Vision-Based Intelligent Systems, especially in areas such as object detection, self-supervised visual representation learning, and multimodal deep learning.
+
+I graduated with a Bachelor of Science in Computer Science and Engineering from Ahsanullah University of Science and Technology (AUST), Bangladesh, on 13 June 2023. I graduated with Second Class Upper Division honors, with a CGPA of 3.208/4.0. Currently, I am working as a Software Developer at XORGeek, where I have gained more than 3 years of industry experience.
+
+My research interests align closely with the focus of your lab, particularly the integration of deep learning, computer vision, and scalable data analytics into intelligent real-world systems. I am deeply inspired by VIDLab’s focus on building practical, efficient machine learning solutions for real-world computer vision challenges. My academic and professional background has equipped me with the computational foundations and hands-on deep learning skills to contribute meaningfully to cutting-edge research in these areas.
+
+Academic and Research Background
+My academic journey began with my thesis publication titled “Traditional Bengali Food Classification and Calorie Measurement Using Machine Learning,” published in the Journal of Scientific and Technological Research (JSTR, 2025). This work addresses the challenge of automated dietary assessment by developing a machine learning and computer vision pipeline for multi-class visual recognition of traditional Bengali dishes and accurate calorie estimation across varied lighting and presentation conditions.
+
+Building on this foundation, I co-authored “A Deep Learning Approach to Analyze the Relationship Between Gender, Height, Weight, and Basal Metabolic Rate from Face Images,” published by IEEE (2025), where we leveraged convolutional neural networks to extract facial features and non-invasively predict biometric and metabolic parameters. Additionally, I co-authored “Drought Forecast Using Traditional and Custom Models for Dhaka, Bangladesh,” published in Research in Ecology (2025), showcasing my ability to apply machine learning and custom predictive modeling across diverse visual, biometric, and environmental datasets.
+
+Industry Experience
+At XORGeek, I have served as a core engineer architecting and deploying 6 commercial production platforms across web, mobile, and AWS cloud infrastructure, including:
+
+- RunMate Club (Real-Time GPS Telemetry & Anti-Cheat Engine): Engineered a cross-platform marathon tracking ecosystem featuring resilient background GPS data collection, sub-second live race telemetry via Firebase RTDB, and a 3-layer algorithmic anti-cheat engine that analyzes spatio-temporal movement data to detect anomalies in real time.
+- Enterprise Data Pipelines & Cloud Systems (Pet Auction, Koyama Shokai & Ginsen): Designed high-throughput REST APIs, dynamic JSON data ingestion pipelines, and optimized SQL/NoSQL database architectures (PostgreSQL, MySQL, AWS DynamoDB, Lambda, S3, SQS) to process real-time bidding streams and healthcare logistics workflows with 4-tier Role-Based Access Control (RBAC).
+
+These experiences have provided me with a foundation in applied machine learning, large-scale data pipelines, cloud architecture, and real-world problem-solving, making me well-prepared to tackle research challenges in VIDLab.
+
+I am eager to join your research group and contribute to advancing computer vision, deep learning, and data intelligence systems while expanding my expertise under your guidance. I have attached my CV, academic transcript, and my published research papers for your reference. Please let me know if there are additional documents or details required.
+
+Thank you for considering my application. I look forward to the opportunity to contribute to your lab’s groundbreaking research and grow under your mentorship.
+
+Best regards,
+Nafi Ahmed
+Dhaka, Bangladesh
+Email: nafiahmed318@gmail.com | Phone: +8801760887297
+Portfolio: https://nafi-ahmed.vercel.app
+

@@ -18,9 +18,16 @@
           <button
             [id]="'nav-' + link.id"
             class="nav-link-btn"
+            [class.nav-link-highlight]="link.highlight"
             [class.active]="isLinkActive(link.id)"
             (click)="navigate(link.id)">
-            {{ t.t(link.key) }}
+            @if (link.highlight) {
+              <i class="fa-solid fa-flask-vial nav-highlight-icon"></i>
+            }
+            <span>{{ t.t(link.key) }}</span>
+            @if (link.badge) {
+              <span class="nav-count-badge">{{ link.badge }}</span>
+            }
           </button>
         </li>
       }
@@ -37,7 +44,7 @@
       </button>
 
       <a
-        href="assets/docs/Nafi_Ahmed_Resume.pdf"
+        href="assets/PDF/Nafi_Ahmed_Resume.pdf"
         target="_blank"
         class="hidden lg:inline-flex btn-primary !py-2 !px-4 !text-xs"
         id="btn-nav-resume"
@@ -45,14 +52,6 @@
         <i class="fa-solid fa-download"></i>
         {{ t.t("nav.resume") }}
       </a>
-      <div class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wider uppercase status-badge">
-        <span class="relative flex h-1.5 w-1.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 status-badge-dot-ping"></span>
-          <span class="relative inline-flex rounded-full h-1.5 w-1.5 status-badge-dot"></span>
-        </span>
-        <span class="hidden lg:inline">Available for new opportunities</span>
-        <span class="inline lg:hidden">Available</span>
-      </div>
 
       <!-- Hamburger -->
       <button
@@ -83,16 +82,23 @@
         <li>
           <button
             class="mobile-link-btn"
+            [class.mobile-link-highlight]="link.highlight"
             [class.active]="isLinkActive(link.id)"
             [style.animation-delay]="i * 60 + 'ms'"
             (click)="navigate(link.id)">
-            {{ t.t(link.key) }}
+            @if (link.highlight) {
+              <i class="fa-solid fa-flask-vial nav-highlight-icon mr-2"></i>
+            }
+            <span>{{ t.t(link.key) }}</span>
+            @if (link.badge) {
+              <span class="nav-count-badge ml-2">{{ link.badge }}</span>
+            }
           </button>
         </li>
       }
       <li class="mobile-resume-container">
         <a
-          href="assets/docs/Nafi_Ahmed_Resume.pdf"
+          href="assets/PDF/Nafi_Ahmed_Resume.pdf"
           target="_blank"
           class="btn-primary w-full justify-center !py-3 !text-sm flex items-center gap-2"
           download>
