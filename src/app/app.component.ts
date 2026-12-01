@@ -1,5 +1,5 @@
 
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs/operators';
 
@@ -25,7 +25,7 @@ import { StarfieldComponent } from '@shared-components/starfield/starfield.compo
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly themeService = inject(ThemeService);
   private readonly scrollService = inject(ScrollService);
@@ -35,6 +35,12 @@ export class AppComponent implements OnInit {
    * When true, portfolio navbar and footer are hidden in favor of workstation's dedicated layout.
    */
   public readonly isWorkstation = signal<boolean>(false);
+
+  /** Normalized page reading progress in [0, 1] for the top scroll bar. */
+  public readonly scrollProgress = signal<number>(0);
+
+  private scrollListener: (() => void) | null = null;
+  private scrollTicking: boolean = false;
 
   constructor() {
     this.updateWorkstationState(this.router.url);
@@ -51,6 +57,25 @@ export class AppComponent implements OnInit {
   public ngOnInit(): void {
     this.themeService.init();
     this.scrollService.init();
+
+    this.scrollListener = () => {
+      if (!this.scrollTicking) {
+        this.scrollTicking = true;
+        window.requestAnimationFrame(() => {
+          this.scrollTicking = false;
+          const scrollTop: number = window.scrollY || document.documentElement.scrollTop || 0;
+          const maxScroll: number = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          this.scrollProgress.set(Math.min(1, Math.max(0, scrollTop / maxScroll)));
+        });
+      }
+    };
+    window.addEventListener('scroll', this.scrollListener, { passive: true });
+  }
+
+  public ngOnDestroy(): void {
+    if (this.scrollListener) {
+      window.removeEventListener('scroll', this.scrollListener);
+    }
   }
 
   /**

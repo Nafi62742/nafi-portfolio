@@ -62,6 +62,7 @@ export interface Publication {
   keywords?:       string[];
   doi?:            string;
   link?:           string;
+  bibtex?:         string;
 }
 
 export interface Education {

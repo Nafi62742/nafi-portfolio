@@ -27,7 +27,7 @@ export class PortfolioService {
     return [
       {
         key: 'cat_cloud', icon: 'fa-cloud',
-        skills: ['AWS EC2', 'AWS S3', 'AWS Lambda', 'AWS CodeBuild', 'CloudFront', 'API Gateway', 'SQS', 'SNS', 'Route53', 'Docker', 'CI/CD']
+        skills: ['AWS EC2', 'AWS S3', 'AWS Lambda', 'AWS CodeBuild', 'CloudFront', 'API Gateway', 'SQS', 'SNS', 'Route53', 'Microsoft Fabric', 'Docker', 'CI/CD']
       },
       {
         key: 'cat_backend', icon: 'fa-server',
@@ -46,17 +46,8 @@ export class PortfolioService {
         skills: ['MySQL', 'PostgreSQL', 'DynamoDB', 'Firebase RTDB', 'NoSQL', 'PL/SQL', 'SQL']
       },
       {
-<<<<<<< HEAD
-        key: 'cat_cloud', icon: 'fa-cloud',
-        skills: ['AWS EC2', 'AWS S3', 'AWS Lambda', 'SQS', 'SNS', 'Route53', 'Microsoft Fabric', 'Docker', 'CI/CD']
-      },
-      {
         key: 'cat_tools', icon: 'fa-screwdriver-wrench',
-        skills: ['Git', 'GitHub', 'Postman', 'Power Automate', 'Jira', 'VS Code', 'Tableau', 'Power BI']
-=======
-        key: 'cat_tools', icon: 'fa-screwdriver-wrench',
-        skills: ['PyTorch', 'YOLOv8', 'Claude', 'GitHub Copilot', 'Cursor', 'Git', 'GitHub', 'Postman', 'Jira', 'VS Code', 'Tableau', 'Power BI']
->>>>>>> live
+        skills: ['PyTorch', 'YOLOv8', 'Claude', 'GitHub Copilot', 'Cursor', 'Power Automate', 'Git', 'GitHub', 'Postman', 'Jira', 'VS Code', 'Tableau', 'Power BI']
       }
     ];
   }
@@ -387,7 +378,8 @@ export class PortfolioService {
         abstract:        'Applies machine learning techniques including image segmentation and object detection to classify traditional Bengali dishes and automatically estimate calorie values from visual food inputs.',
         longDescription: 'This research addresses the challenge of automated nutritional analysis for traditional Bengali cuisine — a domain largely overlooked by existing food recognition datasets. The study applies machine learning techniques including object detection and image segmentation to classify traditional Bengali dishes from image inputs. Once classified, the system estimates caloric content using dietary reference data. The work evaluates multiple classification architectures and compares their performance on a custom Bengali food dataset. The resulting pipeline demonstrates strong potential for integration into mobile dietary tracking applications, supporting health-conscious users in culturally specific food environments. This contributes a reproducible, scalable framework for food classification in under-represented culinary traditions.',
         keywords:        ['Machine Learning', 'Bengali Cuisine Classification', 'Content Measurement', 'Object Detection', 'Image Segmentation', 'Dietary Assessment', 'Traditional Bengali Dishes'],
-        link:            'https://doi.org/10.59738/jstr.v6i1.24(103-113).xatj1460'
+        link:            'https://doi.org/10.59738/jstr.v6i1.24(103-113).xatj1460',
+        bibtex:          '@article{biswas2024bengali,\n  author  = {Biswas, Swapneel and Ahmed, Nafi and Siam, Shykul Islam},\n  title   = {Traditional Bengali Food Classification and Calorie Measurement Using Machine Learning},\n  journal = {Journal of Scientific and Technological Research (JSTR)},\n  volume  = {6},\n  number  = {1},\n  pages   = {103--113},\n  year    = {2024},\n  doi     = {10.59738/jstr.v6i1.24(103-113).xatj1460}\n}'
       },
       {
         title:           'A Deep Learning Approach to Analyze the Relationship Between Gender, Height, Weight, and Basal Metabolic Rate from Face Images',
@@ -399,7 +391,8 @@ export class PortfolioService {
         abstract:        'Introduces a novel CNN model for facial attribute estimation that predicts gender, height, weight, and Basal Metabolic Rate (BMR) from face images, achieving 98.50% accuracy on the Face-ete dataset.',
         longDescription: 'In response to existing limitations, a novel convolutional neural network (CNN) model tailored for facial attribute estimation is introduced in this study. The methodology encompasses meticulous data preprocessing techniques, including dataset splitting, resizing, cleaning, augmentation, and cropping, to ensure the integrity of the dataset. Through rigorous real-world testing, remarkable accuracy in predicting gender, height, weight, and basal metabolic rate (BMR) from facial photos is demonstrated by our CNN architecture. Notably, unlike conventional approaches where BMR is directly estimated from facial images, three output neurons are employed by our model to simultaneously predict gender, height, and weight, which are subsequently utilized for BMR calculation. A primary contribution is made through the development of a comprehensive methodology that advances the reliability of facial attribute estimation by achieving an outstanding accuracy of 98.50% on our dataset named Face-ete and a commendable accuracy of 88.29% on another dataset. Our model outperforms the second-best model by percentage relative improvement factors of 2.19 and 4.28 in terms of BMR prediction accuracy.',
         keywords:        ['Deep Learning', 'CNN', 'Basal Metabolic Rate', 'BMR', 'Facial Attribute Estimation', 'Gender Prediction', 'Biometrics', 'Computer Vision', 'PEEIACON'],
-        link:            'https://ieeexplore.ieee.org/document/10800058'
+        link:            'https://ieeexplore.ieee.org/document/10800058',
+        bibtex:          '@inproceedings{siam2024bmr,\n  author    = {Siam, Shykul Islam and Chowdhury, S. A. H. and Ahmed, Nafi and Biswas, Swapneel},\n  title     = {A Deep Learning Approach to Analyze the Relationship Between Gender, Height, Weight, and Basal Metabolic Rate from Face Images},\n  booktitle = {2024 IEEE International Conference on Power, Electrical, Electronics and Industrial Applications (PEEIACON)},\n  year      = {2024},\n  url       = {https://ieeexplore.ieee.org/document/10800058}\n}'
       },
       {
         title:           'Drought Forecast Using Traditional and Custom Models for Dhaka, Bangladesh',
@@ -411,7 +404,8 @@ export class PortfolioService {
         abstract:        'Presents a hybrid drought forecasting model combining ARMA, Holt-Winters, ARIMA, and Random Forest for Dhaka Division, Bangladesh, using SPI-based daily precipitation data spanning January 1981 to March 2025.',
         longDescription: 'Water scarcity and climate change are two of the biggest worldwide concerns. Drought is a complicated and often underappreciated phenomenon affecting many facets of human existence. Early drought forecasts are therefore essential for water resource management and strategic planning. This work presents a unique hybrid model combining the Autoregressive Moving Average (ARMA), Holt-Winters Exponential Smoothing, Autoregressive Integrated Moving Average (ARIMA), and Random Forest Regressor. A thorough analysis is performed on daily precipitation data from the Dhaka Division, Bangladesh, spanning January 1981 to March 2025. In contrast to other research that examines only standalone machine learning or conventional statistical models, this study combines both approaches and provides a comparative performance analysis of hybrid models for drought prediction using the Standardized Precipitation Index (SPI). The hybrid Holt-Winters with LSTM model outperforms all other hybrid approaches, with significant improvements in Mean Absolute Error (MAE) and Root Mean Squared Error (RMSE) for SPI daily predictions — underscoring the model\'s superior accuracy for forecasting drought in Bangladesh\'s Dhaka Division.',
         keywords:        ['Drought Forecasting', 'ARIMA', 'Holt-Winters', 'Random Forest', 'LSTM', 'SPI', 'Climate Change', 'Bangladesh', 'Hydrology', 'Precipitation'],
-        link:            'https://doi.org/10.30564/re.v7i5.10103'
+        link:            'https://doi.org/10.30564/re.v7i5.10103',
+        bibtex:          '@article{mridul2025drought,\n  author  = {Mridul, Aunik Hasan and Bose, Tanumoy and Biswas, Swapneel and Ahmed, Nafi and Kabir, S. M. Hasan and Tonney, Nebadeta Nath and Saha, Pooja},\n  title   = {Drought Forecast Using Traditional and Custom Models for Dhaka, Bangladesh},\n  journal = {Research in Ecology},\n  volume  = {7},\n  number  = {5},\n  year    = {2025},\n  month   = {Dec},\n  doi     = {10.30564/re.v7i5.10103}\n}'
       }
     ];
   }

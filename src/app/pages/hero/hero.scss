@@ -193,18 +193,36 @@
     color: #818cf8;
     background: rgba(99, 102, 241, 0.12);
     border: 1px solid rgba(99, 102, 241, 0.25);
+
+    :host-context([data-theme="light"]) & {
+      color: #065f46;
+      background: rgba(4, 120, 87, 0.08);
+      border-color: rgba(4, 120, 87, 0.24);
+    }
   }
 
   &.pill-mobile {
     color: #38bdf8;
     background: rgba(6, 182, 212, 0.12);
     border: 1px solid rgba(6, 182, 212, 0.25);
+
+    :host-context([data-theme="light"]) & {
+      color: #0f766e;
+      background: rgba(15, 118, 110, 0.08);
+      border-color: rgba(15, 118, 110, 0.24);
+    }
   }
 
   &.pill-cloud {
     color: #fb7185;
     background: rgba(244, 63, 94, 0.12);
     border: 1px solid rgba(244, 63, 94, 0.25);
+
+    :host-context([data-theme="light"]) & {
+      color: #1e293b;
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.16);
+    }
   }
 }
 
@@ -281,6 +299,29 @@
       transform: translateX(4px);
     }
   }
+
+  :host-context([data-theme="light"]) & {
+    background: linear-gradient(135deg, rgba(4, 120, 87, 0.07), rgba(5, 150, 105, 0.04));
+    border-color: rgba(4, 120, 87, 0.28);
+
+    .research-icon-badge {
+      background: rgba(4, 120, 87, 0.12);
+      color: #047857;
+    }
+
+    .research-spotlight-text strong {
+      color: #065f46;
+    }
+
+    .research-arrow {
+      color: #047857;
+    }
+
+    &:hover {
+      border-color: #047857;
+      box-shadow: 0 6px 20px rgba(4, 120, 87, 0.16);
+    }
+  }
 }
 
 .hero-ctas {
@@ -346,6 +387,13 @@
     color: #fff;
     border-color: var(--hero-accent);
     box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+
+    :host-context([data-theme="light"]) & {
+      color: #047857;
+      background: rgba(4, 120, 87, 0.08);
+      border-color: #047857;
+      box-shadow: 0 6px 16px rgba(4, 120, 87, 0.18);
+    }
   }
 }
 

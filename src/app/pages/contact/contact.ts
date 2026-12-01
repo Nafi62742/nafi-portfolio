@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
+import { SupabaseService } from '@services/supabase.service';
 import { TranslateService } from '@services/translate.service';
 
 /** Shape of a single contact info row (email, phone, location). */
@@ -69,6 +70,7 @@ export class ContactComponent {
     { icon: 'fa-solid fa-envelope',  label: 'Email',    href: 'https://mail.google.com/mail/?view=cm&fs=1&to=nafiahmed318@gmail.com'     }
   ];
 
+  private readonly supabase = inject(SupabaseService);
   public readonly t = inject(TranslateService);
 
   /**
@@ -89,7 +91,7 @@ export class ContactComponent {
   }
 
   /**
-   * Submits the contact form to the Web3Forms API.
+   * Submits the contact form to Supabase (when configured) and the Web3Forms API.
    * Validates that all fields are filled before sending.
    */
   public onSubmit(): void {
@@ -97,9 +99,20 @@ export class ContactComponent {
       return;
     }
 
+    const senderName: string = this.name;
+    const senderEmail: string = this.email;
+    const senderMessage: string = this.message;
+
     this.sending.set(true);
 
-    fetch('https://api.web3forms.com/submit', {
+    const supabasePromise: Promise<boolean> = this.supabase.submitInquiry({
+      name: senderName,
+      email: senderEmail,
+      topic: 'Portfolio Contact',
+      message: senderMessage
+    });
+
+    const web3Promise: Promise<boolean> = fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -107,28 +120,32 @@ export class ContactComponent {
       },
       body: JSON.stringify({
         access_key: '88142f92-afd8-4eda-8575-a73ed77910be',
-        name: this.name,
-        email: this.email,
-        message: this.message,
+        name: senderName,
+        email: senderEmail,
+        message: senderMessage,
         subject: 'New Message from Portfolio Contact Form'
       })
     })
-    .then((response: Response) => response.json())
-    .then((data: Web3FormsResponse) => {
-      this.sending.set(false);
-      if (data.success) {
-        this.success.set(true);
-        this.name = null;
-        this.email = null;
-        this.message = null;
-        setTimeout(() => this.success.set(false), 5000);
-      } else {
-        console.error('Form submission failed. Please check your Web3Forms access key.');
-      }
-    })
-    .catch((error: Error) => {
-      this.sending.set(false);
-      console.error('Contact form error:', error);
-    });
+      .then((response: Response) => response.json())
+      .then((data: Web3FormsResponse) => Boolean(data.success))
+      .catch(() => false);
+
+    Promise.all([supabasePromise, web3Promise])
+      .then(([savedToSupabase, sentByWeb3]: [boolean, boolean]) => {
+        this.sending.set(false);
+        if (savedToSupabase || sentByWeb3) {
+          this.success.set(true);
+          this.name = null;
+          this.email = null;
+          this.message = null;
+          setTimeout(() => this.success.set(false), 5000);
+        } else {
+          console.error('Form submission failed. Check Supabase / Web3Forms configuration.');
+        }
+      })
+      .catch((error: Error) => {
+        this.sending.set(false);
+        console.error('Contact form error:', error);
+      });
   }
 }

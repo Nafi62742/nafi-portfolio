@@ -1,0 +1,30 @@
+<aside class="scroll-rail" [class.is-visible]="scrollPct() > 2" aria-label="Page scroll journey">
+  <div class="scroll-rail__track-wrap">
+    <!-- Continuous vertical spine with live progress fill -->
+    <div class="scroll-rail__line" aria-hidden="true">
+      <div class="scroll-rail__fill" [style.height.%]="scrollPct()"></div>
+    </div>
+
+    <!-- Clickable section waypoints with expanding tick marks -->
+    <nav class="scroll-rail__nodes" aria-label="Section waypoints">
+      @for (wp of waypoints; track wp.id; let i = $index) {
+        <button
+          type="button"
+          class="scroll-node"
+          [class.is-active]="activeId() === wp.id"
+          [class.is-passed]="i < activeIndex()"
+          [attr.aria-label]="'Jump to ' + wp.label"
+          [attr.aria-current]="activeId() === wp.id ? 'true' : null"
+          (click)="jumpTo(wp.id)">
+          <span class="scroll-node__label">
+            <span class="scroll-node__idx">{{ wp.index }}</span>
+            <span class="scroll-node__name">{{ wp.label }}</span>
+          </span>
+          <span class="scroll-node__tick" aria-hidden="true"></span>
+        </button>
+      }
+    </nav>
+  </div>
+
+  <div class="scroll-rail__pct" aria-hidden="true">{{ scrollPct() }}%</div>
+</aside>

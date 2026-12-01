@@ -61,12 +61,29 @@
       background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(6, 182, 212, 0.22));
       box-shadow: 0 0 16px rgba(6, 182, 212, 0.3);
     }
+
+    :host-context([data-theme="light"]) & {
+      background: linear-gradient(135deg, rgba(4, 120, 87, 0.08), rgba(16, 185, 129, 0.08));
+      border-color: rgba(4, 120, 87, 0.28);
+      color: #065f46;
+
+      &:hover,
+      &.active {
+        border-color: #047857;
+        background: linear-gradient(135deg, rgba(4, 120, 87, 0.14), rgba(16, 185, 129, 0.14));
+        box-shadow: 0 4px 14px rgba(4, 120, 87, 0.16);
+      }
+    }
   }
 }
 
 .nav-highlight-icon {
   font-size: 0.75rem;
   color: #38bdf8;
+
+  :host-context([data-theme="light"]) & {
+    color: #047857;
+  }
 }
 
 .nav-count-badge {
@@ -83,6 +100,12 @@
   color: #38bdf8;
   background: rgba(6, 182, 212, 0.16);
   border: 1px solid rgba(6, 182, 212, 0.35);
+
+  :host-context([data-theme="light"]) & {
+    color: #047857;
+    background: rgba(4, 120, 87, 0.12);
+    border-color: rgba(4, 120, 87, 0.3);
+  }
 }
 
 .actions-group {

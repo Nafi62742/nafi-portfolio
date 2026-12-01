@@ -9,7 +9,7 @@ export type Theme = 'dark' | 'light';
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
-  private readonly _theme = signal<Theme>('dark');
+  private readonly _theme = signal<Theme>('light');
 
   /**
    * Returns the current theme value.
@@ -36,11 +36,11 @@ export class ThemeService {
   }
 
   /**
-   * Initialises the theme from localStorage or defaults to dark mode.
+   * Initialises the theme from localStorage or defaults to light mode.
    */
   public init(): void {
     const saved: Theme | null = localStorage.getItem('portfolio-theme') as Theme | null;
-    const theme: Theme = saved ?? 'dark';
+    const theme: Theme = saved ?? 'light';
     this._theme.set(theme);
     document.documentElement.setAttribute('data-theme', theme);
   }

@@ -103,10 +103,10 @@
       </div>
     </div>
 
-    <!-- Key Metrics Grid -->
+    <!-- Borderless Flutter Telemetry Metrics Ribbon -->
     <div class="metrics-grid reveal delay-2">
       @for (metric of runmateData.metrics; track metric.label) {
-      <div class="metric-card glass-card">
+      <div class="metric-card">
         <div class="metric-icon-box">
           <i class="fa-solid" [ngClass]="metric.icon"></i>
         </div>
@@ -118,7 +118,7 @@
       }
     </div>
 
-    <!-- Spotlight Interactive Showcase Slider -->
+    <!-- Spotlight Interactive Flutter Showcase (Borderless Floating Stage) -->
     <div
       class="showcase-slider-wrapper reveal delay-3"
       (mouseenter)="stopAutoPlay()"
@@ -126,7 +126,7 @@
       (touchstart)="onTouchStart($event)"
       (touchend)="onTouchEnd($event)"
     >
-      <div class="slider-main-display glass-card" [style.--active-color]="currentSlide.accentColor">
+      <div class="slider-main-display" [style.--active-color]="currentSlide.accentColor">
         <!-- Smartphone Mockup Column -->
         <div class="phone-mockup-column">
           <div class="phone-device-frame">
