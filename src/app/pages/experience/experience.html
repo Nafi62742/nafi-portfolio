@@ -1,4 +1,4 @@
-<section class="experience-section">
+<section #experienceRoot class="experience-section" [class.is-in-view]="isInView()">
   <div class="experience-container">
 
     <div class="experience-header reveal">
@@ -9,219 +9,108 @@
       <p class="experience-subtitle">{{ t.t('experience.subtitle') }}</p>
     </div>
 
-    <!-- Career Trajectory Summary Header -->
-    <div class="career-summary-card glass-card reveal">
-      <div class="summary-left">
-        <div class="company-logo-avatar">
-          <i class="fa-solid fa-chart-line"></i>
-        </div>
-        <div class="company-meta-col">
-          <div class="company-title-row">
-            <h3 class="company-name">Career Evolution</h3>
-            <span class="company-location">
-              <i class="fa-solid fa-location-dot"></i>
-              Dhaka, Bangladesh
-            </span>
-          </div>
-          <p class="trajectory-tagline">
-            <span>{{ t.t('experience.internship') }} &#64; XORGeek (2023)</span>
-            <i class="fa-solid fa-arrow-right-long text-accent trajectory-arrow"></i>
-            <span class="text-accent font-semibold">{{ t.t('experience.fulltime') }} Developer &#64; XORGeek ({{ t.t('experience.present') }})</span>
-          </p>
-        </div>
-      </div>
-
-      <div class="summary-right">
-        <div class="total-tenure-badge">
-          <span class="tenure-label">{{ t.t('experience.total_tenure') }}</span>
-          <span class="tenure-value">
-            <i class="fa-regular fa-clock text-accent"></i>
-            Jun 2023 — {{ t.t('experience.present') }}
-            <span class="tenure-duration">({{ getTotalTenure() }})</span>
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Timeline Container (Reverse-Chronological: Present to Past, Grouped by Company) -->
-    <div class="experience-timeline">
+    <!-- Asymmetric Editorial Experience Chapters (Zero Repetition, Zero Heavy Boxes) -->
+    <div class="experience-chapters">
       @for (group of experienceGroups; track group.company; let i = $index; let last = $last) {
-        <div
-          class="timeline-row reveal"
+        <article
+          class="experience-chapter reveal"
           [class.is-current]="group.isCurrent"
-          [class.pb-8]="!last"
-          [class.delay-1]="i === 0"
-          [class.delay-2]="i === 1">
+          [class.is-last]="last">
 
-          <!-- Timeline Marker & Spine Line -->
-          <div class="timeline-marker-col">
-            <div class="timeline-marker-dot" [class.dot-active]="group.isCurrent">
-              @if (group.isCurrent) {
-                <span class="marker-pulse-ring"></span>
-              }
-              <i class="fa-solid marker-icon" [ngClass]="group.icon"></i>
-            </div>
-            @if (!last) {
-              <div class="timeline-line"></div>
-            }
-          </div>
-
-          <!-- Grouped Company Experience Card -->
-          <div class="experience-card glass-card">
-            <!-- Top Accent Gradient Line -->
-            <div class="card-accent-line" [class.accent-live]="group.isCurrent"></div>
-
-            @if (group.roles.length > 1) {
-              <!-- Multi-Role Company Header (e.g., XORGeek) -->
-              <div class="company-group-header">
-                <div class="company-group-identity">
-                  <div class="role-row">
-                    <h3 class="experience-role">{{ group.company }}</h3>
-                    @if (group.isCurrent) {
-                      <span class="status-live-pill">
-                        <span class="live-dot"></span>
-                        {{ t.t('experience.present') }}
-                      </span>
-                    }
-                  </div>
-                  <div class="experience-meta-row">
-                    <span class="meta-item location-name">
-                      <i class="fa-solid fa-location-dot meta-icon text-primary-light"></i>
-                      <span>{{ group.location }}</span>
-                    </span>
-                    <span class="meta-divider">•</span>
-                    <span class="promotion-inline-pill">
-                      <i class="fa-solid fa-bolt-lightning"></i>
-                      <span>Fast-Track Promotion (2 mos)</span>
-                    </span>
-                  </div>
-                </div>
-
-                <div class="date-type-col">
-                  <div class="period-capsule">
-                    <i class="fa-regular fa-calendar-days period-icon"></i>
-                    <span class="experience-period">
-                      {{ group.startDate }} — {{ group.endDate ?? t.t('experience.present') }}
-                    </span>
-                    <span class="duration-tag">
-                      • {{ calculateDuration(group.startDate, group.endDate) }}
-                    </span>
-                  </div>
-                </div>
+          <!-- Left Sticky Meta Column -->
+          <aside class="chapter-meta">
+            <div class="chapter-meta-sticky">
+              <div class="tenure-hero">
+                <span class="tenure-big">
+                  {{ i === 0 ? getAnimatedTotalTenure() : calculateDuration(group.startDate, group.endDate) }}
+                </span>
+                <span class="tenure-dates">
+                  {{ group.startDate }} — {{ group.endDate ?? t.t('experience.present') }}
+                </span>
               </div>
 
-              <!-- Sub-Timeline for Roles within the Company -->
-              <div class="roles-subtimeline">
-                @for (exp of group.roles; track exp.role; let rIdx = $index; let rLast = $last) {
-                  <div class="subrole-item" [class.subrole-spacing]="!rLast">
-                    <div class="subrole-marker-col">
-                      <div class="subrole-dot" [class.subrole-dot-active]="!exp.endDate"></div>
-                      @if (!rLast) {
-                        <div class="subrole-line"></div>
-                      }
-                    </div>
+              <div class="company-identity">
+                <div class="company-name-row">
+                  <span class="company-icon-chip" [class.is-live]="group.isCurrent">
+                    <i class="fa-solid" [ngClass]="group.icon"></i>
+                  </span>
+                  <h3 class="company-heading">{{ group.company }}</h3>
+                  @if (group.isCurrent) {
+                    <span class="status-live-pill">
+                      <span class="live-dot"></span>
+                      {{ t.t('experience.present') }}
+                    </span>
+                  }
+                </div>
 
-                    <div class="subrole-body">
-                      <div class="subrole-header">
-                        <div class="subrole-title-wrap">
-                          <h4 class="subrole-title">{{ exp.role }}</h4>
-                          <span class="experience-badge"
-                            [class.badge-fulltime]="exp.type === 'fulltime'"
-                            [class.badge-internship]="exp.type === 'internship'"
-                            [class.badge-contract]="exp.type === 'contract'">
-                            <i class="fa-solid badge-icon"
-                              [ngClass]="exp.type === 'fulltime' ? 'fa-bolt' : (exp.type === 'internship' ? 'fa-graduation-cap' : 'fa-laptop-code')"></i>
-                            {{ t.t('experience.' + exp.type) }}
-                          </span>
-                        </div>
+                <span class="company-loc">
+                  <i class="fa-solid fa-location-dot"></i>
+                  {{ group.location }}
+                </span>
 
-                        <span class="subrole-period">
-                          {{ exp.startDate }} — {{ exp.endDate ?? t.t('experience.present') }}
-                          <span class="subrole-duration">({{ calculateDuration(exp.startDate, exp.endDate) }})</span>
-                        </span>
-                      </div>
-
-                      <ul class="bullets-list subrole-bullets">
-                        @for (bullet of exp.bullets; track bullet) {
-                          <li class="bullet-item">
-                            <div class="bullet-indicator">
-                              <i class="fa-solid fa-angle-right bullet-chevron"></i>
-                            </div>
-                            <span class="bullet-text">{{ bullet }}</span>
-                          </li>
-                        }
-                      </ul>
-                    </div>
+                @if (group.roles.length > 1) {
+                  <div class="promotion-callout">
+                    <i class="fa-solid fa-bolt-lightning"></i>
+                    <span>Fast-Track Promotion (2 mos)</span>
                   </div>
                 }
               </div>
-            } @else {
-              @if (group.roles[0]; as exp) {
-                <!-- Single-Role Card Header -->
-                <div class="card-header">
-                  <div class="role-company-info">
-                    <div class="role-row">
-                      <h3 class="experience-role">{{ exp.role }}</h3>
+            </div>
+          </aside>
+
+          <!-- Right Scroll-Illuminated Roles Column -->
+          <div class="chapter-content experience-card">
+            <div class="roles-stack">
+              @for (exp of group.roles; track exp.role; let rIdx = $index; let rLast = $last) {
+                <div class="subrole-item" [class.is-last-role]="rLast">
+                  <div class="subrole-accent-bar" aria-hidden="true"></div>
+
+                  <div class="subrole-header">
+                    <div class="subrole-title-wrap">
+                      <span class="role-index">0{{ rIdx + 1 }}</span>
+                      <h4 class="subrole-title">{{ exp.role }}</h4>
+                      <span class="experience-badge"
+                        [class.badge-fulltime]="exp.type === 'fulltime'"
+                        [class.badge-internship]="exp.type === 'internship'"
+                        [class.badge-contract]="exp.type === 'contract'">
+                        <i class="fa-solid badge-icon"
+                          [ngClass]="exp.type === 'fulltime' ? 'fa-bolt' : (exp.type === 'internship' ? 'fa-graduation-cap' : 'fa-laptop-code')"></i>
+                        {{ t.t('experience.' + exp.type) }}
+                      </span>
                     </div>
 
-                    <div class="experience-meta-row">
-                      <span class="meta-item company-name">
-                        <i class="fa-solid fa-building meta-icon text-accent"></i>
-                        <span>{{ exp.company }}</span>
-                      </span>
-                      <span class="meta-divider">•</span>
-                      <span class="meta-item location-name">
-                        <i class="fa-solid fa-location-dot meta-icon text-primary-light"></i>
-                        <span>{{ exp.location }}</span>
-                      </span>
-                    </div>
-                  </div>
-
-                  <div class="date-type-col">
-                    <div class="period-capsule">
-                      <i class="fa-regular fa-calendar-days period-icon"></i>
-                      <span class="experience-period">
-                        {{ exp.startDate }} — {{ exp.endDate ?? t.t('experience.present') }}
-                      </span>
-                      <span class="duration-tag">
-                        • {{ calculateDuration(exp.startDate, exp.endDate) }}
-                      </span>
-                    </div>
-                    <span class="experience-badge badge-contract">
-                      <i class="fa-solid badge-icon fa-laptop-code"></i>
-                      {{ t.t('experience.' + exp.type) }}
+                    <span class="subrole-period">
+                      {{ exp.startDate }} — {{ exp.endDate ?? t.t('experience.present') }}
+                      <span class="subrole-duration">· {{ calculateDuration(exp.startDate, exp.endDate) }}</span>
                     </span>
                   </div>
+
+                  <ul class="bullets-list">
+                    @for (bullet of exp.bullets; track bullet) {
+                      <li class="bullet-item">
+                        <span class="bullet-indicator" aria-hidden="true">
+                          <i class="fa-solid fa-angle-right bullet-chevron"></i>
+                        </span>
+                        <span class="bullet-text">{{ bullet }}</span>
+                      </li>
+                    }
+                  </ul>
                 </div>
-
-                <ul class="bullets-list">
-                  @for (bullet of exp.bullets; track bullet) {
-                    <li class="bullet-item">
-                      <div class="bullet-indicator">
-                        <i class="fa-solid fa-angle-right bullet-chevron"></i>
-                      </div>
-                      <span class="bullet-text">{{ bullet }}</span>
-                    </li>
-                  }
-                </ul>
               }
-            }
+            </div>
 
-            <!-- Unified Tech Stack Footer -->
+            <!-- Inline Tech Stack Strip -->
             <div class="card-tech-footer">
-              <span class="tech-label">
-                <i class="fa-solid fa-layer-group tech-label-icon"></i>
-                Technologies:
-              </span>
+              <span class="tech-label">Core Stack</span>
               <div class="tech-wrapper">
                 @for (tech of group.combinedTech; track tech) {
-                  <span class="tech-badge">{{ tech }}</span>
+                  <span class="tech-chip">{{ tech }}</span>
                 }
               </div>
             </div>
           </div>
 
-        </div>
+        </article>
       }
     </div>
 

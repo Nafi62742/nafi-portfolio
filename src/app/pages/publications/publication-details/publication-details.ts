@@ -42,6 +42,7 @@ export class PublicationDetailsComponent implements OnInit {
         if (found) {
           this.publication.set(found);
           this.bibtexCopied.set(false);
+          this.supabase.trackEvent('paper_view', found.title);
           window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
         } else {
           this.router.navigate([AppRoutes.HOME]);
@@ -65,6 +66,13 @@ export class PublicationDetailsComponent implements OnInit {
       return 'IEEE Conference Paper';
     }
     return 'Journal Article';
+  }
+
+  /**
+   * Logs when a visitor clicks through to the external published paper / DOI.
+   */
+  public trackPaperClick(pub: Publication): void {
+    this.supabase.trackEvent('paper_link_click', pub.title);
   }
 
   /**

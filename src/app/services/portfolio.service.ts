@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 
 import {
   SkillCategory,
@@ -9,14 +9,41 @@ import {
   Leadership,
   RunMateData
 } from '@models/portfolio.models';
+import { SupabaseService } from '@services/supabase.service';
 import { getProjectScreenshots } from '@utils/project-assets.generated';
 
+/** Remote JSONB document structure stored in Supabase `portfolio_documents`. */
+export interface RemotePortfolioDocument {
+  skills?:       Array<SkillCategory>;
+  projects?:     Array<Project>;
+  publications?: Array<Publication>;
+  experience?:   Array<Experience>;
+  education?:    Array<Education>;
+  leadership?:   Array<Leadership>;
+}
+
 /**
- * Service that provides mock data for all portfolio sections,
- * including skill categories, projects, experience, publications, and education.
+ * Service that provides data for all portfolio sections,
+ * hydrating live from Supabase `portfolio_documents` with instant local fallback.
  */
 @Injectable({ providedIn: 'root' })
 export class PortfolioService {
+  private readonly supabase = inject(SupabaseService);
+
+  /** Latest portfolio document hydrated from Supabase (null until synced). */
+  public readonly remoteDocument = signal<RemotePortfolioDocument | null>(null);
+
+  /**
+   * Fetches the `main` portfolio document from Supabase in the background.
+   * Gracefully keeps local fallback data if offline or unconfigured.
+   */
+  public async hydrateFromSupabase(): Promise<void> {
+    const doc: RemotePortfolioDocument | null =
+      await this.supabase.fetchPortfolioDocument<RemotePortfolioDocument>('main');
+    if (doc) {
+      this.remoteDocument.set(doc);
+    }
+  }
 
   /**
    * Retrieves the list of technical skill categories.

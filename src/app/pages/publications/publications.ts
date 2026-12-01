@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, inject, OnDestroy, signal, ViewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { Publication } from '@models/portfolio.models';
@@ -8,7 +8,8 @@ import { SupabaseService } from '@services/supabase.service';
 import { TranslateService } from '@services/translate.service';
 
 /**
- * Publications section component displaying research and publication cards.
+ * Publications section component displaying research and publication cards
+ * with Supabase research-interest analytics (section view, DOI click, BibTeX copy).
  */
 @Component({
   selector: 'app-publications',
@@ -17,23 +18,61 @@ import { TranslateService } from '@services/translate.service';
   templateUrl: './publications.html',
   styleUrl: './publications.scss'
 })
-export class PublicationsComponent {
+export class PublicationsComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('publicationsRoot', { static: false })
+  private readonly publicationsRoot?: ElementRef<HTMLElement>;
+
   /** All publications loaded from the portfolio service. */
   public readonly publications: Array<Publication>;
 
   /** Tracks the title of the publication whose BibTeX was just copied. */
   public readonly copiedBibTitle = signal<string | null>(null);
 
-  /**
-   * @param t - Translation service for i18n labels
-   * @param portfolio - Portfolio data service providing publication entries
-   */
   private readonly portfolio = inject(PortfolioService);
   private readonly supabase = inject(SupabaseService);
   public readonly t = inject(TranslateService);
 
+  private sectionObserver: IntersectionObserver | null = null;
+
   constructor() {
     this.publications = this.portfolio.getPublications();
+  }
+
+  public ngAfterViewInit(): void {
+    const el: HTMLElement | undefined = this.publicationsRoot?.nativeElement;
+    if (!el || typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const sessionKey = 'nafi_research_viewed';
+    if (sessionStorage.getItem(sessionKey)) {
+      return;
+    }
+
+    this.sectionObserver = new IntersectionObserver(
+      (entries: Array<IntersectionObserverEntry>) => {
+        if (entries.some((entry: IntersectionObserverEntry) => entry.isIntersecting)) {
+          sessionStorage.setItem(sessionKey, '1');
+          this.supabase.trackEvent('research_section_view', 'Publications Section');
+          this.sectionObserver?.disconnect();
+          this.sectionObserver = null;
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    this.sectionObserver.observe(el);
+  }
+
+  public ngOnDestroy(): void {
+    this.sectionObserver?.disconnect();
+  }
+
+  /**
+   * Logs when a visitor clicks an external Paper / DOI link.
+   */
+  public trackPaperClick(pub: Publication): void {
+    this.supabase.trackEvent('paper_link_click', pub.title);
   }
 
   /**

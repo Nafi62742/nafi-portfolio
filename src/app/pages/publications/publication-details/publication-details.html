@@ -51,6 +51,7 @@
 
             @if (p.link) {
               <a [href]="p.link" target="_blank" rel="noopener noreferrer"
+                (click)="trackPaperClick(p)"
                 class="btn-action btn-highlight">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 <span>View Publication</span>
@@ -127,7 +128,7 @@
                 <div class="meta-item">
                   <dt class="meta-label">External Access</dt>
                   <dd class="meta-val">
-                    <a [href]="p.link" target="_blank" rel="noopener noreferrer" class="meta-link">
+                    <a [href]="p.link" target="_blank" rel="noopener noreferrer" (click)="trackPaperClick(p)" class="meta-link">
                       <i class="fa-solid fa-arrow-up-right-from-square"></i>
                       <span>Open Published Paper</span>
                     </a>

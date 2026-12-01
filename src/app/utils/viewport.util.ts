@@ -158,9 +158,9 @@ export function initScrollSpotlight(): () => void {
     const vh: number = window.innerHeight || 800;
 
     const skillRows: Array<HTMLElement> = Array.from(document.querySelectorAll<HTMLElement>('.skills-ledger .skill-row'));
-    highlightClosestInBand(skillRows, 0.48, 'scroll-focus');
+    highlightClosestInBand(skillRows, 0.48, 'scroll-focus', 'scroll-dim');
 
-    const pubCards: Array<HTMLElement> = Array.from(document.querySelectorAll<HTMLElement>('.publications-grid .pub-card'));
+    const pubCards: Array<HTMLElement> = Array.from(document.querySelectorAll<HTMLElement>('.publications-ledger .pub-card'));
     highlightClosestInBand(pubCards, 0.48, 'scroll-focus', 'scroll-dim');
 
     const subroles: Array<HTMLElement> = Array.from(document.querySelectorAll<HTMLElement>('.experience-card .subrole-item'));

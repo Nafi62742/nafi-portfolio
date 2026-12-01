@@ -1,4 +1,4 @@
-<section class="publications-section">
+<section #publicationsRoot class="publications-section">
   <div class="publications-container">
 
     <div class="publications-header reveal">
@@ -8,130 +8,117 @@
       </h2>
       <p class="publications-subtitle">{{ t.t('publications.subtitle') }}</p>
 
-      <!-- Research Impact Summary Ribbon -->
-      <div class="research-summary-ribbon">
-        <span class="research-metric-pill">
-          <i class="fa-solid fa-book-journal-whills text-cyan-400"></i>
+      <!-- Borderless Academic Summary Bar -->
+      <div class="research-summary-bar">
+        <span class="research-metric-item">
+          <i class="fa-solid fa-book-journal-whills"></i>
           <strong>3</strong> Peer-Reviewed Papers
         </span>
-        <span class="ribbon-sep">•</span>
-        <span class="research-metric-pill">
-          <i class="fa-solid fa-award text-indigo-400"></i>
+        <span class="ribbon-sep" aria-hidden="true">·</span>
+        <span class="research-metric-item">
+          <i class="fa-solid fa-award"></i>
           IEEE Xplore &amp; Indexed Journals
         </span>
-        <span class="ribbon-sep">•</span>
-        <span class="research-metric-pill">
-          <i class="fa-solid fa-microchip text-emerald-400"></i>
+        <span class="ribbon-sep" aria-hidden="true">·</span>
+        <span class="research-metric-item">
+          <i class="fa-solid fa-microchip"></i>
           Deep Learning, Computer Vision &amp; Time-Series ML
         </span>
       </div>
     </div>
 
-    <div class="publications-grid">
+    <!-- Editorial Academic Publications Index -->
+    <div class="publications-ledger">
       @for (pub of publications; track pub.title; let i = $index) {
-        <div
-          class="pub-card glass-card reveal"
+        <article
+          class="pub-card reveal"
           (mousemove)="onCardMouseMove($event)"
           [class.delay-1]="i === 0"
           [class.delay-2]="i === 1"
           [class.delay-3]="i === 2"
           [style.--pub-color]="pub.color">
-          
-          <!-- Top Colored Aura Accent Line -->
-          <div class="pub-top-accent" [style.background]="'linear-gradient(90deg, transparent, ' + pub.color + ', transparent)'"></div>
 
-          <!-- Compact Header: Icon + Title + Venue & Badges -->
-          <div class="pub-compact-top">
-            <div class="pub-icon-wrapper"
-              [style.background]="'rgba(' + hexToRgb(pub.color) + ', 0.12)'"
-              [style.border]="'1px solid rgba(' + hexToRgb(pub.color) + ', 0.28)'"
-              [style.color]="pub.color">
+          <div class="pub-left-accent" aria-hidden="true"></div>
+
+          <!-- Left Meta Column: Index, Year, Type -->
+          <div class="pub-index-col">
+            <div class="pub-idx-row">
+              <span class="pub-idx">0{{ i + 1 }}</span>
+              <span class="pub-year">{{ pub.year }}</span>
+            </div>
+            <span class="pub-type-tag">
               <i class="fa-solid" [ngClass]="pub.icon"></i>
-            </div>
-
-            <div class="pub-main-info">
-              <div class="pub-meta-strip">
-                <span class="pub-type-badge"
-                  [style.background]="'rgba(' + hexToRgb(pub.color) + ', 0.1)'"
-                  [style.border]="'1px solid rgba(' + hexToRgb(pub.color) + ', 0.25)'"
-                  [style.color]="pub.color">
-                  <i class="fa-solid fa-flask-vial mr-1"></i>
-                  {{ getPublicationType(pub.venue) }}
-                </span>
-
-                <span class="pub-year-badge">
-                  <i class="fa-regular fa-calendar-days mr-1"></i>
-                  {{ pub.year }}
-                </span>
-
-                <span class="pub-venue-inline">
-                  <i class="fa-solid fa-bookmark" [style.color]="pub.color"></i>
-                  <span>{{ pub.venue }}</span>
-                </span>
-              </div>
-
-              <h3 class="pub-title">
-                <a [routerLink]="['/publication', toSlug(pub.title)]" class="pub-title-link">
-                  {{ pub.title }}
-                </a>
-              </h3>
-
-              <div class="pub-authors-row">
-                <i class="fa-solid fa-users authors-icon" [style.color]="pub.color"></i>
-                <span class="authors-text">{{ pub.authors }}</span>
-              </div>
-            </div>
+              <span>{{ getPublicationType(pub.venue) }}</span>
+            </span>
           </div>
 
-          <!-- Clamped 2-Line Abstract Quote -->
-          <div class="pub-abstract-box" [style.borderLeftColor]="pub.color">
-            <p class="pub-abstract">{{ pub.abstract }}</p>
-          </div>
+          <!-- Right Content Column -->
+          <div class="pub-content-col">
+            <div class="pub-venue-row">
+              <i class="fa-solid fa-bookmark pub-venue-icon"></i>
+              <span>{{ pub.venue }}</span>
+            </div>
 
-          <!-- Unified Compact Footer: Keywords + Action Buttons -->
-          <div class="pub-footer-actions">
-            @if (pub.keywords && pub.keywords.length) {
-              <div class="pub-keywords-strip">
-                @for (keyword of pub.keywords.slice(0, 4); track keyword) {
-                  <span class="keyword-pill">{{ keyword }}</span>
-                }
-                @if (pub.keywords.length > 4) {
-                  <span class="keyword-pill-more">+{{ pub.keywords.length - 4 }}</span>
-                }
-              </div>
-            }
-
-            <div class="pub-action-btns">
-              @if (pub.bibtex) {
-                <button
-                  type="button"
-                  class="pub-bibtex-btn"
-                  [class.is-copied]="copiedBibTitle() === pub.title"
-                  (click)="copyBibtex(pub)">
-                  <i class="fa-solid" [ngClass]="copiedBibTitle() === pub.title ? 'fa-check' : 'fa-quote-right'"></i>
-                  <span>{{ copiedBibTitle() === pub.title ? 'BibTeX Copied' : 'Copy BibTeX' }}</span>
-                </button>
-              }
-
-              <a [routerLink]="['/publication', toSlug(pub.title)]" class="pub-details-btn">
-                <span>Insights</span>
-                <i class="fa-solid fa-arrow-right details-arrow"></i>
+            <h3 class="pub-title">
+              <a [routerLink]="['/publication', toSlug(pub.title)]" class="pub-title-link">
+                {{ pub.title }}
               </a>
+            </h3>
 
-              @if (pub.link) {
-                <a [href]="pub.link" target="_blank"
-                  class="pub-external-btn"
-                  [style.color]="pub.color"
-                  [style.background]="'rgba(' + hexToRgb(pub.color) + ', 0.08)'"
-                  [style.borderColor]="'rgba(' + hexToRgb(pub.color) + ', 0.25)'">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                  <span>Paper / DOI</span>
-                </a>
+            <p class="pub-authors-row">
+              <i class="fa-solid fa-users authors-icon"></i>
+              <span>{{ pub.authors }}</span>
+            </p>
+
+            <blockquote class="pub-abstract">
+              {{ pub.abstract }}
+            </blockquote>
+
+            <div class="pub-footer-row">
+              @if (pub.keywords && pub.keywords.length) {
+                <div class="pub-keywords-inline">
+                  @for (keyword of pub.keywords.slice(0, 4); track keyword) {
+                    <span class="keyword-token">
+                      <span class="keyword-dot" aria-hidden="true"></span>
+                      <span>{{ keyword }}</span>
+                    </span>
+                  }
+                  @if (pub.keywords.length > 4) {
+                    <span class="keyword-more">+{{ pub.keywords.length - 4 }}</span>
+                  }
+                </div>
               }
+
+              <div class="pub-action-btns">
+                @if (pub.bibtex) {
+                  <button
+                    type="button"
+                    class="pub-bibtex-btn"
+                    [class.is-copied]="copiedBibTitle() === pub.title"
+                    (click)="copyBibtex(pub)">
+                    <i class="fa-solid" [ngClass]="copiedBibTitle() === pub.title ? 'fa-check' : 'fa-quote-right'"></i>
+                    <span>{{ copiedBibTitle() === pub.title ? 'Copied' : 'BibTeX' }}</span>
+                  </button>
+                }
+
+                <a [routerLink]="['/publication', toSlug(pub.title)]" class="pub-details-btn">
+                  <span>Insights</span>
+                  <i class="fa-solid fa-arrow-right details-arrow"></i>
+                </a>
+
+                @if (pub.link) {
+                  <a [href]="pub.link" target="_blank" rel="noopener noreferrer"
+                    (click)="trackPaperClick(pub)"
+                    class="pub-external-btn">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>Paper / DOI</span>
+                  </a>
+                }
+              </div>
             </div>
           </div>
 
-        </div>
+        </article>
       }
     </div>
 

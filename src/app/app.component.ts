@@ -3,6 +3,7 @@ import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs/operators';
 
+import { PortfolioService } from '@services/portfolio.service';
 import { ScrollService } from '@services/scroll.service';
 import { ThemeService } from '@services/theme.service';
 import { FooterComponent } from '@shared-components/footer/footer';
@@ -29,6 +30,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly themeService = inject(ThemeService);
   private readonly scrollService = inject(ScrollService);
+  private readonly portfolioService = inject(PortfolioService);
 
   /**
    * Indicates whether the current active route belongs to the isolated workstation module.
@@ -57,6 +59,7 @@ export class AppComponent implements OnInit, OnDestroy {
   public ngOnInit(): void {
     this.themeService.init();
     this.scrollService.init();
+    void this.portfolioService.hydrateFromSupabase();
 
     this.scrollListener = () => {
       if (!this.scrollTicking) {
