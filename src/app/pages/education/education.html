@@ -1,4 +1,5 @@
-<section class="education-section">
+<section #educationRoot class="education-section" [class.is-in-view]="isInView()">
+  <div class="academic-ruled-bg" aria-hidden="true"></div>
   <div class="education-container">
     <!-- Header -->
     <div class="education-header reveal">
@@ -8,24 +9,27 @@
     </div>
 
     <div class="education-editorial-grid">
-      <!-- Left Column: Open Academic Credentials (Zero Boxes) -->
+      <!-- Left Column: Open Academic Curriculum (Zero Boxes) -->
       <div class="education-column reveal delay-1">
         <div class="column-eyebrow">
           <span class="eyebrow-idx">01</span>
           <i class="fa-solid fa-graduation-cap eyebrow-icon"></i>
           <h3 class="column-title">Academic Background</h3>
+          <span class="academic-stamp">B.Sc. · CSE</span>
         </div>
 
         <div class="education-entries">
           @for (edu of educations; track edu; let i = $index) {
           <article class="education-entry">
-            <div class="entry-meta-bar">
-              <span class="entry-period">
-                <i class="fa-regular fa-calendar-days"></i>
-                {{ edu.period }}
-              </span>
-              <span class="meta-sep" aria-hidden="true">·</span>
-              <span class="entry-location">
+            <!-- JS-Animated Degree Progress Timeline Bar -->
+            <div class="degree-timeline">
+              <span class="degree-year">2018</span>
+              <div class="degree-track" aria-hidden="true">
+                <div class="degree-fill" [style.width.%]="timelineProgress()"></div>
+                <span class="degree-cap-dot" [style.left.%]="timelineProgress()"></span>
+              </div>
+              <span class="degree-year degree-year--end">{{ animatedEndYear() }}</span>
+              <span class="degree-loc">
                 <i class="fa-solid fa-location-dot"></i>
                 {{ edu.location }}
               </span>
@@ -40,12 +44,21 @@
 
             @if (edu.coursework && edu.coursework.length) {
             <div class="coursework-section">
-              <span class="coursework-label">Core Coursework &amp; Focus</span>
-              <div class="coursework-inline-list">
-                @for (course of edu.coursework; track course) {
-                <span class="coursework-token">
-                  <span class="coursework-dot" aria-hidden="true"></span>
-                  <span>{{ course }}</span>
+              <div class="coursework-header-row">
+                <span class="coursework-label">
+                  <i class="fa-solid fa-book-open mr-1.5"></i>Core Syllabus &amp; Coursework
+                </span>
+                <span class="coursework-count">{{ edu.coursework.length }} Modules</span>
+              </div>
+              <div class="coursework-inline-list" (mouseleave)="releaseCourse()">
+                @for (course of edu.coursework; track course; let cIdx = $index) {
+                <span
+                  class="coursework-token"
+                  [class.is-highlighted]="activeCourseIndex() === cIdx"
+                  [style.transition-delay.ms]="cIdx * 55"
+                  (mouseenter)="focusCourse(cIdx)">
+                  <span class="coursework-code">0{{ cIdx + 1 }}</span>
+                  <span class="coursework-name">{{ course }}</span>
                 </span>
                 }
               </div>
@@ -66,7 +79,7 @@
 
         <div class="leadership-timeline">
           @for (item of leadership; track item; let i = $index; let last = $last) {
-          <div class="leadership-item" [class.is-last]="last">
+          <div class="leadership-item" [class.is-last]="last" [style.--item-delay.ms]="i * 180">
             <!-- Timeline Marker -->
             <div class="leadership-marker-col">
               <div class="leadership-bullet"></div>

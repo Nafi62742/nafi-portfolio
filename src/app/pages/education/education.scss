@@ -1,10 +1,35 @@
 .education-section {
-  @apply py-16 relative;
+  @apply py-16 relative overflow-hidden;
   background: var(--bg-surface-translucent);
 }
 
+/* Subtle Academic Notebook Ruled Lines Backdrop */
+.academic-ruled-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 35px,
+    rgba(148, 163, 184, 0.05) 35px,
+    rgba(148, 163, 184, 0.05) 36px
+  );
+
+  :host-context([data-theme="light"]) & {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 35px,
+      rgba(4, 120, 87, 0.045) 35px,
+      rgba(4, 120, 87, 0.045) 36px
+    );
+  }
+}
+
 .education-container {
-  @apply w-full max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8;
+  @apply w-full max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8 relative z-10;
 }
 
 .education-header {
@@ -45,7 +70,7 @@
 
 /* Column Eyebrow Header */
 .column-eyebrow {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.65rem;
   margin-bottom: 1.5rem;
@@ -73,6 +98,20 @@
   margin: 0;
 }
 
+.academic-stamp {
+  margin-left: auto;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  color: var(--hero-accent);
+  background: var(--highlight-bg);
+  border: 1px solid var(--border-color);
+}
+
 /* ── Left Column: Open Academic Entries ───────────────────────────── */
 .education-column {
   display: flex;
@@ -91,28 +130,72 @@
   border-left: 2.5px solid var(--hero-accent);
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
-.entry-meta-bar {
+/* JS-Animated Degree Progress Timeline */
+.degree-timeline {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.65rem;
+  margin-bottom: 0.2rem;
+}
+
+.degree-year {
   font-family: 'Fira Code', monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+
+  &--end {
+    color: var(--hero-accent);
+  }
+}
+
+.degree-track {
+  position: relative;
+  flex: 1;
+  min-width: 90px;
+  max-width: 190px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--border-color);
+}
+
+.degree-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--hero-accent), #10b981);
+  transition: width 60ms linear;
+}
+
+.degree-cap-dot {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--hero-accent);
+  box-shadow: 0 0 0 3px var(--highlight-bg);
+  transition: left 60ms linear;
+}
+
+.degree-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
   color: var(--text-muted);
 
   i {
     color: var(--hero-accent);
-    margin-right: 0.3rem;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
   }
-}
-
-.meta-sep {
-  opacity: 0.45;
 }
 
 .education-degree {
@@ -139,59 +222,102 @@
   }
 }
 
-/* Borderless Coursework Inline Ledger */
+/* Borderless Coursework Syllabus Ledger */
 .coursework-section {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.75rem;
   margin-top: 0.85rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border-color);
 }
 
+.coursework-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
 .coursework-label {
   font-family: 'Fira Code', monospace;
   font-size: 0.68rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
+  color: var(--text-muted);
+
+  i {
+    color: var(--hero-accent);
+  }
+}
+
+.coursework-count {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.66rem;
   color: var(--text-muted);
 }
 
 .coursework-inline-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem 1.15rem;
+  gap: 0.55rem 1.25rem;
 }
 
 .coursework-token {
+  position: relative;
   display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.18rem 0;
   font-family: 'Fira Code', monospace;
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: color 180ms ease;
+  cursor: default;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 420ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms ease;
 
+  .education-section.is-in-view & {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: var(--hero-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &.is-highlighted,
   &:hover {
     color: var(--text-primary);
 
-    .coursework-dot {
-      transform: scale(1.3);
+    &::after {
+      transform: scaleX(1);
+    }
+
+    .coursework-code {
+      color: var(--hero-accent);
       opacity: 1;
     }
   }
 }
 
-.coursework-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--hero-accent);
-  opacity: 0.72;
-  flex-shrink: 0;
-  transition: transform 180ms ease, opacity 180ms ease;
+.coursework-code {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  opacity: 0.65;
+  transition: color 200ms ease, opacity 200ms ease;
 }
 
 /* ── Right Column: Open Leadership Timeline ───────────────────────── */
@@ -220,6 +346,16 @@
   gap: 1.1rem;
   padding-bottom: 1.75rem;
   position: relative;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 500ms ease var(--item-delay, 0ms),
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1) var(--item-delay, 0ms);
+
+  .education-section.is-in-view & {
+    opacity: 1;
+    transform: translateY(0);
+  }
 
   &.is-last {
     padding-bottom: 0;
@@ -247,8 +383,15 @@
   flex: 1;
   width: 1.5px;
   margin-top: 0.55rem;
-  background: var(--border-color);
+  background: linear-gradient(to bottom, var(--hero-accent), var(--border-color));
   border-radius: 9999px;
+  transform-origin: top center;
+  transform: scaleY(0);
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 240ms;
+
+  .education-section.is-in-view & {
+    transform: scaleY(1);
+  }
 }
 
 .leadership-content {
