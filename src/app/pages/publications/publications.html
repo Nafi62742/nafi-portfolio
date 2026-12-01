@@ -1,4 +1,4 @@
-<section class="publications-section">
+<section #publicationsRoot class="publications-section">
   <div class="publications-container">
 
     <div class="publications-header reveal">
@@ -120,6 +120,7 @@
 
               @if (pub.link) {
                 <a [href]="pub.link" target="_blank"
+                  (click)="trackPaperClick(pub)"
                   class="pub-external-btn"
                   [style.color]="pub.color"
                   [style.background]="'rgba(' + hexToRgb(pub.color) + ', 0.08)'"

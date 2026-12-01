@@ -124,6 +124,14 @@ export class SupabaseService {
     const base: string = environment.supabaseUrl.replace(/\/+$/, '');
     const url: string = `${base}/rest/v1/${encodeURIComponent(environment.analyticsTable)}`;
 
+    let tz = '';
+    try {
+      tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    } catch {
+      tz = '';
+    }
+    const enrichedTarget: string = tz ? `${target} [${tz}]` : target;
+
     void fetch(url, {
       method: 'POST',
       headers: {
@@ -134,7 +142,7 @@ export class SupabaseService {
       },
       body: JSON.stringify({
         event_type: eventType,
-        target: target
+        target: enrichedTarget
       })
     }).catch(() => undefined);
   }
