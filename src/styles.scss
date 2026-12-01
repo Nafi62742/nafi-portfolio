@@ -103,102 +103,102 @@
 }
 
 [data-theme="light"] {
-  /* Using user Color Hunt Palette: f9f7f7 (bg), dbe2ef (surface), 3f72af (primary), 112d4e (dark contrast) */
-  --bg-base:        #f9f7f7;
-  --bg-surface:     #dbe2ef;
-  --bg-surface-translucent: rgba(219, 226, 239, 0.68);
+  /* Crisp White & Deep Slate Theme with High-Contrast Emerald Green Highlights */
+  --bg-base:        #ffffff;
+  --bg-surface:     #f8fafc;
+  --bg-surface-translucent: rgba(248, 250, 252, 0.9);
   --bg-card:        #ffffff;
-  --bg-card-hover:  #f0f4f8;
-  --text-primary:   #112d4e;
-  --text-secondary: #3e4d61;
-  --text-muted:     #3f72af;
-  --border-color:   rgba(63, 114, 175, 0.15);
-  --glass-bg:       rgba(249, 247, 247, 0.85);
-  --glass-border:   rgba(63, 114, 175, 0.15);
-  --navbar-bg:      rgba(249, 247, 247, 0.92);
-  --navbar-shadow:  0 1px 0 rgba(17, 45, 78, 0.05), 0 4px 20px rgba(17, 45, 78, 0.08);
-  --mobile-menu-bg: rgba(249, 247, 247, 0.97);
+  --bg-card-hover:  #ecfdf5;
+  --text-primary:   #0f172a;
+  --text-secondary: #334155;
+  --text-muted:     #64748b;
+  --border-color:   rgba(15, 23, 42, 0.09);
+  --glass-bg:       rgba(255, 255, 255, 0.94);
+  --glass-border:   rgba(15, 23, 42, 0.09);
+  --navbar-bg:      rgba(255, 255, 255, 0.94);
+  --navbar-shadow:  0 1px 0 rgba(15, 23, 42, 0.06), 0 4px 20px rgba(15, 23, 42, 0.05);
+  --mobile-menu-bg: rgba(255, 255, 255, 0.98);
   --input-bg:       #ffffff;
-  --highlight-bg:   rgba(63, 114, 175, 0.08);
-  --noise-opacity:  0.015;
+  --highlight-bg:   rgba(4, 120, 87, 0.08);
+  --noise-opacity:  0.01;
 
-  /* Hero - Solid #3F72AF base background */
-  --hero-bg:              #3f72af;
-  --hero-text:            #ffffff;
-  --hero-text-secondary:  #f1f5f9;
-  --hero-text-muted:      #e2e8f0;
-  --hero-accent:          #a5f3fc;
-  --hero-gradient:        linear-gradient(135deg, #ffffff, #dbe2ef);
-  --hero-orbit-border:    rgba(255, 255, 255, 0.2);
-  --hero-orbit-dot-bg:    #ffffff;
-  --hero-social-bg:       rgba(255, 255, 255, 0.1);
-  --hero-social-border:   rgba(255, 255, 255, 0.25);
-  --hero-scroll-line:     linear-gradient(to bottom, #ffffff, transparent);
-  --hero-scroll-track-bg: rgba(255, 255, 255, 0.2);
-  --hero-role-from:       #a5f3fc;
-  --hero-role-to:         #ffffff;
-  --hero-badge-bg:        rgba(209, 250, 229, 0.12);
-  --hero-badge-border:    rgba(209, 250, 229, 0.35);
-  --hero-badge-text:      #d1fae5;
-  --hero-badge-dot:       #34d399;
+  /* Hero - Clean White Surface with Deep Emerald Accents */
+  --hero-bg:              radial-gradient(ellipse at 16% 18%, rgba(209, 250, 229, 0.55) 0%, transparent 48%), radial-gradient(ellipse at 86% 80%, rgba(226, 232, 240, 0.55) 0%, transparent 50%), #ffffff;
+  --hero-text:            #0f172a;
+  --hero-text-secondary:  #334155;
+  --hero-text-muted:      #64748b;
+  --hero-accent:          #047857;
+  --hero-gradient:        linear-gradient(135deg, #0f172a 0%, #065f46 56%, #059669 100%);
+  --hero-orbit-border:    rgba(4, 120, 87, 0.2);
+  --hero-orbit-dot-bg:    #047857;
+  --hero-social-bg:       rgba(15, 23, 42, 0.04);
+  --hero-social-border:   rgba(15, 23, 42, 0.14);
+  --hero-scroll-line:     linear-gradient(to bottom, #047857, transparent);
+  --hero-scroll-track-bg: rgba(4, 120, 87, 0.2);
+  --hero-role-from:       #047857;
+  --hero-role-to:         #059669;
+  --hero-badge-bg:        rgba(4, 120, 87, 0.08);
+  --hero-badge-border:    rgba(4, 120, 87, 0.26);
+  --hero-badge-text:      #065f46;
+  --hero-badge-dot:       #10b981;
 
   /* Ambient Orbs */
-  --orb-color-1:    rgba(63, 114, 175, 0.08);
-  --orb-color-2:    rgba(17, 45, 78, 0.05);
-  --orb-color-3:    rgba(63, 114, 175, 0.08);
+  --orb-color-1:    rgba(5, 150, 105, 0.08);
+  --orb-color-2:    rgba(15, 23, 42, 0.05);
+  --orb-color-3:    rgba(4, 120, 87, 0.07);
 
   /* Avatar Bubble */
-  --avatar-bg:      linear-gradient(135deg, #112d4e, #3f72af);
-  --avatar-border:  rgba(17, 45, 78, 0.2);
-  --avatar-glow:    0 10px 30px rgba(63, 114, 175, 0.2);
+  --avatar-bg:      linear-gradient(135deg, #0f172a, #047857);
+  --avatar-border:  rgba(4, 120, 87, 0.28);
+  --avatar-glow:    0 10px 30px rgba(4, 120, 87, 0.18);
   --avatar-text-bg: none;
   --avatar-text-clip: border-box;
   --avatar-text-fill: #ffffff;
   --avatar-text-color: #ffffff;
 
-  /* Global Brand Tokens */
-  --gradient-primary: linear-gradient(135deg, #3f72af, #112d4e);
-  --link-hover-color: #112d4e;
-  
+  /* Global Brand Tokens (High-Contrast Emerald Green Topic Highlights) */
+  --gradient-primary: linear-gradient(135deg, #0f172a 0%, #047857 55%, #059669 100%);
+  --link-hover-color: #047857;
+
   /* Badges & Tags */
-  --tech-badge-bg:           rgba(63, 114, 175, 0.1);
-  --tech-badge-text:         #3f72af;
-  --tech-badge-border:       rgba(63, 114, 175, 0.25);
-  --tech-badge-bg-hover:     rgba(63, 114, 175, 0.18);
-  --tech-badge-border-hover: rgba(63, 114, 175, 0.45);
+  --tech-badge-bg:           rgba(4, 120, 87, 0.07);
+  --tech-badge-text:         #065f46;
+  --tech-badge-border:       rgba(4, 120, 87, 0.22);
+  --tech-badge-bg-hover:     rgba(4, 120, 87, 0.13);
+  --tech-badge-border-hover: rgba(4, 120, 87, 0.42);
 
-  --tag-primary-bg:     rgba(63, 114, 175, 0.1);
-  --tag-primary-border: rgba(63, 114, 175, 0.25);
-  --tag-primary-text:   #3f72af;
+  --tag-primary-bg:     rgba(4, 120, 87, 0.08);
+  --tag-primary-border: rgba(4, 120, 87, 0.25);
+  --tag-primary-text:   #047857;
 
-  --tag-accent-bg:      rgba(17, 45, 78, 0.08);
-  --tag-accent-border:  rgba(17, 45, 78, 0.2);
-  --tag-accent-text:    #112d4e;
+  --tag-accent-bg:      rgba(4, 120, 87, 0.08);
+  --tag-accent-border:  rgba(4, 120, 87, 0.25);
+  --tag-accent-text:    #047857;
 
   /* Buttons & Cards Shadows & Outlines */
-  --btn-primary-shadow:        0 4px 20px rgba(63, 114, 175, 0.35);
-  --btn-primary-shadow-hover:  0 8px 30px rgba(63, 114, 175, 0.5);
+  --btn-primary-shadow:        0 4px 18px rgba(4, 120, 87, 0.26);
+  --btn-primary-shadow-hover:  0 8px 28px rgba(4, 120, 87, 0.38);
 
-  --btn-outline-border:        rgba(63, 114, 175, 0.4);
-  --btn-outline-hover-bg:      rgba(63, 114, 175, 0.1);
-  --btn-outline-hover-border:  #3f72af;
+  --btn-outline-border:        rgba(4, 120, 87, 0.42);
+  --btn-outline-hover-bg:      rgba(4, 120, 87, 0.08);
+  --btn-outline-hover-border:  #047857;
 
-  --btn-ghost-hover-text:      #112d4e;
-  --btn-ghost-hover-border:    rgba(17, 45, 78, 0.4);
+  --btn-ghost-hover-text:      #047857;
+  --btn-ghost-hover-border:    rgba(4, 120, 87, 0.35);
 
-  --glass-card-hover-border:   rgba(63, 114, 175, 0.4);
-  --glass-card-hover-shadow:   0 20px 60px rgba(17, 45, 78, 0.12), 0 0 30px rgba(63, 114, 175, 0.15);
+  --glass-card-hover-border:   rgba(4, 120, 87, 0.4);
+  --glass-card-hover-shadow:   0 18px 42px -12px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(4, 120, 87, 0.15);
 
   /* Scrollbar & Focus & Selection */
-  --scrollbar-thumb:           rgba(63, 114, 175, 0.35);
-  --scrollbar-thumb-hover:     #3f72af;
-  --selection-bg:              rgba(63, 114, 175, 0.35);
-  --focus-outline:             #3f72af;
+  --scrollbar-thumb:           rgba(4, 120, 87, 0.34);
+  --scrollbar-thumb-hover:     #047857;
+  --selection-bg:              rgba(4, 120, 87, 0.2);
+  --focus-outline:             #047857;
 
   /* Status Badge */
-  --badge-bg:                  rgba(16, 185, 129, 0.06);
-  --badge-border:              rgba(16, 185, 129, 0.25);
-  --badge-text:                #0f766e;
+  --badge-bg:                  rgba(4, 120, 87, 0.08);
+  --badge-border:              rgba(4, 120, 87, 0.26);
+  --badge-text:                #065f46;
   --badge-dot:                 #10b981;
 }
 
@@ -315,6 +315,92 @@ app-starfield {
 .delay-9  { transition-delay: 720ms; }
 .delay-10 { transition-delay: 800ms; }
 
+/* ── Section-to-Section Architectural Scroll Transitions ──────────── */
+.portfolio-stage {
+  display: block;
+  position: relative;
+  opacity: 0;
+  transform: translate3d(0, 44px, 0) scale(0.985);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+
+  /* Sweeping hairline gradient divider between sections */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(92%, 1120px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.45), rgba(99, 102, 241, 0.45), transparent);
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    opacity: 0;
+    transition:
+      transform 1s cubic-bezier(0.16, 1, 0.3, 1) 120ms,
+      opacity 0.8s ease 120ms;
+    pointer-events: none;
+  }
+
+  &#hero::before {
+    display: none;
+  }
+
+  &.stage-entered {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+
+    &::before {
+      transform: translateX(-50%) scaleX(1);
+      opacity: 0.75;
+    }
+  }
+
+  &.stage-active::before {
+    opacity: 1;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.7), rgba(245, 158, 11, 0.6), transparent);
+  }
+}
+
+[data-theme="light"] .portfolio-stage {
+  &::before {
+    background: linear-gradient(90deg, transparent, rgba(4, 120, 87, 0.28), rgba(15, 23, 42, 0.18), transparent);
+  }
+
+  &.stage-active::before {
+    background: linear-gradient(90deg, transparent, rgba(4, 120, 87, 0.65), rgba(5, 150, 105, 0.5), transparent);
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-stage {
+    transform: translate3d(0, 20px, 0);
+    transition:
+      opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.stage-entered {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-stage {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+
+    &::before {
+      transform: translateX(-50%) scaleX(1) !important;
+      opacity: 0.5 !important;
+      transition: none !important;
+    }
+  }
+}
+
 /* ── Creative Scroll Reveal (Optical Depth Bloom & Aperture Focus) ── */
 .reveal {
   opacity: 0;
@@ -382,6 +468,10 @@ app-starfield {
     border-radius: 20px;
     box-shadow: 0 4px 16px rgba(0,0,0,0.2);
     transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    [data-theme="light"] & {
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
   }
   .glass-card:hover,
   .glass-card.revealed:hover {
@@ -594,50 +684,51 @@ app-starfield {
 /* ── Light Theme Specific Hero CTA Overrides ───────────────────── */
 [data-theme="light"] .hero-section {
   .btn-primary {
-    background: #ffffff !important;
-    color: #112d4e !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+    background: linear-gradient(135deg, #047857, #059669) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 20px rgba(4, 120, 87, 0.26) !important;
 
     &:hover {
-      background: #dbe2ef !important;
-      color: #112d4e !important;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15) !important;
+      background: linear-gradient(135deg, #065f46, #047857) !important;
+      color: #ffffff !important;
+      box-shadow: 0 10px 28px rgba(4, 120, 87, 0.38) !important;
     }
   }
 
   .btn-outline {
-    border-color: rgba(255, 255, 255, 0.4) !important;
-    color: #ffffff !important;
+    border-color: rgba(4, 120, 87, 0.45) !important;
+    color: #047857 !important;
 
     &:hover {
-      background: rgba(255, 255, 255, 0.1) !important;
-      border-color: #ffffff !important;
+      background: rgba(4, 120, 87, 0.08) !important;
+      border-color: #047857 !important;
+      color: #065f46 !important;
     }
   }
 
   .btn-ghost {
-    color: rgba(255, 255, 255, 0.8) !important;
-    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: #334155 !important;
+    border-color: rgba(15, 23, 42, 0.16) !important;
 
     &:hover {
-      color: #ffffff !important;
-      border-color: rgba(255, 255, 255, 0.4) !important;
-      background: rgba(255, 255, 255, 0.05) !important;
+      color: #047857 !important;
+      border-color: rgba(4, 120, 87, 0.4) !important;
+      background: rgba(4, 120, 87, 0.06) !important;
     }
   }
 }
 
 /* ── Navbar Scoped Overrides ───────────────────────────────────── */
 [data-theme="light"] .navbar-root:not(.scrolled) {
-  --text-primary:   #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.8);
-  --text-muted:     rgba(255, 255, 255, 0.6);
-  --social-icon-bg: rgba(255, 255, 255, 0.1);
-  --social-icon-border: rgba(255, 255, 255, 0.25);
+  --text-primary:       #0f172a;
+  --text-secondary:     #334155;
+  --text-muted:         #64748b;
+  --social-icon-bg:     rgba(15, 23, 42, 0.04);
+  --social-icon-border: rgba(15, 23, 42, 0.14);
 
-  /* Status Badge when overlaying dark hero section */
-  --badge-bg:             rgba(209, 250, 229, 0.12);
-  --badge-border:         rgba(209, 250, 229, 0.35);
-  --badge-text:           #d1fae5;
-  --badge-dot:            #34d399;
+  /* Status Badge on crisp white hero */
+  --badge-bg:           rgba(4, 120, 87, 0.08);
+  --badge-border:       rgba(4, 120, 87, 0.26);
+  --badge-text:         #065f46;
+  --badge-dot:          #10b981;
 }

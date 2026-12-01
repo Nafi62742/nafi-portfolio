@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { Publication } from '@models/portfolio.models';
 import { PortfolioService } from '@services/portfolio.service';
+import { SupabaseService } from '@services/supabase.service';
 import { TranslateService } from '@services/translate.service';
 
 /**
@@ -20,11 +21,15 @@ export class PublicationsComponent {
   /** All publications loaded from the portfolio service. */
   public readonly publications: Array<Publication>;
 
+  /** Tracks the title of the publication whose BibTeX was just copied. */
+  public readonly copiedBibTitle = signal<string | null>(null);
+
   /**
    * @param t - Translation service for i18n labels
    * @param portfolio - Portfolio data service providing publication entries
    */
   private readonly portfolio = inject(PortfolioService);
+  private readonly supabase = inject(SupabaseService);
   public readonly t = inject(TranslateService);
 
   constructor() {
@@ -67,5 +72,27 @@ export class PublicationsComponent {
       return 'IEEE Conference Paper';
     }
     return 'Journal Article';
+  }
+
+  /**
+   * Copies the BibTeX citation for a publication to the clipboard and logs the event.
+   *
+   * @param pub - The publication entry to copy BibTeX for
+   */
+  public copyBibtex(pub: Publication): void {
+    if (!pub.bibtex) {
+      return;
+    }
+    navigator.clipboard.writeText(pub.bibtex).then(() => {
+      this.copiedBibTitle.set(pub.title);
+      this.supabase.trackEvent('bibtex_copy', pub.title);
+      setTimeout(() => {
+        if (this.copiedBibTitle() === pub.title) {
+          this.copiedBibTitle.set(null);
+        }
+      }, 2000);
+    }).catch((err: Error) => {
+      console.error('Failed to copy BibTeX:', err);
+    });
   }
 }

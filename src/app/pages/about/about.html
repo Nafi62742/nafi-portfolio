@@ -9,18 +9,14 @@
       <h2 class="about-title">{{ t.t('about.title') }}</h2>
     </div>
 
-    <!-- Main Bento Grid (Condensed Story + Inline Stats | Quick Facts) -->
-    <div class="about-bento-grid">
+    <!-- Editorial Borderless About Me Layout -->
+    <div class="about-editorial-grid">
 
-      <!-- 1. Main Story Card (Large Bento Tile) -->
-      <div class="about-story-card glass-card reveal delay-1">
-        <div class="story-inset-header">
-          <div class="terminal-dots">
-            <span class="dot dot-red"></span>
-            <span class="dot dot-amber"></span>
-            <span class="dot dot-green"></span>
-          </div>
-          <span class="story-code-tag">nafi.developer.profile.ts</span>
+      <!-- 1. Left Column: Narrative Story & Open Metrics Ribbon -->
+      <div class="about-editorial-story reveal delay-1">
+        <div class="editorial-eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>Nafi Ahmed · Full-Stack &amp; Cloud Engineer</span>
         </div>
 
         <div class="story-body">
@@ -35,23 +31,19 @@
           </p>
         </div>
 
-        <!-- Compact Inline 4-Column Stats Bar inside Story Card -->
-        <div class="inline-stats-row">
+        <!-- Open Typographic Metrics Strip (Hairline-Divided, Zero Boxes) -->
+        <div class="editorial-metrics-strip">
           @for (stat of stats; track stat.key) {
-            <div class="inline-stat-item">
-              <div class="inline-stat-top">
-                <i class="fa-solid" [ngClass]="stat.icon" [style.color]="stat.color"></i>
-                <span class="inline-stat-val" [style.color]="stat.color">{{ stat.value }}</span>
-              </div>
-              <span class="inline-stat-lbl">{{ t.t(stat.key) }}</span>
+            <div class="editorial-metric">
+              <span class="editorial-metric__val">{{ stat.value }}</span>
+              <span class="editorial-metric__lbl">{{ t.t(stat.key) }}</span>
             </div>
           }
         </div>
       </div>
 
-      <!-- 2. Developer Identity / Quick Facts Tile (Side Bento) -->
-      <div class="about-facts-card glass-card reveal delay-2">
-        <!-- Live Status Pill -->
+      <!-- 2. Right Column: Open Profile Dossier (Hairline-Separated, Zero Boxes) -->
+      <aside class="about-editorial-dossier reveal delay-2">
         <div class="facts-status-row">
           <span class="facts-status-pill">
             <span class="status-pulse-dot"></span>
@@ -60,58 +52,78 @@
           <span class="facts-timezone">GMT+6 • Dhaka</span>
         </div>
 
-        <!-- Quick Facts List -->
-        <div class="facts-list">
+        <dl class="dossier-list">
           @for (fact of quickFacts; track fact.labelKey) {
-            <div class="fact-item">
-              <div class="fact-icon-wrapper">
-                <i class="fa-solid" [ngClass]="fact.icon"></i>
-              </div>
-              <div class="fact-content">
-                <span class="fact-label">{{ t.t(fact.labelKey) }}</span>
-                <span class="fact-val">{{ t.t(fact.valueKey) }}</span>
-              </div>
+            <div class="dossier-row">
+              <dt class="dossier-term">
+                <i class="fa-solid dossier-icon" [ngClass]="fact.icon"></i>
+                <span>{{ t.t(fact.labelKey) }}</span>
+              </dt>
+              <dd class="dossier-val">{{ t.t(fact.valueKey) }}</dd>
             </div>
           }
-        </div>
+        </dl>
 
-        <!-- Mini Developer Ethos Quote -->
-        <div class="ethos-box">
-          <i class="fa-solid fa-quote-left ethos-icon"></i>
-          <p class="ethos-text">
-            "What doesn't kill you makes you stronger."
-          </p>
-        </div>
-      </div>
+        <blockquote class="editorial-quote">
+          <p>"What doesn't kill you makes you stronger."</p>
+        </blockquote>
+      </aside>
 
     </div>
 
-    <!-- 3. Merged Technical Toolkit / Skills Grid -->
+    <!-- 3. Borderless Architectural Technical Index -->
     <div id="skills" class="merged-skills-block">
       <div class="merged-skills-header reveal">
-        <span class="merged-skills-label">
-          <i class="fa-solid fa-code mr-1.5"></i>{{ t.t('skills.title') }}
-        </span>
-        <span class="merged-skills-sub">{{ t.t('skills.subtitle') }}</span>
+        <div class="skills-title-stack">
+          <span class="merged-skills-label">
+            <i class="fa-solid fa-code mr-1.5"></i>{{ t.t('skills.title') }}
+          </span>
+          <span class="merged-skills-sub">{{ t.t('skills.subtitle') }}</span>
+        </div>
+
+        <div class="skills-filter-rail" role="tablist" aria-label="Filter technologies by domain">
+          <button
+            type="button"
+            role="tab"
+            class="skills-filter-tab"
+            [class.is-active]="activeSkillFilter() === 'all'"
+            [attr.aria-selected]="activeSkillFilter() === 'all'"
+            (click)="setSkillFilter('all')">
+            All
+          </button>
+          @for (cat of skillCategories; track cat.key) {
+            <button
+              type="button"
+              role="tab"
+              class="skills-filter-tab"
+              [class.is-active]="activeSkillFilter() === cat.key"
+              [attr.aria-selected]="activeSkillFilter() === cat.key"
+              [style.--tab-accent]="getCategoryAccent(cat.key)"
+              (click)="setSkillFilter(cat.key)">
+              {{ t.t('skills.' + cat.key) }}
+            </button>
+          }
+        </div>
       </div>
 
-      <div class="merged-skills-grid">
-        @for (cat of skillCategories; track cat.key; let i = $index) {
+      <div class="skills-ledger">
+        @for (cat of visibleSkillCategories; track cat.key; let i = $index) {
           <div
-            class="merged-skill-card glass-card reveal"
-            [class.delay-1]="(i % 3) === 0"
-            [class.delay-2]="(i % 3) === 1"
-            [class.delay-3]="(i % 3) === 2"
-          >
-            <div class="skill-card-head">
-              <div class="skill-icon-box">
-                <i class="fa-solid" [ngClass]="cat.icon"></i>
-              </div>
-              <h3 class="skill-cat-name">{{ t.t('skills.' + cat.key) }}</h3>
+            class="skill-row"
+            [style.--row-accent]="getCategoryAccent(cat.key)">
+            <div class="skill-row__meta">
+              <span class="skill-row__idx">0{{ i + 1 }}</span>
+              <i class="fa-solid skill-row__icon" [ngClass]="cat.icon"></i>
+              <h3 class="skill-row__name">{{ t.t('skills.' + cat.key) }}</h3>
+              <span class="skill-row__count">{{ cat.skills.length }}</span>
             </div>
-            <div class="skill-badges-wrap">
+
+            <div class="skill-row__items">
               @for (skill of cat.skills; track skill) {
-                <span class="tech-badge">{{ skill }}</span>
+                <span class="skill-token">
+                  <span class="skill-token__dot" aria-hidden="true"></span>
+                  <span>{{ skill }}</span>
+                </span>
               }
             </div>
           </div>

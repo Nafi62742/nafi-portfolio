@@ -1,0 +1,65 @@
+<section class="telemetry-section">
+  <div class="telemetry-container reveal">
+    <div class="telemetry-card glass-card">
+      <div class="telemetry-header">
+        <div class="telemetry-title-group">
+          <span class="telemetry-live-badge">
+            <span class="telemetry-pulse-dot" aria-hidden="true"></span>
+            LIVE ARCHITECTURE &amp; RESEARCH LAB
+          </span>
+          <h3 class="telemetry-heading">AWS Cloud · Data Analysis · Applied ML</h3>
+        </div>
+
+        <div class="telemetry-tabs" role="tablist" aria-label="Interactive telemetry mode">
+          <button
+            type="button"
+            role="tab"
+            class="telemetry-tab"
+            [class.is-active]="mode() === 'aws'"
+            [attr.aria-selected]="mode() === 'aws'"
+            (click)="setMode('aws')">
+            <i class="fa-brands fa-aws"></i>
+            <span>AWS Pipeline</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="telemetry-tab"
+            [class.is-active]="mode() === 'forecast'"
+            [attr.aria-selected]="mode() === 'forecast'"
+            (click)="setMode('forecast')">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Forecast Signal</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="telemetry-tab"
+            [class.is-active]="mode() === 'ml'"
+            [attr.aria-selected]="mode() === 'ml'"
+            (click)="setMode('ml')">
+            <i class="fa-solid fa-brain"></i>
+            <span>ML Convergence</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="telemetry-stage">
+        <canvas
+          #vizCanvas
+          class="telemetry-canvas"
+          width="760"
+          height="240"
+          aria-label="Interactive live visualization of AWS serverless pipeline, time-series forecast, and ML model convergence"
+          (mousemove)="onCanvasMove($event)"
+          (mouseleave)="onCanvasLeave()">
+        </canvas>
+      </div>
+
+      <div class="telemetry-footer">
+        <i class="fa-solid fa-terminal"></i>
+        <span>{{ caption() }}</span>
+      </div>
+    </div>
+  </div>
+</section>

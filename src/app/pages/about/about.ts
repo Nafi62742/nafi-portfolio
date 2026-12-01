@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject } from "@angular/core";
+import { Component, inject, signal } from "@angular/core";
 
 import { SkillCategory } from "@models/portfolio.models";
 import { PortfolioService } from "@services/portfolio.service";
@@ -39,6 +39,51 @@ export class AboutComponent {
 
   /** Categorized technical skills merged into the About section. */
   public readonly skillCategories: Array<SkillCategory> = this.portfolio.getSkillCategories();
+
+  /** Currently selected skill category filter key ('all' or a category key). */
+  public readonly activeSkillFilter = signal<string>("all");
+
+  /** Accent color mapping per technical domain for the borderless architectural index. */
+  private readonly categoryAccents: Record<string, string> = {
+    cat_cloud: "#38bdf8",
+    cat_backend: "#10b981",
+    cat_mobile: "#06b6d4",
+    cat_frontend: "#818cf8",
+    cat_database: "#f59e0b",
+    cat_tools: "#a78bfa",
+  };
+
+  /**
+   * Returns the filtered skill categories based on the active tab.
+   *
+   * @returns Array of visible SkillCategory entries
+   */
+  public get visibleSkillCategories(): Array<SkillCategory> {
+    const filter: string = this.activeSkillFilter();
+    if (filter === "all") {
+      return this.skillCategories;
+    }
+    return this.skillCategories.filter((cat: SkillCategory) => cat.key === filter);
+  }
+
+  /**
+   * Selects a skill domain filter tab.
+   *
+   * @param key - Category key or 'all'
+   */
+  public setSkillFilter(key: string): void {
+    this.activeSkillFilter.set(key);
+  }
+
+  /**
+   * Returns the accent hex color assigned to a skill category.
+   *
+   * @param key - Category key
+   * @returns Hex color string
+   */
+  public getCategoryAccent(key: string): string {
+    return this.categoryAccents[key] ?? "#38bdf8";
+  }
 
   /** Compact stat items shown inside the story card. */
   public readonly stats: Array<StatCard> = [

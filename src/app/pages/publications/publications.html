@@ -101,6 +101,17 @@
             }
 
             <div class="pub-action-btns">
+              @if (pub.bibtex) {
+                <button
+                  type="button"
+                  class="pub-bibtex-btn"
+                  [class.is-copied]="copiedBibTitle() === pub.title"
+                  (click)="copyBibtex(pub)">
+                  <i class="fa-solid" [ngClass]="copiedBibTitle() === pub.title ? 'fa-check' : 'fa-quote-right'"></i>
+                  <span>{{ copiedBibTitle() === pub.title ? 'BibTeX Copied' : 'Copy BibTeX' }}</span>
+                </button>
+              }
+
               <a [routerLink]="['/publication', toSlug(pub.title)]" class="pub-details-btn">
                 <span>Insights</span>
                 <i class="fa-solid fa-arrow-right details-arrow"></i>

@@ -81,18 +81,39 @@
   gap: 0.85rem;
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 380ms ease,
+              box-shadow 380ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 380ms cubic-bezier(0.16, 1, 0.3, 1);
 
   @media (min-width: 640px) {
     padding: 1.35rem 1.65rem;
   }
 
+  &.scroll-dim {
+    opacity: 0.78;
+    transform: scale(0.992);
+  }
+
+  &.scroll-focus,
   &:hover {
-    transform: translateY(-3px);
-    border-color: var(--glass-card-hover-border);
-    box-shadow: var(--glass-card-hover-shadow);
+    opacity: 1;
+    transform: translateY(-4px) scale(1.01);
+    border-color: var(--pub-color, var(--glass-card-hover-border));
+    box-shadow: 0 16px 38px -18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.14);
+
+    :host-context([data-theme="light"]) & {
+      border-color: rgba(4, 120, 87, 0.42);
+      box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(4, 120, 87, 0.16);
+
+      .pub-title {
+        color: #065f46;
+      }
+    }
+  }
+
+  :host-context([data-theme="light"]) & {
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
   }
 }
 
@@ -105,7 +126,8 @@
   opacity: 0;
   transition: opacity 300ms ease;
 
-  .pub-card:hover & {
+  .pub-card:hover &,
+  .pub-card.scroll-focus & {
     opacity: 1;
   }
 }
@@ -236,7 +258,7 @@
   background: rgba(0, 0, 0, 0.12);
   border-left: 3px solid #6366f1;
 
-  [data-theme="light"] & {
+  :host-context([data-theme="light"]) & {
     background: rgba(0, 0, 0, 0.03);
   }
 }
@@ -296,8 +318,42 @@
 .pub-action-btns {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.65rem;
   margin-left: auto;
+
+  @media (max-width: 640px) {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+.pub-bibtex-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: 'Fira Code', monospace;
+  padding: 0.32rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--highlight-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  transition: all 200ms ease;
+
+  &:hover {
+    border-color: var(--pub-color, #6366f1);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+  }
+
+  &.is-copied {
+    border-color: #10b981;
+    color: #10b981;
+    background: rgba(16, 185, 129, 0.1);
+  }
 }
 
 .pub-details-btn {

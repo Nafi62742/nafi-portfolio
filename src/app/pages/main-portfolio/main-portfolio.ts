@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 
 import { AboutComponent } from '@pages/about/about';
 import { ContactComponent } from '@pages/contact/contact';
@@ -9,7 +9,8 @@ import { HeroComponent } from '@pages/hero/hero';
 import { ProjectsComponent } from '@pages/projects/projects';
 import { PublicationsComponent } from '@pages/publications/publications';
 import { RunmateComponent } from '@pages/runmate/runmate';
-import { initRevealObserver } from '@utils/viewport.util';
+import { ScrollRailComponent } from '@shared-components/scroll-rail/scroll-rail.component';
+import { initRevealObserver, initScrollSpotlight, initSectionStageObserver } from '@utils/viewport.util';
 
 /**
  * Root shell component that hosts all portfolio sections on the main page.
@@ -19,6 +20,7 @@ import { initRevealObserver } from '@utils/viewport.util';
   standalone: true,
   imports: [
     CommonModule,
+    ScrollRailComponent,
     HeroComponent,
     AboutComponent,
     ExperienceComponent,
@@ -30,11 +32,23 @@ import { initRevealObserver } from '@utils/viewport.util';
   ],
   templateUrl: './main-portfolio.html'
 })
-export class MainPortfolioComponent implements OnInit {
+export class MainPortfolioComponent implements OnInit, OnDestroy {
+  private cleanupSpotlight: (() => void) | null = null;
+
   /**
-   * Angular lifecycle hook — initialises scroll-reveal animations after the DOM settles.
+   * Angular lifecycle hook — initialises scroll-reveal, section-stage transitions, and scroll spotlights.
    */
   public ngOnInit(): void {
-    setTimeout(() => initRevealObserver(), 200);
+    setTimeout(() => {
+      initRevealObserver();
+      initSectionStageObserver();
+      this.cleanupSpotlight = initScrollSpotlight();
+    }, 180);
+  }
+
+  public ngOnDestroy(): void {
+    if (this.cleanupSpotlight) {
+      this.cleanupSpotlight();
+    }
   }
 }

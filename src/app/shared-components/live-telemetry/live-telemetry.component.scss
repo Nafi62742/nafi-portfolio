@@ -1,0 +1,137 @@
+@keyframes telemetryPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.telemetry-section {
+  padding: 1.5rem 1rem 2.5rem;
+
+  @media (min-width: 640px) {
+    padding: 1.5rem 1.5rem 2.5rem;
+  }
+}
+
+.telemetry-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.telemetry-card {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg, rgba(15, 23, 42, 0.55));
+}
+
+.telemetry-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--highlight-bg, rgba(255, 255, 255, 0.02));
+}
+
+.telemetry-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.telemetry-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #38bdf8;
+
+  :host-context([data-theme="light"]) & {
+    color: #0284c7;
+  }
+}
+
+.telemetry-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  animation: telemetryPulse 1.8s ease-in-out infinite;
+}
+
+.telemetry-heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.telemetry-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.telemetry-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  padding: 0.42rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'Fira Code', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  transition: all 180ms ease;
+
+  &:hover {
+    border-color: #38bdf8;
+    color: var(--text-primary);
+  }
+
+  &.is-active {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: #38bdf8;
+    color: #38bdf8;
+
+    :host-context([data-theme="light"]) & {
+      background: rgba(2, 132, 199, 0.1);
+      border-color: #0284c7;
+      color: #0284c7;
+    }
+  }
+}
+
+.telemetry-stage {
+  padding: 0.75rem 1rem 0.25rem;
+}
+
+.telemetry-canvas {
+  display: block;
+  width: 100%;
+  height: 240px;
+  cursor: crosshair;
+}
+
+.telemetry-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.25rem;
+  border-top: 1px solid var(--border-color);
+  font-family: 'Fira Code', monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+
+  i {
+    color: #f59e0b;
+    flex-shrink: 0;
+  }
+}

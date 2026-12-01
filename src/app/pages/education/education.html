@@ -7,119 +7,88 @@
       <p class="education-subtitle">{{ t.t('education.subtitle') }}</p>
     </div>
 
-    <div class="education-layout">
-      <!-- Left Column: Academic Credentials -->
-      <div class="education-list">
-        <div class="column-header">
-          <div class="column-icon-badge">
-            <i class="fa-solid fa-graduation-cap"></i>
-          </div>
+    <div class="education-editorial-grid">
+      <!-- Left Column: Open Academic Credentials (Zero Boxes) -->
+      <div class="education-column reveal delay-1">
+        <div class="column-eyebrow">
+          <span class="eyebrow-idx">01</span>
+          <i class="fa-solid fa-graduation-cap eyebrow-icon"></i>
           <h3 class="column-title">Academic Background</h3>
         </div>
 
-        @for (edu of educations; track edu; let i = $index) {
-        <div
-          class="education-card glass-card reveal"
-          [class.delay-1]="i === 0"
-          [class.delay-2]="i === 1"
-          [class.delay-3]="i === 2"
-        >
-          <!-- Subtle Accent Line -->
-          <div class="card-accent-line"></div>
-
-          <div class="card-header-row">
-            <!-- Icon -->
-            <div class="education-icon-container">
-              <i class="fa-solid" [ngClass]="edu.icon"></i>
+        <div class="education-entries">
+          @for (edu of educations; track edu; let i = $index) {
+          <article class="education-entry">
+            <div class="entry-meta-bar">
+              <span class="entry-period">
+                <i class="fa-regular fa-calendar-days"></i>
+                {{ edu.period }}
+              </span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span class="entry-location">
+                <i class="fa-solid fa-location-dot"></i>
+                {{ edu.location }}
+              </span>
             </div>
 
-            <div class="card-title-group">
-              <h4 class="education-degree">{{ edu.degree }}</h4>
-              <div class="education-institution">
-                <i class="fa-solid fa-building-columns institution-icon"></i>
-                <span>{{ edu.institution }}</span>
-              </div>
+            <h4 class="education-degree">{{ edu.degree }}</h4>
+
+            <div class="education-institution">
+              <i class="fa-solid fa-building-columns institution-icon"></i>
+              <span>{{ edu.institution }}</span>
             </div>
-          </div>
 
-          <!-- Metadata Pill Strip (Period & Location, NO CGPA) -->
-          <div class="education-meta">
-            <span class="education-meta-item">
-              <i class="fa-regular fa-calendar-days meta-icon text-accent"></i>
-              <span>{{ edu.period }}</span>
-            </span>
-            <span class="meta-divider">•</span>
-            <span class="education-meta-item">
-              <i class="fa-solid fa-location-dot meta-icon text-primary-light"></i>
-              <span>{{ edu.location }}</span>
-            </span>
-          </div>
-
-          <!-- Key Coursework / Academic Highlights (if available) -->
-          @if (edu.coursework && edu.coursework.length) {
-          <div class="coursework-section">
-            <span class="coursework-label">
-              <i class="fa-solid fa-book-bookmark mr-1 text-accent"></i>
-              Core Coursework &amp; Focus:
-            </span>
-            <div class="coursework-container">
-              @for (course of edu.coursework; track course) {
-              <span class="coursework-badge">{{ course }}</span>
-              }
-            </div>
-          </div>
-          }
-        </div>
-        }
-      </div>
-
-      <!-- Right Column: Leadership & Extracurricular Activities -->
-      <div class="leadership-column">
-        <div class="column-header">
-          <div class="column-icon-badge leadership-icon-badge">
-            <i class="fa-solid fa-users-gear"></i>
-          </div>
-          <h3 class="column-title">Leadership &amp; Activities</h3>
-        </div>
-
-        <div class="leadership-card glass-card reveal delay-3">
-          <div class="card-accent-line"></div>
-
-          <div class="leadership-timeline">
-            @for (item of leadership; track item; let i = $index; let last = $last) {
-            <div
-              class="leadership-item reveal"
-              [class.pb-6]="!last"
-              [class.delay-4]="i === 0"
-              [class.delay-5]="i === 1"
-              [class.delay-6]="i === 2"
-            >
-              <!-- Timeline Marker -->
-              <div class="leadership-marker-col">
-                <div class="leadership-bullet"></div>
-                @if (!last) {
-                <div class="leadership-line"></div>
+            @if (edu.coursework && edu.coursework.length) {
+            <div class="coursework-section">
+              <span class="coursework-label">Core Coursework &amp; Focus</span>
+              <div class="coursework-inline-list">
+                @for (course of edu.coursework; track course) {
+                <span class="coursework-token">
+                  <span class="coursework-dot" aria-hidden="true"></span>
+                  <span>{{ course }}</span>
+                </span>
                 }
-              </div>
-
-              <!-- Content -->
-              <div class="leadership-content">
-                <div class="leadership-role-row">
-                  <h4 class="leadership-role">{{ item.role }}</h4>
-                  <span class="leadership-period">
-                    <i class="fa-regular fa-calendar-days mr-1"></i>
-                    {{ item.period }}
-                  </span>
-                </div>
-                <div class="leadership-organization">
-                  <i class="fa-solid fa-shield-halved org-icon"></i>
-                  <span>{{ item.organization }}</span>
-                </div>
-                <p class="leadership-desc">{{ item.description }}</p>
               </div>
             </div>
             }
+          </article>
+          }
+        </div>
+      </div>
+
+      <!-- Right Column: Open Leadership & Activities Timeline (Zero Boxes) -->
+      <div class="leadership-column reveal delay-2">
+        <div class="column-eyebrow">
+          <span class="eyebrow-idx">02</span>
+          <i class="fa-solid fa-users-gear eyebrow-icon"></i>
+          <h3 class="column-title">Leadership &amp; Activities</h3>
+        </div>
+
+        <div class="leadership-timeline">
+          @for (item of leadership; track item; let i = $index; let last = $last) {
+          <div class="leadership-item" [class.is-last]="last">
+            <!-- Timeline Marker -->
+            <div class="leadership-marker-col">
+              <div class="leadership-bullet"></div>
+              @if (!last) {
+              <div class="leadership-line"></div>
+              }
+            </div>
+
+            <!-- Content -->
+            <div class="leadership-content">
+              <div class="leadership-role-row">
+                <h4 class="leadership-role">{{ item.role }}</h4>
+                <span class="leadership-period">{{ item.period }}</span>
+              </div>
+              <div class="leadership-organization">
+                <i class="fa-solid fa-shield-halved org-icon"></i>
+                <span>{{ item.organization }}</span>
+              </div>
+              <p class="leadership-desc">{{ item.description }}</p>
+            </div>
           </div>
+          }
         </div>
       </div>
     </div>
