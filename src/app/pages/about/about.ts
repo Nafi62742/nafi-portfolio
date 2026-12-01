@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, signal } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, inject, OnDestroy, QueryList, signal, ViewChild, ViewChildren } from "@angular/core";
 
 import { SkillCategory } from "@models/portfolio.models";
 import { PortfolioService } from "@services/portfolio.service";
@@ -32,7 +32,13 @@ export interface QuickFact {
   templateUrl: "./about.html",
   styleUrl: "./about.scss",
 })
-export class AboutComponent {
+export class AboutComponent implements AfterViewInit, OnDestroy {
+  @ViewChild("skillTabRail", { static: false })
+  private readonly skillTabRail?: ElementRef<HTMLElement>;
+
+  @ViewChildren("skillTabBtn")
+  private readonly skillTabBtns?: QueryList<ElementRef<HTMLButtonElement>>;
+
   private readonly portfolio = inject(PortfolioService);
   public readonly t = inject(TranslateService);
   public readonly scroll = inject(ScrollService);
@@ -43,6 +49,15 @@ export class AboutComponent {
   /** Currently selected skill category filter key ('all' or a category key). */
   public readonly activeSkillFilter = signal<string>("all");
 
+  /** Sliding underline indicator geometry for the skill filter tabs. */
+  public readonly tabSliderLeft = signal<number>(0);
+  public readonly tabSliderWidth = signal<number>(0);
+  public readonly tabSliderReady = signal<boolean>(false);
+
+  private readonly handleResize = (): void => {
+    this.updateSkillSlider();
+  };
+
   /** Accent color mapping per technical domain for the borderless architectural index. */
   private readonly categoryAccents: Record<string, string> = {
     cat_cloud: "#38bdf8",
@@ -52,6 +67,23 @@ export class AboutComponent {
     cat_database: "#f59e0b",
     cat_tools: "#a78bfa",
   };
+
+  public ngAfterViewInit(): void {
+    if (typeof window === "undefined") {
+      return;
+    }
+    requestAnimationFrame(() => {
+      this.updateSkillSlider();
+      requestAnimationFrame(() => this.tabSliderReady.set(true));
+    });
+    window.addEventListener("resize", this.handleResize, { passive: true });
+  }
+
+  public ngOnDestroy(): void {
+    if (typeof window !== "undefined") {
+      window.removeEventListener("resize", this.handleResize);
+    }
+  }
 
   /**
    * Returns the filtered skill categories based on the active tab.
@@ -67,12 +99,33 @@ export class AboutComponent {
   }
 
   /**
-   * Selects a skill domain filter tab.
+   * Selects a skill domain filter tab and slides the shared underline to it.
    *
    * @param key - Category key or 'all'
    */
   public setSkillFilter(key: string): void {
     this.activeSkillFilter.set(key);
+    requestAnimationFrame(() => this.updateSkillSlider());
+  }
+
+  private updateSkillSlider(): void {
+    const rail: HTMLElement | undefined = this.skillTabRail?.nativeElement;
+    const btns: Array<ElementRef<HTMLButtonElement>> = this.skillTabBtns?.toArray() ?? [];
+    if (!rail || btns.length === 0) {
+      return;
+    }
+
+    const activeKey: string = this.activeSkillFilter();
+    const target: HTMLButtonElement | undefined = btns
+      .map((ref: ElementRef<HTMLButtonElement>) => ref.nativeElement)
+      .find((el: HTMLButtonElement) => el.dataset["tabKey"] === activeKey);
+
+    if (!target) {
+      return;
+    }
+
+    this.tabSliderLeft.set(target.offsetLeft);
+    this.tabSliderWidth.set(target.offsetWidth);
   }
 
   /**

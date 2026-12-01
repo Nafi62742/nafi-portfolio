@@ -4,11 +4,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { Publication } from '@models/portfolio.models';
 import { PortfolioService } from '@services/portfolio.service';
+import { SupabaseService } from '@services/supabase.service';
 import { AppRoutes } from '@utils/constants';
 
 /**
  * Publication detail page component. Loads a publication by slug from route params
- * and displays its full abstract, keywords, and external links.
+ * and displays its full abstract, BibTeX citation, keywords, and external links.
  */
 @Component({
   selector: 'app-publication-details',
@@ -21,14 +22,13 @@ export class PublicationDetailsComponent implements OnInit {
   /** Signal holding the currently loaded publication, or null if not yet loaded. */
   public readonly publication = signal<Publication | null>(null);
 
-  /**
-   * @param route - Activated route for reading URL params
-   * @param router - Angular router for navigation and redirects
-   * @param portfolioService - Portfolio data service for looking up publications
-   */
+  /** True briefly after the BibTeX citation has been copied to clipboard. */
+  public readonly bibtexCopied = signal<boolean>(false);
+
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly portfolioService = inject(PortfolioService);
+  private readonly supabase = inject(SupabaseService);
 
   /**
    * Angular lifecycle hook — loads the publication matching the route slug.
@@ -41,6 +41,7 @@ export class PublicationDetailsComponent implements OnInit {
         const found: Publication | undefined = this.portfolioService.getPublicationBySlug(slug);
         if (found) {
           this.publication.set(found);
+          this.bibtexCopied.set(false);
           window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
         } else {
           this.router.navigate([AppRoutes.HOME]);
@@ -50,10 +51,36 @@ export class PublicationDetailsComponent implements OnInit {
   }
 
   /**
-   * Navigates back to the publications list page.
+   * Navigates back to the publications section.
    */
   public goBack(): void {
     this.router.navigate(['/' + AppRoutes.PUBLICATIONS]);
+  }
+
+  /**
+   * Returns a clean venue type label (IEEE Conference Paper vs Journal Article).
+   */
+  public getPublicationType(venue: string): string {
+    if (venue.toLowerCase().includes('ieee') || venue.toLowerCase().includes('conference')) {
+      return 'IEEE Conference Paper';
+    }
+    return 'Journal Article';
+  }
+
+  /**
+   * Copies the publication's BibTeX citation to clipboard and logs analytics.
+   */
+  public copyBibtex(pub: Publication): void {
+    if (!pub.bibtex) {
+      return;
+    }
+    navigator.clipboard.writeText(pub.bibtex).then(() => {
+      this.bibtexCopied.set(true);
+      this.supabase.trackEvent('bibtex_copy', pub.title);
+      setTimeout(() => this.bibtexCopied.set(false), 2200);
+    }).catch((err: Error) => {
+      console.error('Failed to copy BibTeX:', err);
+    });
   }
 
   /**

@@ -97,6 +97,83 @@
         </div>
       </div>
 
+      <!-- Minimalistic Auto-Sliding Screenshot Showcase (Directly Below Title) -->
+      @if (p.screenshots && p.screenshots.length > 0) {
+        <section
+          class="hero-slider-section"
+          aria-label="Application screenshots slider"
+          (mouseenter)="pauseAutoSlide()"
+          (mouseleave)="resumeAutoSlide()">
+          <div class="slider-stage">
+            <span class="slider-counter">
+              {{ (activeSlideIndex() + 1).toString().padStart(2, '0') }} / {{ p.screenshots.length.toString().padStart(2, '0') }}
+            </span>
+
+            <button
+              type="button"
+              class="slider-fullscreen-btn"
+              (click)="openLightbox(activeSlideIndex())"
+              aria-label="View fullscreen">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+
+            @if (p.screenshots.length > 1) {
+              <button
+                type="button"
+                class="stage-nav-btn stage-nav-prev"
+                (click)="prevSlide()"
+                aria-label="Previous screenshot">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+            }
+
+            <div
+              class="stage-viewport"
+              (click)="openLightbox(activeSlideIndex())"
+              (keydown.enter)="openLightbox(activeSlideIndex())"
+              role="button"
+              tabindex="0"
+              [attr.aria-label]="'Open ' + p.name + ' screenshot ' + (activeSlideIndex() + 1) + ' fullscreen'">
+              @for (shot of p.screenshots; track shot; let idx = $index) {
+                @if (activeSlideIndex() === idx) {
+                  <img
+                    [src]="shot"
+                    [alt]="p.name + ' Screenshot ' + (idx + 1)"
+                    class="stage-main-img"
+                  />
+                }
+              }
+            </div>
+
+            @if (p.screenshots.length > 1) {
+              <button
+                type="button"
+                class="stage-nav-btn stage-nav-next"
+                (click)="nextSlide()"
+                aria-label="Next screenshot">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            }
+
+            @if (p.screenshots.length > 1) {
+              <div class="slider-dots" role="tablist" aria-label="Slide indicators">
+                @for (shot of p.screenshots; track shot; let idx = $index) {
+                  <button
+                    type="button"
+                    role="tab"
+                    class="slider-dot"
+                    [class.is-active]="activeSlideIndex() === idx"
+                    [attr.aria-selected]="activeSlideIndex() === idx"
+                    [attr.aria-label]="'Go to slide ' + (idx + 1)"
+                    (click)="goToSlide(idx)">
+                  </button>
+                }
+              </div>
+            }
+          </div>
+        </section>
+      }
+
       <!-- Main Content Grid -->
       <div class="details-grid">
         <!-- Left Column: Details & Media -->
@@ -223,50 +300,6 @@
                         }
                       </div>
                     }
-                  </div>
-                }
-              </div>
-            </div>
-          }
-
-          <!-- Screenshots Gallery Showcase -->
-          @if (p.screenshots && p.screenshots.length > 0) {
-            <div class="overview-card glass-card">
-              <div class="card-section-header">
-                <div class="header-icon-box" [style.background]="'rgba(' + hexToRgb(p.color) + ', 0.12)'">
-                  <i class="fa-solid fa-images" [style.color]="p.color"></i>
-                </div>
-                <div class="header-text-group">
-                  <h2 class="section-title">Application Interface & Screenshots</h2>
-                  <span class="section-subtitle-tag">Click any screenshot to view full resolution</span>
-                </div>
-                <span class="gallery-count-badge">{{ p.screenshots.length }} Screens</span>
-              </div>
-
-              <div class="screenshot-showcase-grid">
-                @for (screenshot of p.screenshots; track screenshot; let idx = $index) {
-                  <div
-                    class="screenshot-card group"
-                    (click)="openLightbox(idx)"
-                    (keydown.enter)="openLightbox(idx)"
-                    role="button"
-                    tabindex="0"
-                    [attr.aria-label]="'View ' + p.name + ' screenshot ' + (idx + 1) + ' fullscreen'"
-                  >
-                    <div class="screenshot-img-wrap">
-                      <img
-                        [src]="screenshot"
-                        [alt]="p.name + ' Screenshot ' + (idx + 1)"
-                        class="screenshot-img"
-                        loading="lazy"
-                      />
-                      <div class="screenshot-overlay">
-                        <div class="zoom-pill">
-                          <i class="fa-solid fa-magnifying-glass-plus"></i>
-                          <span>View Fullscreen</span>
-                        </div>
-                      </div>
-                    </div>
                   </div>
                 }
               </div>

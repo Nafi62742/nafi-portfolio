@@ -49,6 +49,71 @@
   overflow: hidden;
   cursor: pointer;
 
+  /* Cursor-following surface radial sheen */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(56, 189, 248, 0.11),
+      transparent 65%
+    );
+    transition: opacity 280ms ease;
+
+    :host-context([data-theme="light"]) & {
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(4, 120, 87, 0.085),
+        transparent 65%
+      );
+    }
+  }
+
+  /* Cursor-following 1px border radial sheen */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(56, 189, 248, 0.7),
+      transparent 70%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    transition: opacity 260ms ease;
+
+    :host-context([data-theme="light"]) & {
+      background: radial-gradient(
+        240px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(4, 120, 87, 0.65),
+        transparent 70%
+      );
+    }
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  &:hover::before,
+  &:hover::after {
+    opacity: 1;
+  }
+
   &:hover,
   &.revealed:hover {
     transform: translateY(-4px);
@@ -66,20 +131,6 @@
       border-color: rgba(4, 120, 87, 0.48);
       box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(4, 120, 87, 0.16);
     }
-  }
-}
-
-.top-accent-line {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2.5px;
-  opacity: 0.4;
-  transition: opacity 240ms ease;
-
-  .project-card:hover & {
-    opacity: 1;
   }
 }
 

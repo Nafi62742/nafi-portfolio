@@ -12,11 +12,13 @@
     </div>
 
     <!-- Desktop Nav Links -->
-    <ul class="nav-links-list" role="navigation">
+    <ul #navLinksList class="nav-links-list" role="navigation">
       @for (link of navLinks; track link) {
         <li>
           <button
+            #navLinkBtn
             [id]="'nav-' + link.id"
+            [attr.data-nav-id]="link.id"
             class="nav-link-btn"
             [class.nav-link-highlight]="link.highlight"
             [class.active]="isLinkActive(link.id)"
@@ -31,6 +33,13 @@
           </button>
         </li>
       }
+      <li
+        class="nav-active-slider"
+        aria-hidden="true"
+        [class.is-visible]="navSliderVisible()"
+        [style.transform]="'translate3d(' + navSliderLeft() + 'px, 0, 0)'"
+        [style.width.px]="navSliderWidth()">
+      </li>
     </ul>
 
     <!-- Actions -->

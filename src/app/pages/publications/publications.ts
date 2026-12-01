@@ -75,6 +75,21 @@ export class PublicationsComponent {
   }
 
   /**
+   * Updates card-local pointer coordinates (--mx, --my) for the radial hover sheen.
+   *
+   * @param event - Pointer move event on the publication card
+   */
+  public onCardMouseMove(event: MouseEvent): void {
+    const card: HTMLElement | null = event.currentTarget as HTMLElement | null;
+    if (!card) {
+      return;
+    }
+    const rect: DOMRect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  }
+
+  /**
    * Copies the BibTeX citation for a publication to the clipboard and logs the event.
    *
    * @param pub - The publication entry to copy BibTeX for

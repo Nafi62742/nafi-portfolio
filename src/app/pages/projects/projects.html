@@ -11,6 +11,7 @@
       <div
         (click)="navigateToProject(project)"
         (keydown.enter)="navigateToProject(project)"
+        (mousemove)="onCardMouseMove($event)"
         tabindex="0"
         role="button"
         class="project-card glass-card reveal"
@@ -21,12 +22,6 @@
         [class.delay-4]="(i % 4) === 3"
         [style.--accent-color]="project.color"
       >
-        <!-- Top accent line on hover -->
-        <div
-          class="top-accent-line"
-          [style.background]="'linear-gradient(90deg, transparent, ' + project.color + ', transparent)'"
-        ></div>
-
         <!-- 1. Compact Inline Header Row (Icon + Identity + Actions) -->
         <div class="card-header-row">
           <div

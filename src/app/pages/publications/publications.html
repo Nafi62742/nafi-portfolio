@@ -31,6 +31,7 @@
       @for (pub of publications; track pub.title; let i = $index) {
         <div
           class="pub-card glass-card reveal"
+          (mousemove)="onCardMouseMove($event)"
           [class.delay-1]="i === 0"
           [class.delay-2]="i === 1"
           [class.delay-3]="i === 2"
