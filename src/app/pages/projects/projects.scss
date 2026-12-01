@@ -114,6 +114,13 @@
     opacity: 1;
   }
 
+  @media (hover: none) {
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
   &:hover,
   &.revealed:hover {
     transform: translateY(-4px);

@@ -26,7 +26,7 @@
       <button
         type="button"
         class="theme-toggle-btn"
-        (click)="theme.toggle()"
+        (click)="theme.toggle($event)"
         id="ws-nav-theme-toggle"
         aria-label="Toggle theme">
         <i class="fa-solid" [class.fa-sun]="theme.isDark" [class.fa-moon]="!theme.isDark"></i>

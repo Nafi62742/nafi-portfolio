@@ -153,6 +153,13 @@
     opacity: 1;
   }
 
+  @media (hover: none) {
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
   &.scroll-dim {
     opacity: 0.78;
     transform: scale(0.992);

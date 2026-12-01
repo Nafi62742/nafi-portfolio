@@ -46,7 +46,7 @@
     <div class="actions-group">
       <button
         class="theme-toggle-btn"
-        (click)="theme.toggle()"
+        (click)="theme.toggle($event)"
         id="btn-theme-toggle"
         aria-label="Toggle theme">
         <i class="fa-solid" [class.fa-sun]="theme.isDark" [class.fa-moon]="!theme.isDark"></i>
