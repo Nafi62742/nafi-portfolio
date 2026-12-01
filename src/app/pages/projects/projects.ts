@@ -81,6 +81,21 @@ export class ProjectsComponent {
   }
 
   /**
+   * Updates card-local pointer coordinates (--mx, --my) for the radial hover sheen.
+   *
+   * @param event - Pointer move event on the project card
+   */
+  public onCardMouseMove(event: MouseEvent): void {
+    const card: HTMLElement | null = event.currentTarget as HTMLElement | null;
+    if (!card) {
+      return;
+    }
+    const rect: DOMRect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  }
+
+  /**
    * Navigates to the detail page for the given project.
    *
    * @param project - The project to navigate to

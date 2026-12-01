@@ -81,10 +81,12 @@
           <span class="merged-skills-sub">{{ t.t('skills.subtitle') }}</span>
         </div>
 
-        <div class="skills-filter-rail" role="tablist" aria-label="Filter technologies by domain">
+        <div #skillTabRail class="skills-filter-rail" role="tablist" aria-label="Filter technologies by domain">
           <button
+            #skillTabBtn
             type="button"
             role="tab"
+            data-tab-key="all"
             class="skills-filter-tab"
             [class.is-active]="activeSkillFilter() === 'all'"
             [attr.aria-selected]="activeSkillFilter() === 'all'"
@@ -93,8 +95,10 @@
           </button>
           @for (cat of skillCategories; track cat.key) {
             <button
+              #skillTabBtn
               type="button"
               role="tab"
+              [attr.data-tab-key]="cat.key"
               class="skills-filter-tab"
               [class.is-active]="activeSkillFilter() === cat.key"
               [attr.aria-selected]="activeSkillFilter() === cat.key"
@@ -103,6 +107,13 @@
               {{ t.t('skills.' + cat.key) }}
             </button>
           }
+          <span
+            class="skills-tab-slider"
+            aria-hidden="true"
+            [class.is-ready]="tabSliderReady()"
+            [style.transform]="'translate3d(' + tabSliderLeft() + 'px, 0, 0)'"
+            [style.width.px]="tabSliderWidth()">
+          </span>
         </div>
       </div>
 

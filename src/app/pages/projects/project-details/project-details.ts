@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, OnInit, inject, signal } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -10,8 +10,8 @@ import { AppRoutes } from '@utils/constants';
 
 /**
  * Project detail page component. Loads a project by slug from route params
- * and displays its full details including an interactive screenshot lightbox,
- * architecture breakdown, and an embedded YouTube video.
+ * and displays its full details including an auto-sliding screenshot showcase,
+ * interactive lightbox, architecture breakdown, and embedded YouTube video.
  */
 @Component({
   selector: 'app-project-details',
@@ -20,7 +20,7 @@ import { AppRoutes } from '@utils/constants';
   templateUrl: './project-details.html',
   styleUrl: './project-details.scss'
 })
-export class ProjectDetailsComponent implements OnInit {
+export class ProjectDetailsComponent implements OnInit, OnDestroy {
   /** Signal holding the currently loaded project, or null if not yet loaded. */
   public readonly project = signal<Project | null>(null);
 
@@ -30,24 +30,23 @@ export class ProjectDetailsComponent implements OnInit {
   /** Signal holding the currently active image index in the lightbox modal, or null when closed. */
   public readonly selectedImageIndex = signal<number | null>(null);
 
+  /** Signal holding the currently displayed slide index in the inline screenshot slider. */
+  public readonly activeSlideIndex = signal<number>(0);
+
   /** Signal tracking the selected feature tab when viewing RunMate Club. */
   public readonly activeFeatureTab = signal<'runners' | 'races' | 'organizers' | 'tech'>('runners');
 
   /** RunMate feature dataset for the RunMate Club detail page. */
   public readonly runmateData: RunMateData;
 
-  /**
-   * @param route - Activated route for reading URL params
-   * @param router - Angular router for navigation and redirects
-   * @param portfolioService - Portfolio data service for looking up projects
-   * @param sanitizer - DOM sanitizer for creating safe YouTube embed URLs
-   * @param t - Translation service for i18n labels
-   */
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly portfolioService = inject(PortfolioService);
   private readonly sanitizer = inject(DomSanitizer);
   public readonly t = inject(TranslateService);
+
+  private autoSlideTimer: ReturnType<typeof setInterval> | null = null;
+  private isSliderPaused = false;
 
   constructor() {
     this.runmateData = this.portfolioService.getRunMateData();
@@ -84,6 +83,81 @@ export class ProjectDetailsComponent implements OnInit {
       } else if (event.key === 'ArrowLeft') {
         this.prevLightboxImage();
       }
+      return;
+    }
+
+    const screenshots: Array<string> | undefined = this.project()?.screenshots;
+    if (screenshots && screenshots.length > 1) {
+      if (event.key === 'ArrowRight') {
+        this.nextSlide();
+      } else if (event.key === 'ArrowLeft') {
+        this.prevSlide();
+      }
+    }
+  }
+
+  /**
+   * Advances the inline screenshot slider to the next slide.
+   */
+  public nextSlide(): void {
+    const len: number = this.project()?.screenshots?.length ?? 0;
+    if (len > 1) {
+      this.activeSlideIndex.update((i: number) => (i + 1) % len);
+    }
+  }
+
+  /**
+   * Moves the inline screenshot slider to the previous slide.
+   */
+  public prevSlide(): void {
+    const len: number = this.project()?.screenshots?.length ?? 0;
+    if (len > 1) {
+      this.activeSlideIndex.update((i: number) => (i - 1 + len) % len);
+    }
+  }
+
+  /**
+   * Jumps the inline screenshot slider to a specific index.
+   */
+  public goToSlide(index: number): void {
+    this.activeSlideIndex.set(index);
+  }
+
+  /**
+   * Pauses auto-sliding while the user hovers or interacts with the slider.
+   */
+  public pauseAutoSlide(): void {
+    this.isSliderPaused = true;
+  }
+
+  /**
+   * Resumes auto-sliding when the pointer leaves the slider.
+   */
+  public resumeAutoSlide(): void {
+    this.isSliderPaused = false;
+  }
+
+  public ngOnDestroy(): void {
+    this.stopAutoSlide();
+  }
+
+  private startAutoSlide(): void {
+    this.stopAutoSlide();
+    const len: number = this.project()?.screenshots?.length ?? 0;
+    if (len <= 1 || typeof window === 'undefined') {
+      return;
+    }
+    this.autoSlideTimer = setInterval(() => {
+      if (!this.isSliderPaused && this.selectedImageIndex() === null) {
+        this.nextSlide();
+      }
+    }, 3500);
+  }
+
+  private stopAutoSlide(): void {
+    if (this.autoSlideTimer !== null) {
+      clearInterval(this.autoSlideTimer);
+      this.autoSlideTimer = null;
     }
   }
 
@@ -98,6 +172,8 @@ export class ProjectDetailsComponent implements OnInit {
         const foundProject: Project | undefined = this.portfolioService.getProjectBySlug(slug);
         if (foundProject) {
           this.project.set(foundProject);
+          this.activeSlideIndex.set(0);
+          this.startAutoSlide();
           if (foundProject.youtube) {
             const safeUrl: SafeResourceUrl | undefined = this.getSafeYoutubeUrl(foundProject.youtube);
             if (safeUrl) {

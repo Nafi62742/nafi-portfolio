@@ -330,6 +330,10 @@
   cursor: pointer;
   transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease, opacity 200ms ease;
 
+  @media (max-width: 639px) {
+    width: 100%;
+  }
+
   :host-context([data-theme="light"]) & {
     background: #047857;
     box-shadow: 0 6px 18px rgba(4, 120, 87, 0.24);

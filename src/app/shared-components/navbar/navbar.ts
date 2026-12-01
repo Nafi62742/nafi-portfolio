@@ -1,5 +1,5 @@
 
-import { Component, inject, signal } from '@angular/core';
+import { AfterViewInit, Component, effect, ElementRef, inject, OnDestroy, QueryList, signal, ViewChild, ViewChildren } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { ScrollService } from '@services/scroll.service';
@@ -8,7 +8,7 @@ import { TranslateService } from '@services/translate.service';
 
 /**
  * Navbar component with responsive mobile menu, active section tracking,
- * and scroll-based navigation.
+ * sliding active underline indicator, and scroll-based navigation.
  */
 @Component({
   selector: 'app-navbar',
@@ -17,9 +17,20 @@ import { TranslateService } from '@services/translate.service';
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss'
 })
-export class NavbarComponent {
+export class NavbarComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('navLinksList', { static: false })
+  private readonly navLinksList?: ElementRef<HTMLUListElement>;
+
+  @ViewChildren('navLinkBtn')
+  private readonly navLinkBtns?: QueryList<ElementRef<HTMLButtonElement>>;
+
   /** Signal tracking whether the mobile menu is open. */
   public readonly menuOpen = signal<boolean>(false);
+
+  /** Sliding underline indicator geometry for desktop nav links. */
+  public readonly navSliderLeft = signal<number>(0);
+  public readonly navSliderWidth = signal<number>(0);
+  public readonly navSliderVisible = signal<boolean>(false);
 
   /**
    * Getter to check if the navbar should be in scrolled state (solid background).
@@ -39,16 +50,65 @@ export class NavbarComponent {
     { key: 'nav.contact',      id: 'contact' }
   ];
 
-  /**
-   * @param scroll - Scroll service for section navigation
-   * @param theme - Theme service for light/dark mode toggling
-   * @param t - Translation service for i18n labels
-   * @param router - Angular router for page-level navigation
-   */
   public readonly scroll = inject(ScrollService);
   public readonly theme = inject(ThemeService);
   public readonly t = inject(TranslateService);
   private readonly router = inject(Router);
+
+  private readonly handleResize = (): void => {
+    this.updateNavSlider();
+  };
+
+  constructor() {
+    effect(() => {
+      // Re-run whenever activeSection changes during scrolling
+      this.scroll.activeSection();
+      if (typeof window !== 'undefined') {
+        requestAnimationFrame(() => this.updateNavSlider());
+      }
+    });
+  }
+
+  public ngAfterViewInit(): void {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    requestAnimationFrame(() => this.updateNavSlider());
+    window.addEventListener('resize', this.handleResize, { passive: true });
+  }
+
+  public ngOnDestroy(): void {
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('resize', this.handleResize);
+    }
+  }
+
+  private updateNavSlider(): void {
+    const list: HTMLUListElement | undefined = this.navLinksList?.nativeElement;
+    const btns: Array<ElementRef<HTMLButtonElement>> = this.navLinkBtns?.toArray() ?? [];
+    if (!list || btns.length === 0 || (this.router.url !== '/' && this.router.url.length > 0)) {
+      this.navSliderVisible.set(false);
+      return;
+    }
+
+    const activeId: string = this.scroll.activeSection();
+    const target: HTMLButtonElement | undefined = btns
+      .map((ref: ElementRef<HTMLButtonElement>) => ref.nativeElement)
+      .find((el: HTMLButtonElement) => el.dataset['navId'] === activeId);
+
+    if (!target || target.offsetWidth === 0) {
+      this.navSliderVisible.set(false);
+      return;
+    }
+
+    const listRect: DOMRect = list.getBoundingClientRect();
+    const btnRect: DOMRect = target.getBoundingClientRect();
+    const inset = 10;
+
+    this.navSliderLeft.set(btnRect.left - listRect.left + inset);
+    this.navSliderWidth.set(Math.max(16, btnRect.width - inset * 2));
+    this.navSliderVisible.set(true);
+  }
 
   /**
    * Checks if a given nav link is currently active based on scroll tracking.
