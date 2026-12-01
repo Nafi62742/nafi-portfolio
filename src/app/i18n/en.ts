@@ -303,7 +303,7 @@ export const EN: TranslationSchema = {
     sending:             'Sending...',
     success_msg:         'Message sent! I\'ll get back to you soon.',
     or_reach:            'Or reach me directly',
-    location:            'Dhaka, Bangladesh'
+    location:            '305-306, Pirerbag, Jhillpar, Mirpur, Dhaka'
   },
   footer: {
     built_with:  'Built by Nafi Ahmed',

@@ -25,7 +25,7 @@
           @for (info of contactInfo; track info) {
             @if (info.href) {
               <a [href]="info.href"
-                [target]="info.label === 'WhatsApp' ? '_blank' : '_self'"
+                [target]="info.label === 'WhatsApp' || info.label === 'Location' ? '_blank' : '_self'"
                 rel="noopener noreferrer"
                 (click)="info.label === 'Email' ? copyEmail(info.value, $event) : null"
                 class="channel-row channel-row--interactive">
