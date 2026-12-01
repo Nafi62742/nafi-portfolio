@@ -243,11 +243,16 @@
   border-left: 2.5px solid var(--hero-accent);
 
   p {
-    font-size: 0.9rem;
+    font-size: 0.94rem;
     font-style: italic;
-    color: var(--text-secondary);
+    font-weight: 600;
+    color: var(--text-primary);
     line-height: 1.6;
     margin: 0;
+
+    :host-context([data-theme="light"]) & {
+      color: #065f46;
+    }
   }
 }
 
@@ -377,7 +382,11 @@
   gap: 0.85rem;
   padding: 1.2rem 0.75rem;
   border-bottom: 1px solid var(--border-color);
-  transition: background-color 220ms ease, padding-left 220ms ease;
+  transition: background-color 240ms ease, padding-left 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease;
+
+  &.scroll-dim {
+    opacity: 0.56;
+  }
 
   @media (min-width: 768px) {
     grid-template-columns: 240px minmax(0, 1fr);
@@ -402,7 +411,9 @@
 
   &:hover,
   &.scroll-focus {
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.065) 0%, transparent 78%);
+    opacity: 1;
+    padding-left: 1.35rem;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.08) 0%, transparent 78%);
 
     :host-context([data-theme="light"]) & {
       background: linear-gradient(90deg, rgba(4, 120, 87, 0.065) 0%, transparent 78%);
