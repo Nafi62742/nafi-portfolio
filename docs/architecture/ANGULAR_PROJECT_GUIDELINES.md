@@ -2,6 +2,8 @@
 
 This document serves as an architectural blueprint and reference guide for bootstrapping and developing new lightweight, highly performant, standalone Angular (v17+) applications. It generalizes the design patterns, Signal-based state management, custom lightweight translation system, and viewport-driven animation systems used in the portfolio codebase.
 
+> **Scope:** The folder layout, aliases and code conventions below are the ones this repository actually uses (verified December 2026). For how *this* app is wired — routes, services, Supabase, Workstation module — see [SYSTEM_ARCHITECTURE.md](./SYSTEM_ARCHITECTURE.md).
+
 ---
 
 ## 1. Project Initialization & Tooling
@@ -19,14 +21,26 @@ ng add @angular-eslint/schematics
 
 ### Essential Dev Rules
 1. **Always Lint:** Run the linter (`npm run lint` or `ng lint`) after making changes to verify there are zero warnings or errors.
-2. **Strict Typing:** Never use `any`. Define strong interfaces under `src/app/core/models/`.
+2. **Strict Typing:** Never use `any`. Define strong interfaces under `src/app/models/` and import them via `@models/*`.
 3. **No Hidden State:** Rely on Angular Signals for UI states (theme, active paths, responsive state) and services for business data.
+4. **Path Aliases Only:** Never use `../../` imports — use the aliases from `tsconfig.json` (`@pages/*`, `@shared-components/*`, `@services/*`, `@models/*`, `@utils/*`, `@routing/*`, `@i18n/*`, `@env/*`, `@app/*`).
+
+### Code Conventions (as followed in this codebase)
+- Explicit access modifiers on every class member (`public` / `private`) and `readonly` for injected services and signals.
+- Dependency injection with `inject()` rather than constructor parameters.
+- Explicit type annotations on fields and locals (`const items: Array<Project> = …`), `Array<T>` generic style.
+- `null` instead of `''` as the empty/cleared value for optional strings (e.g. form fields).
+- JSDoc on every class and method, with `@param` / `@returns`.
+- Import order: Angular → RxJS → path aliases, alphabetized, blank line between groups.
+- Built-in control flow (`@if`, `@for`) in templates.
+
+> **Note:** `.eslintrc.json` currently enforces only `eslint:recommended`, `@typescript-eslint/recommended`, `@angular-eslint` recommended + template accessibility rules and the `app` selector prefix. The JSDoc, typedef, import-order and no-relative-import rules described in `.agents/workflows/fix-lint.md` are conventions, not yet configured lint rules (`eslint-plugin-jsdoc` and `eslint-plugin-import` are installed but not enabled).
 
 ---
 
 ## 2. Directory Structure
 
-Maintain a clean separation between **Core** systems (global singletons, configs, utils, services), **Shared** components (reusable UI elements), and **Features** (lazy-loaded pages or sections).
+Keep a flat, role-based layout under `src/app/`: **services** (root-provided singletons), **models**, **utils**, **i18n**, **routing**, **shared-components** (reusable UI used across pages) and **pages** (route targets and home-page sections). Each folder has its own path alias.
 
 ```
 src/
@@ -39,25 +53,33 @@ src/
 │   ├── _mixins.scss            # Reusable UI mixins (glassmorphism, buttons, grids)
 │   └── _animations.scss        # CSS keyframes and Scroll Reveal classes
 │
+├── environments/
+│   └── environment.ts          # Public runtime config (API URLs, publishable keys)   → @env/*
+│
 └── app/
     ├── app.config.ts           # Bootstrapping providers (routes, animations, HTTP)
-    ├── app.component.ts        # Root layout wrapper
+    ├── app.component.ts        # Root layout wrapper (global background, navbar, footer)
     ├── app.component.html      # Outer template (<router-outlet>)
     │
-    ├── core/                   # Singletons & structural logic
-    │   ├── models/             # Strictly typed interfaces and type definitions
-    │   ├── services/           # Global services (Theme, Translation, Viewport/Scroll)
-    │   └── utils/              # Helper utilities (IntersectionObserver, text animators)
+    ├── routing/app.routes.ts   # Route table                                          → @routing/*
+    ├── i18n/en.ts              # TranslationSchema + EN dictionary                    → @i18n/*
+    ├── models/                 # Strictly typed interfaces and type definitions       → @models/*
+    ├── services/               # Root singletons (Theme, Translate, Scroll, data)     → @services/*
+    ├── utils/                  # Helpers (IntersectionObserver, animators, constants) → @utils/*
     │
-    ├── shared/                 # Reusable UI components
-    │   ├── navbar/             # Sticky navigation with glassmorphism and scroll-tracking
+    ├── shared-components/      # Reusable UI                                          → @shared-components/*
+    │   ├── navbar/             # Sticky navigation with glassmorphism, scroll-tracking, theme toggle
     │   ├── footer/             # Global footer
-    │   └── theme-toggle/       # Visual switch for Light/Dark mode
+    │   └── starfield/          # Global canvas background
     │
-    └── features/               # Core features or page modules (lazy loaded)
-        ├── home/               # Landing/Hero page
-        └── project-details/    # Nested details sub-route
+    └── pages/                  # Route targets and page sections                      → @pages/*
+        ├── main-portfolio/     # Shell that stacks the home-page sections
+        ├── hero/ about/ …      # One folder per section: <name>.ts / .html / .scss
+        └── projects/
+            └── project-details/  # Detail route nested beside its list section
 ```
+
+File naming: pages, `navbar` and `footer` use `<name>.ts` / `.html` / `.scss` with no `.component` suffix, and that is what the generators produce. The canvas and scroll components (`starfield`, `hero-sphere`, `scroll-rail`, `live-telemetry`) still use `<name>.component.*`. Services are `<name>.service.ts`. Scaffold them with `npm run g:page`, `npm run g:shared-component` and `npm run g:service`.
 
 ---
 
@@ -151,7 +173,9 @@ Create reusable decorators to encapsulate premium styles like Glassmorphism and 
 
 Use Angular Signals (`signal`, `computed`, `effect`) inside services to manage global state with minimal change detection footprint.
 
-### A. Theme Management (`src/app/core/services/theme.service.ts`)
+### A. Theme Management (`src/app/services/theme.service.ts`)
+
+> Simplified pattern. The real service in this repo defaults to **light**, stores the choice under `portfolio-theme`, exposes `toggle(event)` with a View Transitions circular-reveal animation, and is initialised explicitly from `AppComponent.ngOnInit()` via `init()`.
 ```typescript
 import { Injectable, signal, effect } from '@angular/core';
 
@@ -189,7 +213,9 @@ export class ThemeService {
 }
 ```
 
-### B. Viewport Scroll Observer (`src/app/core/services/scroll.service.ts`)
+### B. Viewport Scroll Observer (`src/app/services/scroll.service.ts`)
+
+> Simplified pattern. The real service uses a throttled RxJS `fromEvent(window, 'scroll')` stream (100 ms), tracks `activeSection` against an ordered `sections` array, and restores the scroll position when returning from detail routes.
 Track navbar background changes and current active section in standard single-page sites.
 
 ```typescript
@@ -227,11 +253,16 @@ export class ScrollService {
 
 Instead of loading dynamic JSON files over HTTP, use strongly typed TypeScript dictionaries for static content. This guarantees build-time validation, autocomplete, and instant loading.
 
-### A. Language Dict Constants (`src/app/core/i18n/en.ts`)
-Define static translations inside dictionary files:
+### A. Language Dict Constants (`src/app/i18n/en.ts`)
+Declare a schema interface first, then the dictionary that implements it. Additional languages implement the same interface, so missing keys fail at compile time:
 
 ```typescript
-export const EN = {
+export interface TranslationSchema {
+  nav:  { home: string; about: string; projects: string };
+  hero: { title: string; subtitle: string };
+}
+
+export const EN: TranslationSchema = {
   nav: {
     home: 'Home',
     about: 'About',
@@ -243,47 +274,51 @@ export const EN = {
   }
 };
 
-export type TranslationType = typeof EN;
+
 ```
 
-### B. Translation Service (`src/app/core/services/translate.service.ts`)
+### B. Translation Service (`src/app/services/translate.service.ts`)
 ```typescript
 import { Injectable, signal } from '@angular/core';
-import { EN, TranslationType } from '../i18n/en';
 
-@Injectable({
-  providedIn: 'root'
-})
+import { EN, TranslationSchema } from '@i18n/en';
+
+type TranslationNode = TranslationSchema | Record<string, unknown> | string | Array<string> | undefined;
+
+@Injectable({ providedIn: 'root' })
 export class TranslateService {
-  // Signal tracks current dictionary
-  readonly translations = signal<TranslationType>(EN);
-  readonly currentLanguage = signal<string>('en');
+  private readonly _lang = signal<'en'>('en');
+  private readonly _translations: Record<string, TranslationSchema> = { en: EN };
 
-  setLanguage(lang: string) {
-    if (lang === 'en') {
-      this.translations.set(EN);
-      this.currentLanguage.set('en');
+  /**
+   * Resolves a dot-notation key (e.g. 'nav.about'); returns the key itself when missing.
+   *
+   * @param key - Dot-notation translation key
+   * @returns The translated string, or the key if not found
+   */
+  public t(key: string): string {
+    let node: TranslationNode = this._translations[this._lang()];
+    for (const part of key.split('.')) {
+      if (typeof node !== 'object' || node === null || Array.isArray(node)) return key;
+      node = (node as Record<string, TranslationNode>)[part];
+      if (node === undefined) return key;
     }
-    // Add additional languages dynamically here
+    return typeof node === 'string' ? node : key;
   }
 
   /**
-   * Safe getter for translations with dot-notation fallback
+   * Returns a whole top-level section, fully typed.
+   *
+   * @param key - Top-level key of the schema
+   * @returns The section object
    */
-  t(path: string): string {
-    try {
-      const keys = path.split('.');
-      let result: any = this.translations();
-      for (const key of keys) {
-        result = result[key];
-      }
-      return result || path;
-    } catch {
-      return path;
-    }
+  public section<K extends keyof TranslationSchema>(key: K): TranslationSchema[K] {
+    return this._translations[this._lang()][key];
   }
 }
 ```
+
+The real service also exposes `tArray(key)` for string-array values (e.g. rotating hero roles). Feature modules can own their own dictionary and plug it into the root schema — the Workstation module does this with `WorkstationI18n` / `WORKSTATION_I18N` embedded as `EN.workstation`.
 
 ---
 
@@ -291,7 +326,9 @@ export class TranslateService {
 
 Use `IntersectionObserver` to trigger entrance animations. This technique avoids heavy third-party animation libraries.
 
-### A. Utilities (`src/app/core/utils/viewport.util.ts`)
+### A. Utilities (`src/app/utils/viewport.util.ts`)
+
+> Generalized version. In this repo `initRevealObserver()` takes no arguments; the same file also exports `observeNewElements(container)`, `initSectionStageObserver()` (adds `stage-entered` / `stage-active` to `.portfolio-stage`) and `initScrollSpotlight()` (returns a cleanup function).
 ```typescript
 /**
  * Observes DOM elements with a given selector and toggles class on enter
@@ -350,7 +387,7 @@ export function initRevealObserver(selector: string = '.reveal', activeClass: st
 2. Initialize observer in the main parent page component:
 ```typescript
 import { Component, OnInit } from '@angular/core';
-import { initRevealObserver } from '../../core/utils/viewport.util';
+import { initRevealObserver } from '@utils/viewport.util';
 
 @Component({
   selector: 'app-main-page',
@@ -374,18 +411,20 @@ Follow these steps when creating a new page section or feature:
 
 1. **Generate Component:**
    ```bash
-   ng generate component features/my-new-section --standalone --style=scss
+   npm run g:page -- my-new-section              # → src/app/pages/my-new-section/
+   npm run g:shared-component -- my-widget       # → src/app/shared-components/my-widget/
+   npm run g:service -- my-data                  # → src/app/services/my-data.service.ts
    ```
 2. **Declare Content Interfaces:**
-   Create or edit model files under `core/models/` (e.g. `user-settings.model.ts`).
+   Add interfaces to `src/app/models/` (e.g. `portfolio.models.ts`) and import via `@models/*`.
 3. **Register i18n Translation Strings:**
-   Add labels and headers to translations under `core/i18n/en.ts`.
+   Add keys to `TranslationSchema` and the `EN` object in `src/app/i18n/en.ts`.
 4. **Wire State to Services:**
-   Expose methods in global data/scroll services to fetch state or track page scroll tags.
+   Expose data from a service (e.g. `PortfolioService`) and, for home-page sections, add the section ID to `ScrollService.sections`, the navbar `navLinks` and the scroll-rail waypoints as needed.
 5. **Import/Nest in Parent Shell:**
    Import standard component classes directly inside the `imports` array of the parent Component decorator:
    ```typescript
-   import { MyNewSectionComponent } from '../features/my-new-section/my-new-section.component';
+   import { MyNewSectionComponent } from '@pages/my-new-section/my-new-section';
 
    @Component({
      imports: [MyNewSectionComponent],
@@ -400,7 +439,7 @@ Follow these steps when creating a new page section or feature:
 
 Before creating a pull request or requesting code reviews, run these validation steps:
 - [ ] **Linter Check:** Execute `npm run lint` and ensure there are no style or type issues.
-- [ ] **AOT Build Check:** Run `ng build --configuration production` to ensure AoT template compilation passes.
+- [ ] **AOT Build Check:** Run `ng build --configuration production` to ensure AoT template compilation passes (only when a build check is actually needed — see the work rules in `SYSTEM_ARCHITECTURE.md`).
 - [ ] **Lightweight State Review:** Confirm all signal mutations are encapsulated inside services and templates only call getters/signals.
 - [ ] **Responsive Visuals:** Test on viewport layouts ($breakpoint-sm, $breakpoint-md, $breakpoint-lg).
 - [ ] **Performance Review:** Ensure static SVGs are used instead of custom font-kits, Google fonts use `display=swap`, and dynamic images have modern fallback dimensions.

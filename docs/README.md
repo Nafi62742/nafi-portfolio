@@ -1,0 +1,39 @@
+# Documentation Index
+
+Docs for the Nafi Ahmed portfolio (Angular 17 standalone, deployed on Vercel). Start with **System Architecture**.
+
+## Architecture & Engineering — `architecture/`
+
+| Document | What it covers |
+|----------|----------------|
+| [SYSTEM_ARCHITECTURE.md](./architecture/SYSTEM_ARCHITECTURE.md) | **Read first.** Developer work rules, stack, path aliases, folder map, routes, data flow, Supabase backend, theming, Workstation module, scripts, deployment, known issues |
+| [portfolio-design-system-and-architecture.md](./architecture/portfolio-design-system-and-architecture.md) | Visual design system: light/dark tokens, typography, section rhythm, key visual components, motion, performance & a11y standards |
+| [portfolio-design-system-and-architecture.pdf](./architecture/portfolio-design-system-and-architecture.pdf) | PDF export of the design system doc (regenerate with `npm run md:pdf -- docs/architecture/portfolio-design-system-and-architecture.md`) |
+| [ANGULAR_PROJECT_GUIDELINES.md](./architecture/ANGULAR_PROJECT_GUIDELINES.md) | Reusable blueprint: folder layout, code conventions, signals, typed i18n, reveal animations, feature checklist |
+| [keyvo-card-redesign-plan.md](./architecture/keyvo-card-redesign-plan.md) | Historical design analysis (Sept 2026) of the Keyvo website and the card redesign plan; the shipped result is described in the design system doc §5.3 |
+
+Step-by-step agent recipes (create page / service / model, fix lint, pre-merge) live in [`../.agents/workflows/`](../.agents/workflows/).
+
+## Profile — `profile/`
+
+| Document | What it covers |
+|----------|----------------|
+| [Nafi_Ahmed_Detailed_Profile.md](./profile/Nafi_Ahmed_Detailed_Profile.md) | Long-form professional profile |
+| [airwork-profile-description.md](./profile/airwork-profile-description.md) | Airwork talent profile copy |
+| [github.md](./profile/github.md) | GitHub profile README |
+
+## Projects & Case Studies — `projects-and-case-studies/`
+
+| Document | What it covers |
+|----------|----------------|
+| [koyama shokai.md](./projects-and-case-studies/koyama%20shokai.md) | Koyama Shokai system overview |
+| [runmate_linkedin_post.md](./projects-and-case-studies/runmate_linkedin_post.md) | RunMate Club retrospective / LinkedIn post (a copy is also served from `src/assets/docs/`) |
+| [ab-testing-guide.md](./projects-and-case-studies/ab-testing-guide.md) (+ PDF) | A/B testing guide |
+| [design-inspiration-nahin-abrar.md](./projects-and-case-studies/design-inspiration-nahin-abrar.md) (+ PDF) | Design inspiration case study |
+
+## Other
+
+- `professor-emails/` — outreach email drafts (personal, not related to the codebase).
+- `googlec54f809aee227ae7.html` — stray copy of the Google Search Console token; the served file is `src/googlec54f809aee227ae7.html`.
+
+Related folders outside `docs/`: [`../linkedin/`](../linkedin/) (LinkedIn toolkit), `../latex/` (résumé sources), `../bio/` (biodata), `../supabase/` (database schema + seed).
