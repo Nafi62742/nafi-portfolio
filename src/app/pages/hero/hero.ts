@@ -39,7 +39,7 @@ export class HeroComponent {
   public readonly githubUrl: string = 'https://github.com/Nafi62742';
 
   /** Profile link for LinkedIn. */
-  public readonly linkedinUrl: string = 'https://linkedin.com/in/racer007';
+  public readonly linkedinUrl: string = 'https://www.linkedin.com/in/nafi327444/';
 
   /** Direct WhatsApp chat link. */
   public readonly whatsappUrl: string = 'https://wa.me/8801760887297';
