@@ -110,6 +110,13 @@ export interface TranslationSchema {
     metric_status:     string;
     status_production: string;
     status_active:     string;
+    subtitle_tpl:      string;
+    filter_label:      string;
+    filter_all:        string;
+    filter_office:     string;
+    filter_personal:   string;
+    reach_label:       string;
+    show_less:         string;
   };
   runmate: {
     section_label:   string;
@@ -277,7 +284,14 @@ export const EN: TranslationSchema = {
     metric_stack:      'Core Stack',
     metric_status:     'Status',
     status_production: 'Production',
-    status_active:     'Active'
+    status_active:     'Active',
+    subtitle_tpl:      '{office} client products shipped at XORGeek and {personal} personal builds — across Android, iOS, web and the cloud.',
+    filter_label:      'Filter projects by origin',
+    filter_all:        'All',
+    filter_office:     'XORGeek',
+    filter_personal:   'Personal',
+    reach_label:       'Platforms',
+    show_less:         'Show Less'
   },
   runmate: {
     section_label:   'Featured Mobile Application',

@@ -4,7 +4,7 @@
 > **Target:** Nafi Ahmed's Portfolio (`src/app/pages/projects`, `src/app/pages/experience`, `src/app/pages/publications`, `src/styles.scss`)  
 > **Document Date:** September 2026
 >
-> **Status (Dec 2026):** Historical reference. The card redesign has shipped in a simplified form (header-row cards with status pill, quick actions and cursor spotlight). For the current implementation see [portfolio-design-system-and-architecture.md §5.3](./portfolio-design-system-and-architecture.md#53-keyvo-inspired-project-cards-projects-section).
+> **Status (Dec 2026):** Historical reference. The project cards have since been redesigned again as accent-tinted cards with an origin filter and platform pills. For the current implementation see [portfolio-design-system-and-architecture.md §5.3](./portfolio-design-system-and-architecture.md#53-project-cards-projects-section).
 
 ---
 

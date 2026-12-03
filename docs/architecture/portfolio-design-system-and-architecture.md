@@ -184,19 +184,26 @@ The starfield is a global component (`src/app/shared-components/starfield/`) mou
 
 ---
 
-### 5.3 Keyvo-Inspired Project Cards (Projects Section)
+### 5.3 Project Cards (Projects Section)
 
-The project cards (`src/app/pages/projects/`) use a compact header-row layout (10px radius, `var(--bg-card)` surface, hairline border):
+The projects section (`src/app/pages/projects/`) uses clean, accent-tinted cards built around how the work was delivered: client products at XORGeek vs personal builds, shipped to different platforms.
 
-1. **Header Row**: A brand-coloured icon wrapper (`project-icon-wrapper`, tinted via `hexToRgb(project.color)`), followed by the identity block.
-2. **Identity & Status Pill**: Project name plus a status pill (`Office` / `Personal`) with a live status dot, and the short role line underneath.
-3. **Quick Actions**: Icon buttons (GitHub, Google Play, App Store, YouTube, Live Demo) aligned to the right of the header row; clicks do not trigger card navigation.
-4. **Card Footer**: Technology badges paired with an animated "See Details" arrow link.
-5. **Cursor Spotlight**: `onCardMouseMove` writes `--mx` / `--my`; `::before` paints a soft radial sheen on the surface and `::after` a masked 1px radial border glow that follows the cursor (sky blue in dark mode, emerald in light mode).
-6. **Hover Lift**: 280 ms spring transition (`cubic-bezier(0.16, 1, 0.3, 1)`) on transform, shadow and border.
-7. **Progressive Disclosure**: The grid shows the first 6 projects (`initialCount`) with a "Show all" toggle for the remaining ones.
+- **Live subtitle**: "*N* client products shipped at XORGeek and *M* personal builds", with counts computed from `category`.
+- **Origin filter**: text tabs (All · XORGeek · Personal) with muted counts and an underline that grows under the active tab. Changing the filter collapses the list back to 6 and replays the entrance.
+- **Card anatomy** (14px radius, hairline border, no images). Every card is tinted by its project `color` (`--accent`):
+  1. Static accent wash in the top-right corner (radial gradient) and a 2px accent line along the top edge (30% width at rest).
+  2. Header: accent icon tile, plus an origin pill (XORGeek in indigo, Personal in emerald) with a dot.
+  3. Project name (Host Grotesk) and project type (Fira Code, accent-tinted).
+  4. 2-line description.
+  5. Dashed divider, then a footer with platform pills (`Android`, `iOS`, `Web`, `Cloud`…, derived from store links and the tech stack) and a round arrow button.
+- **Navigation**: the project name is a `routerLink` stretched over the whole card. Store, GitHub and live links live on the detail page.
 
-Clicking a card routes to `/project/:slug` (`project-details/`), which adds an auto-sliding screenshot showcase, fullscreen lightbox, architecture breakdown, team credits and an embedded YouTube video when available.
+**Motion:**
+- Entrance: once the grid is in view, cards fade, rise 16px and scale from 0.98, with a 70 ms stagger (shorter on mobile). It uses `backwards` fill so it never blocks hover transforms.
+- Hover (fine pointers only): lift 4px, soft shadow in the accent colour, the top line extends to full width, the icon tilts, and the arrow button fills with the accent colour.
+- `prefers-reduced-motion` turns all motion off.
+
+**Mobile performance:** no `backdrop-filter`, images or infinite animations. The decoration is static gradients and only transform and opacity are animated. Hover effects never run on touch devices.
 
 ---
 
