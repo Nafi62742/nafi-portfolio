@@ -1,45 +1,46 @@
 # Nafi Ahmed — Portfolio Design System & Architecture Guide
 
-> **Version:** 2.0  
-> **Last Updated:** September 2026  
+> **Version:** 2.1  
+> **Last Updated:** December 2026  
 > **Author:** Nafi Ahmed  
-> **Application:** [nafi.dev](https://nafi.dev)  
+> **Application:** [nafi-ahmed.vercel.app](https://nafi-ahmed.vercel.app/)  
+> **Companion doc:** [System Architecture](./SYSTEM_ARCHITECTURE.md) (routing, services, data flow, Supabase)
 
 ---
 
 ## 1. Executive Summary & Design Philosophy
 
-The portfolio of **Nafi Ahmed** is engineered as a high-performance, immersive single-page web application (SPA) built with **Angular (Standalone Architecture)**, **Tailwind CSS & Vanilla SCSS**, and **Three.js (WebGL)**. 
+The portfolio of **Nafi Ahmed** is engineered as a high-performance, immersive single-page web application (SPA) built with **Angular 17 (Standalone Architecture)**, **SCSS + CSS custom properties** (with Tailwind available via PostCSS), and **native 2D Canvas** graphics — no Three.js or WebGL dependency. 
 
 The visual design is grounded in an **editorial luxury tech aesthetic** inspired by modern design studios, characterized by:
-- **Default Dark Mode** with deep space hues, luminous ambient accents, and ultra-high readability.
-- **Alternating Cosmic Rhythm**: Odd-numbered sections feature a multi-layered CSS cosmic starfield and shooting stars, while even-numbered sections maintain clean solid surfaces for optical contrast.
-- **True 3D Interactive WebGL Hero Graphic**: A metallic orbital core sphere surrounded by dynamic tech satellites (Angular, TypeScript, AWS, Flutter, Node.js, Docker).
+- **Light Mode by Default** (crisp white & slate with emerald highlights), with a deep-space **Dark Mode** one click away via an animated circular "eclipse" ripple.
+- **Global Cosmic Backdrop**: A single fixed canvas starfield with shooting stars sits behind every section; sections alternate between transparent and translucent surfaces so the stars show through at different strengths.
+- **Interactive Pseudo-3D Hero Graphic**: A Canvas-2D metallic core sphere with dual orbit rings and six tech satellites (Angular, TypeScript, Node.js, AWS, Flutter, Docker).
 - **Glassmorphism & Optical Depth Bloom**: Subtle semi-transparent surfaces with backdrop blur, glowing borders on hover, and smooth scroll reveals.
 
 ---
 
 ## 2. Color Palette & Design Tokens
 
-The application utilizes a CSS Custom Property architecture defined in `src/styles.scss`, supporting both Dark Mode (default) and Light Mode.
+The application utilizes a CSS Custom Property architecture defined in `src/styles.scss`, supporting Light Mode (default — set by `data-theme="light"` in `index.html` and by `ThemeService.init()`) and Dark Mode. The user's choice is persisted in `localStorage['portfolio-theme']`.
 
 ```mermaid
 graph TD
-    A[Root Design System] --> B[Dark Theme (Default)]
-    A --> C[Light Theme]
+    A[Root Design System] --> B[Dark Theme]
+    A --> C[Light Theme - Default]
     B --> B1[Base: #090d16]
     B --> B2[Surface: #0e1424]
     B --> B3[Card: #131c2e]
     B --> B4[Primary Accent: #6366f1 Indigo]
     B --> B5[Secondary Accent: #06b6d4 Cyan]
-    C --> C1[Base: #f9f7f7]
-    C --> C2[Surface: #dbe2ef]
+    C --> C1[Base: #ffffff]
+    C --> C2[Surface: #f8fafc]
     C --> C3[Card: #ffffff]
-    C --> C4[Primary: #3f72af]
-    C --> C5[Dark Contrast: #112d4e]
+    C --> C4[Accent: #047857 Emerald]
+    C --> C5[Text: #0f172a Slate]
 ```
 
-### 2.1 Dark Mode Tokens (Default)
+### 2.1 Dark Mode Tokens (`:root, [data-theme="dark"]`)
 
 | Token | Value | Visual Purpose |
 | :--- | :--- | :--- |
@@ -54,17 +55,22 @@ graph TD
 | `--gradient-primary` | `linear-gradient(135deg, #6366f1, #06b6d4)` | Signature Indigo-to-Cyan gradient for titles & CTAs |
 | `--hero-accent` | `#38bdf8` | Luminous sky blue accent |
 
-### 2.2 Light Mode Tokens
+### 2.2 Light Mode Tokens (`[data-theme="light"]`, default)
 
 | Token | Value | Visual Purpose |
 | :--- | :--- | :--- |
-| `--bg-base` | `#f9f7f7` | Soft pearl canvas |
-| `--bg-surface` | `#dbe2ef` | Crisp ice-blue surface |
+| `--bg-base` | `#ffffff` | Crisp white canvas |
+| `--bg-surface` | `#f8fafc` | Slate-50 surface for alternating sections |
 | `--bg-card` | `#ffffff` | Pure white elevated cards |
-| `--text-primary` | `#112d4e` | Deep navy for strong contrast typography |
-| `--text-secondary`| `#3e4d61` | Charcoal for body copy |
-| `--text-muted` | `#3f72af` | Soft oceanic blue for metadata |
-| `--gradient-primary` | `linear-gradient(135deg, #3f72af, #112d4e)` | Royal blue gradient |
+| `--bg-card-hover` | `#ecfdf5` | Mint-tinted hover state |
+| `--text-primary` | `#0f172a` | Deep slate for strong contrast typography |
+| `--text-secondary`| `#334155` | Slate-700 for body copy |
+| `--text-muted` | `#64748b` | Slate-500 for metadata |
+| `--border-color` | `rgba(15, 23, 42, 0.09)` | Hairline borders |
+| `--gradient-primary` | `linear-gradient(135deg, #0f172a 0%, #047857 55%, #059669 100%)` | Slate-to-emerald gradient for titles & CTAs |
+| `--hero-accent` | `#047857` | Deep emerald accent |
+
+> SCSS `$tokens` in `src/styles/_variables.scss` (and the hard-coded hex values in `tailwind.config.js`) mirror the **dark** palette. Component styles should use `var(--…)` so both themes render correctly.
 
 ---
 
@@ -93,28 +99,46 @@ The portfolio employs a curated four-tier font system to establish visual hierar
 
 ## 4. Layout Architecture & Section Rhythm
 
-The homepage is organized into a carefully balanced alternating rhythm that provides visual variety while preserving content hierarchy:
+The homepage is organized into a rhythm of transparent sections (starfield fully visible, `background: transparent`) and translucent sections (`var(--bg-surface-translucent)`: 62% navy in dark mode, 90% slate-50 in light mode) that provides visual variety while preserving content hierarchy:
 
 ```
 ┌────┬─────────────────┬──────────────────┬─────────────────────────────┐
 │ #  │ Section         │ Background Type  │ Visual Characteristic       │
 ├────┼─────────────────┼──────────────────┼─────────────────────────────┤
-│ 01 │ Hero            │ Global Starfield │ 3D Sphere, Intro, Live CTAs │
-│ 02 │ About           │ Translucent Surf │ Bio, Metric Cards, Facts    │
-│ 03 │ Skills          │ Global Starfield │ Categorized Tech Badges     │
-│ 04 │ Experience      │ Translucent Surf │ Illuminated Timeline Spine  │
-│ 05 │ Projects        │ Global Starfield │ Keyvo Inset Cards & Links   │
-│ 06 │ RunMate Club    │ Translucent Surf │ Interactive App Showcase    │
-│ 07 │ Publications    │ Global Starfield │ Academic Research Cards     │
-│ 08 │ Education       │ Translucent Surf │ Degree & Leadership Grid    │
-│ 09 │ Contact         │ Global Starfield │ Glassmorphism Form & Links  │
-│ 10 │ Footer          │ Translucent Surf │ Brand Signature & Scroll-up │
+│ 00 │ Hero            │ Global Starfield │ Canvas Sphere, Intro, CTAs  │
+│ 01 │ About & Stack   │ Translucent Surf │ Bio, Stats, Skill Tabs      │
+│ 02 │ Experience      │ Translucent Surf │ Grouped Career Timeline     │
+│ 03 │ Projects        │ Global Starfield │ Keyvo Inset Cards & Links   │
+│ 04 │ RunMate Club    │ Translucent Surf │ Device Slider Showcase      │
+│ 05 │ Publications    │ Global Starfield │ Academic Research Cards     │
+│ 06 │ Education       │ Translucent Surf │ Degree & Leadership Grid    │
+│ 07 │ Contact         │ Global Starfield │ Glassmorphism Form & Links  │
+│ —  │ Footer          │ Translucent Surf │ Brand Signature & Scroll-up │
 └────┴─────────────────┴──────────────────┴─────────────────────────────┘
 ```
+
+Numbers match the waypoints on the right-edge **Scroll Rail** (`01`–`07`). Skills are no longer a standalone section — they are merged into About as a tabbed block (`#skills`). Each section host carries the `portfolio-stage` class; `initSectionStageObserver()` adds `stage-entered` / `stage-active` as sections scroll into view, and `initScrollSpotlight()` drives a scroll-linked highlight.
 
 ---
 
 ## 5. Core Visual Elements & Key Components
+
+### 5.0 Hero Layout (Profile-Driven)
+
+The hero (`src/app/pages/hero/`) uses a 7 / 5 column split on desktop and stacks on mobile. **Rule:** the hero and About never show the same content. About owns the bio, the stats, the current role, location, time zone, availability, education and the skills list. The hero owns identity, pitch, outcomes, CTAs, socials and the interactive sphere.
+
+1. **Name & Headline**: Host Grotesk display name with the theme hero gradient, and a Fira Code gradient headline (*Software Developer & Data Specialist*).
+2. **Pitch**: one sentence about turning real-time data into dependable apps and publishing the ML research behind them, with a highlighter mark on "machine-learning research".
+3. **Three Outcome Pillars** describe results, not tech stacks:
+   - *Store-Ready Apps*: live on the App Store & Google Play (→ Projects)
+   - *Real-Time Data*: streams for race telemetry & live bidding (→ Experience)
+   - *Applied ML*: food vision, face-based BMR, drought forecasting (→ Publications)
+
+   Each card has its own tone colour (indigo / sky / amber in dark mode; emerald / teal / amber-brown in light mode) and a top accent line that extends on hover.
+4. **CTAs**: View Projects (primary), Download CV (outline, `assets/PDF/Nafi_Ahmed_Resume.pdf`), Get in touch (ghost).
+5. **Socials**: a "Find me on" label with GitHub, LinkedIn, WhatsApp and Email (copy-to-clipboard with toast).
+
+Content blocks enter with a staggered `fadeInUp` (70 ms steps), disabled under `prefers-reduced-motion`.
 
 ### 5.1 Interactive Technology Sphere (Hero Section)
 
@@ -150,24 +174,36 @@ The hero graphic is a lightweight native HTML5 Canvas 2D interactive component (
 
 ### 5.2 Cosmic Starfield Engine
 
-Implemented purely in CSS without heavy canvas dependencies, the starfield engine (`src/styles.scss`) renders three continuous parallax layers:
+The starfield is a global component (`src/app/shared-components/starfield/`) mounted once in `AppComponent`, so it sits behind every route — including the Workstation module. It replaced the earlier pure-CSS layered starfield.
 
-- **Layer 1 (`.stars-sm`)**: Fine 1px stardust clusters moving on a 90-second linear trajectory with gentle 4-second twinkling.
-- **Layer 2 (`.stars-md`)**: 2px sparkling celestial stars drifting in reverse on a 65-second cycle with scaling micro-pulses.
-- **Layer 3 (`.stars-lg`)**: 3px glowing stars with soft radial aureoles (gold, cyan, and indigo hues).
-- **Shooting Stars (`.shooting-star-track`)**: High-velocity light streaks rotating at `-35°` with drop-shadow tails firing on 9-second and 14-second intervals.
+- **Single fixed 2D canvas** covering the viewport, rendered outside the Angular zone.
+- **Adaptive density**: roughly 65 stars on mobile up to 130 on large screens (`area / 14000`, clamped).
+- **Twinkling stars + occasional shooting-star streaks**, with colours that transition between dark and light themes.
+- **Performance**: ~30–40 fps throttled loop, DPR clamped to 1.0, pauses when the tab is hidden (`visibilitychange`) and respects `prefers-reduced-motion`.
+- A subtle `.noise-overlay` film grain sits on top (`--noise-opacity`: 0.025 dark / 0.01 light).
 
 ---
 
-### 5.3 Keyvo-Inspired Project Cards (Projects Section)
+### 5.3 Project Cards (Projects Section)
 
-The project cards (`src/app/pages/projects/`) employ an inset display canvas architecture:
+The projects section (`src/app/pages/projects/`) uses clean, accent-tinted cards built around how the work was delivered: client products at XORGeek vs personal builds, shipped to different platforms.
 
-1. **Top Accent Line**: Thin 2px gradient line matching the project's signature brand color that illuminates on hover.
-2. **Keyvo Inset Display Canvas**: 110px soft inset preview bay containing an elevated 52px floating icon wrapper with spring rotation.
-3. **Floating Quick Actions**: Direct action buttons (GitHub, Google Play, App Store, YouTube, Live Demo) pinned to the top-right corner of the canvas.
-4. **Identity & Status Pill**: Role typography accompanied by a status pill capsule (`Office` in indigo or `Personal` in emerald) featuring a live radar dot.
-5. **Card Footer**: Clean technology badges paired with an animated "See Details" arrow link.
+- **Live subtitle**: "*N* client products shipped at XORGeek and *M* personal builds", with counts computed from `category`.
+- **Origin filter**: text tabs (All · XORGeek · Personal) with muted counts and an underline that grows under the active tab. Changing the filter collapses the list back to 6 and replays the entrance.
+- **Card anatomy** (14px radius, hairline border, no images). Every card is tinted by its project `color` (`--accent`):
+  1. Static accent wash in the top-right corner (radial gradient) and a 2px accent line along the top edge (30% width at rest).
+  2. Header: accent icon tile, plus an origin pill (XORGeek in indigo, Personal in emerald) with a dot.
+  3. Project name (Host Grotesk) and project type (Fira Code, accent-tinted).
+  4. 2-line description.
+  5. Dashed divider, then a footer with platform pills (`Android`, `iOS`, `Web`, `Cloud`…, derived from store links and the tech stack) and a round arrow button.
+- **Navigation**: the project name is a `routerLink` stretched over the whole card. Store, GitHub and live links live on the detail page.
+
+**Motion:**
+- Entrance: once the grid is in view, cards fade, rise 16px and scale from 0.98, with a 70 ms stagger (shorter on mobile). It uses `backwards` fill so it never blocks hover transforms.
+- Hover (fine pointers only): lift 4px, soft shadow in the accent colour, the top line extends to full width, the icon tilts, and the arrow button fills with the accent colour.
+- `prefers-reduced-motion` turns all motion off.
+
+**Mobile performance:** no `backdrop-filter`, images or infinite animations. The decoration is static gradients and only transform and opacity are animated. Hover effects never run on touch devices.
 
 ---
 
@@ -175,7 +211,8 @@ The project cards (`src/app/pages/projects/`) employ an inset display canvas arc
 
 The experience section (`src/app/pages/experience/`) presents a continuous vertical timeline:
 
-- **Active Role Radar Beacon**: For current employment (`Software Developer @ XORGeek`), the timeline node pulses with an emerald/cyan outer ring (`marker-pulse-ring`).
+- **Grouped Roles**: Multiple roles at the same company are grouped under one employer entry (`ExperienceGroup`) with dynamically computed tenure, in reverse-chronological order.
+- **Current Role Highlight**: The current employer group is flagged (`isCurrent` → `.is-current`) and shows "Present" instead of an end date.
 - **Gradient Spine Line**: Connects timeline nodes seamlessly with a top-to-bottom gradient.
 - **Insight Items**: Interactive bullet points with micro-chevron boxes that highlight and translate slightly on hover.
 - **Tech Stack Footer**: Dedicated chip list showcasing the specific engineering stack utilized during each tenure.
@@ -207,9 +244,39 @@ The education section (`src/app/pages/education/`) utilizes a responsive two-col
 
 A custom product section (`src/app/pages/runmate/`) dedicated to the flagship marathon companion platform:
 
-- **Live Device Showcase**: Realistic mobile UI slide carousel displaying real-time GPS tracking, leaderboards, certificates, and event flows.
-- **Category Filter Tabs**: Interactive tabs for *Runners*, *Race Organizers*, and *Core Tech*.
-- **Tech Stack & Store Badges**: Direct access links to Google Play, Apple App Store, and the Web Admin portal.
+- **Live Device Showcase**: Auto-playing mobile UI slide carousel (live GPS, leaderboard, race events, certificates, social groups, live run) with prev/next controls, dot navigation and per-slide accent colours and category tags.
+- **Fullscreen Viewer**: Clicking a slide opens a fullscreen image lightbox, closable via backdrop click or the `Escape` key.
+- **Feature, Metrics & Team Credits**: Feature cards (categorised as runners / races / organizers / tech), key metrics, collaboration and team-member credits.
+- **Tech Stack & Store Badges**: Direct links to Google Play, Apple App Store, the website and the Web Admin portal.
+- **Data Source**: Everything comes from `PortfolioService.getRunMateData()`; slide images live in `src/assets/images/runmate/`.
+
+---
+
+### 5.8 Scroll Journey Rail & Reading Progress
+
+- **Scroll Rail** (`src/app/shared-components/scroll-rail/`): Fixed to the right edge of the home page; shows scroll depth, the active section and clickable numbered waypoints (01 About & Stack → 07 Contact).
+- **Reading Progress Bar**: A thin bar at the very top (`AppComponent.scrollProgress`), updated in a `requestAnimationFrame`-throttled passive scroll listener. Hidden on Workstation routes.
+
+---
+
+### 5.9 Eclipse Theme Toggle
+
+`ThemeService.toggle(event)` uses the native View Transitions API to reveal the new theme through a circular `clip-path` that expands from the toggle button (light → dark) or contracts back into it (dark → light, via the `theme-transition-reverse` class). Duration 820 ms, easing `cubic-bezier(0.22, 1, 0.36, 1)`. Browsers without the API, or users with `prefers-reduced-motion`, get an instant switch.
+
+---
+
+### 5.10 Workstation Lab (`/workstation`)
+
+A separate, full-page engineering showcase with its own navbar, footer and i18n dictionary. The portfolio navbar, footer and reading-progress bar are hidden on these routes; the starfield stays.
+
+| Tab | Component | Content |
+| :--- | :--- | :--- |
+| Simulation | `workstation-simulation` | Case airflow simulator with triple-fan GPU flow, configurable top fans, stage-and-apply workflow and condition reports |
+| Specs | `workstation-specs` | Hardware matrix, category filters, system vitals, component inspection modal |
+| Pressure | `workstation-pressure` | Positive/negative pressure simulator and intake/exhaust CFM calculator |
+| Benchmarks | `workstation-benchmarks` | Build speeds, local AI inference, thermal stress curves, power-rail distribution |
+
+All state is held in `WorkstationService` signals with a **staged vs applied** pattern, so users can preview changes before committing them.
 
 ---
 
@@ -240,8 +307,12 @@ Elements marked with `.reveal` enter the viewport with zero opacity, a soft `8px
 - **Zero Layout Shift (CLS = 0)**: Fixed aspect ratios and explicit SVG bounding boxes prevent content jumping during load.
 - **Color Contrast (WCAG AA Compliant)**: Text colors ensure minimum 4.5:1 contrast ratios in both light and dark modes.
 - **Zero Heavy Image Placeholders**: Clean vector icons (`FontAwesome 6`), CSS radial gradients, and real application assets are utilized exclusively.
-- **Dark Mode Default**: Root `<html>` element is initialized with `data-theme="dark"` to eliminate theme flash during hydration.
-- **TypeScript & Linting**: Built with strict typing (`strict: true`), OnPush change detection where applicable, and verified via `npm run lint` with 0 warnings.
+- **No Theme Flash**: Root `<html>` ships with `data-theme="light"`; `ThemeService.init()` then applies any saved preference before first paint of the app content.
+- **Reduced Motion**: Starfield and theme ripple respect `prefers-reduced-motion`.
+- **Off-thread Canvas Work**: Hero sphere and starfield animate outside the Angular zone and pause when hidden or offscreen.
+- **TypeScript & Linting**: Built with strict typing (`strict: true`, `strictTemplates: true`) and verified via `npm run lint` (`--max-warnings=0`), including `@angular-eslint` template accessibility rules.
+- **Bundle Budgets**: Production build warns above 1.2 MB initial / 60 kB per component stylesheet and fails above 2 MB / 80 kB.
+- **SEO**: Canonical URL, Open Graph/Twitter meta and a JSON-LD `Person` schema in `index.html`, plus `sitemap.xml` and `robots.txt`.
 
 ---
 
@@ -249,7 +320,9 @@ Elements marked with `.reveal` enter the viewport with zero opacity, a soft `8px
 
 | Feature / System | Key Files |
 | :--- | :--- |
-| **Global Theme & Tokens** | `src/styles.scss`, `src/app/services/theme.service.ts` |
+| **Global Theme & Tokens** | `src/styles.scss`, `src/styles/_variables.scss`, `src/app/services/theme.service.ts`, `tailwind.config.js` |
+| **Scroll Reveal & Stage Effects** | `src/styles/_animations.scss`, `src/app/utils/viewport.util.ts` |
+| **Scroll Rail** | `src/app/shared-components/scroll-rail/` |
 | **Global Starfield Background** | `src/app/shared-components/starfield/` |
 | **Hero & Interactive Canvas Sphere** | `src/app/pages/hero/`, `src/app/shared-components/hero-sphere/` |
 | **Navigation & Header** | `src/app/shared-components/navbar/` |
@@ -260,4 +333,6 @@ Elements marked with `.reveal` enter the viewport with zero opacity, a soft `8px
 | **RunMate Product Showcase**| `src/app/pages/runmate/` |
 | **Contact & Form** | `src/app/pages/contact/` |
 | **Footer Component** | `src/app/shared-components/footer/` |
+| **Workstation Lab** | `src/app/pages/workstation/`, `src/app/services/workstation.service.ts`, `src/app/models/workstation.models.ts` |
 | **Data Service** | `src/app/services/portfolio.service.ts` |
+| **Supabase Integration** | `src/app/services/supabase.service.ts`, `supabase/schema.sql`, `supabase/seed.sql` |

@@ -3,166 +3,68 @@
     <div class="projects-header reveal">
       <span class="label-tag-primary">{{ t.t('projects.section_label') }}</span>
       <h2 class="projects-title">{{ t.t('projects.title') }}</h2>
-      <p class="projects-subtitle">{{ t.t('projects.subtitle') }}</p>
+      <p class="projects-subtitle">{{ subtitle }}</p>
     </div>
 
-    <div class="projects-grid">
-      @for (project of visibleProjects; track project.name; let i = $index) {
-      <div
-        (click)="navigateToProject(project)"
-        (keydown.enter)="navigateToProject(project)"
-        (mousemove)="onCardMouseMove($event)"
-        tabindex="0"
-        role="button"
-        class="project-card glass-card reveal"
-        [class.revealed]="showAll() && i >= initialCount"
-        [class.delay-1]="(i % 4) === 0"
-        [class.delay-2]="(i % 4) === 1"
-        [class.delay-3]="(i % 4) === 2"
-        [class.delay-4]="(i % 4) === 3"
-        [style.--accent-color]="project.color"
-      >
-        <!-- 1. Compact Inline Header Row (Icon + Identity + Actions) -->
-        <div class="card-header-row">
-          <div
-            class="project-icon-wrapper"
-            [style.background]="'rgba(' + hexToRgb(project.color) + ', 0.14)'"
-            [style.border]="'1px solid rgba(' + hexToRgb(project.color) + ', 0.28)'"
-          >
-            <i
-              class="fa-solid"
-              [ngClass]="project.icon"
-              [style.color]="project.color"
-            ></i>
-          </div>
-
-          <div class="identity-info">
-            <div class="title-status-row">
-              <h3 class="project-name-text">
-                {{ project.name }}
-              </h3>
-              <div
-                class="status-pill"
-                [class.status-office]="project.category === 'office'"
-                [class.status-personal]="project.category !== 'office'"
-              >
-                <span class="status-dot"></span>
-                <span class="status-text">
-                  {{ project.category === 'office' ? t.t('projects.badge_office') : t.t('projects.badge_personal') }}
-                </span>
-              </div>
-            </div>
-            @if (project.shortRole) {
-            <span class="project-role-text">{{ project.shortRole }}</span>
-            }
-          </div>
-
-          <!-- Quick Action Buttons -->
-          @if (project.github || project.link || project.playstore || project.appstore || project.youtube) {
-          <div class="header-actions">
-            @if (project.github) {
-            <a
-              [href]="project.github"
-              target="_blank"
-              aria-label="GitHub"
-              (click)="$event.stopPropagation()"
-              class="card-action-btn"
-            >
-              <i class="fa-brands fa-github"></i>
-            </a>
-            }
-            @if (project.playstore) {
-            <a
-              [href]="project.playstore"
-              target="_blank"
-              aria-label="Play Store"
-              (click)="$event.stopPropagation()"
-              class="card-action-btn"
-            >
-              <i class="fa-brands fa-google-play"></i>
-            </a>
-            }
-            @if (project.appstore) {
-            <a
-              [href]="project.appstore"
-              target="_blank"
-              aria-label="App Store"
-              (click)="$event.stopPropagation()"
-              class="card-action-btn"
-            >
-              <i class="fa-brands fa-apple"></i>
-            </a>
-            }
-            @if (project.youtube) {
-            <a
-              [href]="project.youtube"
-              target="_blank"
-              aria-label="YouTube"
-              (click)="$event.stopPropagation()"
-              class="card-action-btn"
-            >
-              <i class="fa-brands fa-youtube"></i>
-            </a>
-            }
-            @if (project.link) {
-            <a
-              [href]="project.link"
-              target="_blank"
-              aria-label="Live Demo"
-              (click)="$event.stopPropagation()"
-              class="card-action-btn"
-            >
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-            }
-          </div>
-          }
-        </div>
-
-        <!-- 2. Project Summary -->
-        <p class="project-desc-text">{{ project.description }}</p>
-
-        <!-- 3. Card Footer: Clean Tech Tags + Details Link -->
-        <div class="card-footer">
-          <div class="tech-container">
-            @for (tech of project.tech.slice(0, 3); track tech) {
-            <span class="tech-badge">{{ tech }}</span>
-            }
-            @if (project.tech.length > 3) {
-            <span class="tech-badge tech-badge-more">+{{ project.tech.length - 3 }}</span>
-            }
-          </div>
-
-          <a
-            [routerLink]="['/project', getSlug(project.name)]"
-            (click)="$event.stopPropagation()"
-            class="details-link"
-            [style.color]="project.color"
-          >
-            <span>{{ t.t('projects.see_details') }}</span>
-            <i class="fa-solid fa-arrow-right link-arrow"></i>
-          </a>
-        </div>
-      </div>
+    <!-- Origin filter -->
+    <div class="projects-filter" role="group" [attr.aria-label]="t.t('projects.filter_label')">
+      @for (f of filters; track f.key) {
+        <button
+          type="button"
+          class="filter-tab"
+          [class.is-active]="filter() === f.key"
+          [attr.aria-pressed]="filter() === f.key"
+          (click)="setFilter(f.key)">
+          <span>{{ t.t(f.labelKey) }}</span>
+          <span class="filter-count">{{ f.count }}</span>
+        </button>
       }
     </div>
 
-    @if (projects.length > initialCount) {
-    <div class="projects-toggle-row reveal">
-      <button
-        type="button"
-        (click)="toggleShowAll()"
-        class="btn-toggle-projects"
-      >
-        @if (!showAll()) {
-        <span>{{ t.t('projects.view_all') }} ({{ projects.length }})</span>
-        <i class="fa-solid fa-chevron-down toggle-icon"></i>
-        } @else {
-        <span>Show Less</span>
-        <i class="fa-solid fa-chevron-up toggle-icon"></i>
-        }
-      </button>
+    <div #grid class="projects-grid" [class.is-inview]="inView()">
+      @for (card of visibleCards(); track filter() + '|' + card.slug; let i = $index) {
+        <article class="pcard" [style.--accent]="card.project.color" [style.--i]="i % initialCount">
+          <div class="pcard-head">
+            <span class="pcard-icon" aria-hidden="true">
+              <i [class]="'fa-solid ' + card.project.icon"></i>
+            </span>
+            <span class="pcard-origin" [class.is-office]="card.project.category === 'office'">
+              {{ card.project.category === 'office' ? t.t('projects.badge_office') : t.t('projects.badge_personal') }}
+            </span>
+          </div>
+
+          <h3 class="pcard-name">
+            <a class="pcard-link" [routerLink]="['/project', card.slug]">{{ card.project.name }}</a>
+          </h3>
+          <p class="pcard-type">{{ card.project.type }}</p>
+          <p class="pcard-desc">{{ card.project.description }}</p>
+
+          <div class="pcard-footer">
+            <ul class="pcard-reach" [attr.aria-label]="t.t('projects.reach_label')">
+              @for (r of card.reach; track r) {
+                <li>{{ r }}</li>
+              }
+            </ul>
+            <span class="pcard-arrow" aria-hidden="true">
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </div>
+        </article>
+      }
     </div>
+
+    @if (filteredCards().length > initialCount) {
+      <div class="projects-toggle-row">
+        <button type="button" (click)="toggleShowAll()" class="btn-toggle-projects">
+          @if (!showAll()) {
+            <span>{{ t.t('projects.view_all') }} ({{ filteredCards().length }})</span>
+            <i class="fa-solid fa-chevron-down toggle-icon" aria-hidden="true"></i>
+          } @else {
+            <span>{{ t.t('projects.show_less') }}</span>
+            <i class="fa-solid fa-chevron-up toggle-icon" aria-hidden="true"></i>
+          }
+        </button>
+      </div>
     }
   </div>
 </section>

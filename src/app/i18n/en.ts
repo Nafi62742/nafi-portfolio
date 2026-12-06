@@ -31,10 +31,22 @@ export interface TranslationSchema {
     cta_contact:  string;
     cta_resume:   string;
     scroll_hint:  string;
+    pitch_lead:   string;
+    pitch_mark:   string;
+    pitch_tail:   string;
+    pillar_ship:           string;
+    pillar_ship_desc:      string;
+    pillar_data:           string;
+    pillar_data_desc:      string;
+    pillar_research:       string;
+    pillar_research_desc:  string;
+    find_me:      string;
+    email_copied: string;
   };
   about: {
     section_label:      string;
     title:              string;
+    eyebrow:            string;
     bio_1:              string;
     bio_2:              string;
     bio_3:              string;
@@ -98,6 +110,13 @@ export interface TranslationSchema {
     metric_status:     string;
     status_production: string;
     status_active:     string;
+    subtitle_tpl:      string;
+    filter_label:      string;
+    filter_all:        string;
+    filter_office:     string;
+    filter_personal:   string;
+    reach_label:       string;
+    show_less:         string;
   };
   runmate: {
     section_label:   string;
@@ -186,10 +205,22 @@ export const EN: TranslationSchema = {
     cta_projects:  'View Projects',
     cta_contact:   'Get In Touch',
     cta_resume:    'Download CV',
-    scroll_hint:   'Scroll to explore'
+    scroll_hint:   'Scroll to explore',
+    pitch_lead:    'I turn real-time data into fast, dependable apps — and publish the',
+    pitch_mark:    'machine-learning research',
+    pitch_tail:    ' behind the models.',
+    pillar_ship:           'Store-Ready Apps',
+    pillar_ship_desc:      'Live on the App Store & Google Play',
+    pillar_data:           'Real-Time Data',
+    pillar_data_desc:      'Streams for race telemetry & live bidding',
+    pillar_research:       'Applied ML',
+    pillar_research_desc:  'Food vision · Face-based BMR · Drought forecasting',
+    find_me:       'Find me on',
+    email_copied:  'Email copied!'
   },
   about: {
     section_label:      'About Me',
+    eyebrow:            'The story so far',
     title:              'Full-Stack Engineer · Mobile · Cloud · AI-Assisted Development',
     bio_1:              'I build production-ready systems across the full stack — Angular web apps, Flutter mobile platforms, and AWS cloud backends. Starting my career as a Flutter and Laravel developer, I expanded into Angular and cloud engineering to deliver scalable end-to-end products.',
     bio_2:              'At XORGeek, I served as a core engineer behind 6+ live client products — including the Koyama Shokai hospital logistics SPA with 4-tier RBAC, RunMate Club featuring real-time GPS tracking and live leaderboards, and multiple AWS-backed web and mobile systems. I also engineered automated CI/CD pipelines using GitHub and AWS CodeBuild for frontend deployments, managed AWS backend infrastructure, and configured custom domains and servers for client environments.',
@@ -253,7 +284,14 @@ export const EN: TranslationSchema = {
     metric_stack:      'Core Stack',
     metric_status:     'Status',
     status_production: 'Production',
-    status_active:     'Active'
+    status_active:     'Active',
+    subtitle_tpl:      '{office} client products shipped at XORGeek and {personal} personal builds — across Android, iOS, web and the cloud.',
+    filter_label:      'Filter projects by origin',
+    filter_all:        'All',
+    filter_office:     'XORGeek',
+    filter_personal:   'Personal',
+    reach_label:       'Platforms',
+    show_less:         'Show Less'
   },
   runmate: {
     section_label:   'Featured Mobile Application',
