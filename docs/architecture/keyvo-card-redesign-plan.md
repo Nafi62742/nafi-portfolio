@@ -3,6 +3,8 @@
 > **Reference:** [Keyvo Website on Dribbble (Shot 27214788)](https://dribbble.com/shots/27214788-Keyvo-Website) by **Heyo** / Kevin Bhagat  
 > **Target:** Nafi Ahmed's Portfolio (`src/app/pages/projects`, `src/app/pages/experience`, `src/app/pages/publications`, `src/styles.scss`)  
 > **Document Date:** September 2026
+>
+> **Status (Dec 2026):** Historical reference. The project cards have since been redesigned again as accent-tinted cards with an origin filter and platform pills. For the current implementation see [portfolio-design-system-and-architecture.md §5.3](./portfolio-design-system-and-architecture.md#53-project-cards-projects-section).
 
 ---
 

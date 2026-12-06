@@ -14,7 +14,7 @@ values (
     "email": "nafiahmed318@gmail.com",
     "phone": "+8801760887297",
     "github": "https://github.com/Nafi62742",
-    "linkedin": "https://linkedin.com/in/racer007",
+    "linkedin": "https://www.linkedin.com/in/nafi327444/",
     "portfolio": "https://nafi-ahmed.vercel.app",
     "ielts": "7.0 overall"
   },

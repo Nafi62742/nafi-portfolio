@@ -1,5 +1,7 @@
 # SYSTEM_ARCHITECTURE.md — Nafi Ahmed Portfolio
-> Angular 17 standalone single-page portfolio. Read this before touching anything.
+> Angular 17 standalone portfolio (single-scroll home page + detail routes + Workstation lab). Read this before touching anything.
+>
+> **Last verified against code:** December 2026 (branch `dev`)
 
 > [!IMPORTANT]
 > **Developer Work Rules:**
@@ -14,193 +16,328 @@
 
 ```bash
 npm install
-npm start          # → http://localhost:4200
-npm run build      # production build → dist/portfolio/
+npm run dev        # sync assets → ng serve --open  (http://localhost:4200)
+npm start          # sync assets → ng lint → ng serve
+npm run lint       # eslint "src/**/*.ts" --max-warnings=0
+npm run build      # sync assets → production build → dist/portfolio/browser/
 ```
 
-> **Assets:** PDF resumes are located in `src/assets/docs/Nafi_Ahmed_Resume.pdf` and `src/assets/docs/Nafi_Ahmed_Resume_DA.pdf`.
+`prestart`, `predev` and `prebuild` all run `scripts/sync-project-assets.js` first (see [Scripts](#scripts)).
 
 ---
 
 ## Tech Stack
 
-| Layer        | Choice                                         |
-|--------------|------------------------------------------------|
-| Framework    | Angular 17 (standalone components, no NgModule)|
-| Styling      | SCSS with custom design system                 |
-| State        | Angular Signals (`signal()`)                   |
-| Animations   | Pure CSS keyframes + IntersectionObserver      |
-| i18n         | Custom `TranslateService` (TypeScript constants)|
-| Builder      | `@angular-devkit/build-angular:application`    |
-| Icons        | FontAwesome 6 (CDN in `index.html`)            |
-| Fonts        | Inter + Fira Code (Google Fonts CDN)           |
+| Layer          | Choice                                                                 |
+|----------------|------------------------------------------------------------------------|
+| Framework      | Angular 17.3 — standalone components, no NgModules, `@if`/`@for` control flow |
+| Builder        | `@angular-devkit/build-angular:application` (esbuild)                  |
+| Language       | TypeScript 5.4, `strict: true`, `strictTemplates: true`                |
+| State          | Angular Signals (`signal()`, `computed()`)                             |
+| Styling        | SCSS design system + CSS custom properties for theming; Tailwind 3 configured via PostCSS (tokens mapped to CSS vars) |
+| Graphics       | Native 2D Canvas (hero sphere, starfield) — no Three.js / WebGL        |
+| Animations     | CSS keyframes + IntersectionObserver utilities; View Transitions API for theme switch |
+| i18n           | Custom `TranslateService` over a typed TS dictionary (`EN`)            |
+| Backend (opt.) | Supabase PostgREST via native `fetch` (no SDK)                         |
+| Contact        | Web3Forms API + Supabase insert (in parallel)                          |
+| Icons / Fonts  | FontAwesome 6.6 (cdnjs) · Inter, Host Grotesk, Fira Code, Azeret Mono (Google Fonts) |
+| Hosting        | Vercel (SPA rewrite, builds only from the `live` branch) + `@vercel/speed-insights` |
+| Linting        | ESLint 8 + `@angular-eslint` (TS + template accessibility rules)       |
+
+---
+
+## Path Aliases (`tsconfig.json`)
+
+Always import through aliases, never deep relative paths.
+
+| Alias                  | Resolves to                     |
+|------------------------|---------------------------------|
+| `@app/*`               | `src/app/*`                     |
+| `@pages/*`             | `src/app/pages/*`               |
+| `@shared-components/*` | `src/app/shared-components/*`   |
+| `@services/*`          | `src/app/services/*`            |
+| `@models/*`            | `src/app/models/*`              |
+| `@utils/*`             | `src/app/utils/*`               |
+| `@routing/*`           | `src/app/routing/*`             |
+| `@i18n/*`              | `src/app/i18n/*`                |
+| `@env/*`               | `src/environments/*`            |
+| `@interceptors/*`      | `src/app/interceptors/*` (reserved — folder does not exist yet) |
 
 ---
 
 ## Project Structure
 
 ```
-i:\Job\my portfolio\
-├── angular.json                  ← build config (application builder, src/assets)
-├── tsconfig.json / tsconfig.app.json
-├── package.json
-├── SYSTEM_ARCHITECTURE.md        ← this file
+portfolio/
+├── angular.json              ← application builder, assets, budgets (initial 1.2 MB warn / 2 MB error)
+├── tsconfig.json             ← strict mode + path aliases
+├── tailwind.config.js        ← Tailwind theme mapped to CSS custom properties
+├── vercel.json               ← output dir + SPA rewrite to /index.html
+├── vercel-ignore-build.sh    ← Vercel "Ignored Build Step": builds only branch `live`
+├── .eslintrc.json            ← app- prefix selectors, template a11y rules
+├── .agents/workflows/        ← step-by-step agent recipes (create-page, create-service, fix-lint, pre-merge…)
+├── scripts/                  ← Node helper scripts (asset sync, generators, resume/PDF/DOCX tooling)
+├── supabase/                 ← schema.sql + seed.sql for the optional backend
+├── latex/ bio/ linkedin/     ← résumé sources, biodata, LinkedIn content (not part of the app build)
+├── docs/                     ← this documentation
 │
 └── src/
-    ├── index.html                ← SEO meta, FontAwesome CDN, Google Fonts
-    ├── main.ts                   ← bootstrapApplication(AppComponent, appConfig)
-    ├── styles.scss               ← global reset, base typography, scrollbar
-    │
-    ├── styles/                   ← SCSS design system (imported by styles.scss)
-    │   ├── _variables.scss       ← ALL design tokens (colors, spacing, fonts, breakpoints)
-    │   ├── _mixins.scss          ← reusable mixins (glass, btn-primary, container, etc.)
-    │   └── _animations.scss      ← keyframes + .reveal / .revealed scroll-trigger classes
-    │
+    ├── index.html            ← SEO meta, JSON-LD Person schema, fonts, FontAwesome, data-theme="light"
+    ├── main.ts               ← bootstrapApplication(AppComponent, appConfig)
+    ├── styles.scss           ← theme tokens (dark + light CSS vars), global base, stage/hero overrides
+    ├── styles/
+    │   ├── _variables.scss   ← SCSS tokens (palette, type scale, spacing, breakpoints, layout)
+    │   ├── _mixins.scss      ← breakpoints, glass, glass-card, buttons, tech-badge, container…
+    │   └── _animations.scss  ← keyframes + .reveal / .revealed / .delay-N
+    ├── environments/environment.ts ← Supabase URL + publishable key + table names
+    ├── robots.txt, sitemap.xml, googlec54f809aee227ae7.html (Search Console)
     ├── assets/
-    │   ├── docs/
-    │   │   ├── Nafi_Ahmed_Resume.pdf
-    │   │   └── Nafi_Ahmed_Resume_DA.pdf
-    │   └── images/
-    │       ├── portfolio_logo.png
-    │       └── game_logo.png
+    │   ├── docs/             ← downloadable résumé PDFs
+    │   ├── images/projects/<key>/   ← per-project screenshots (auto-discovered)
+    │   ├── images/runmate/   ← RunMate showcase slides
+    │   └── project-gallery-manifest.json ← generated
     │
     └── app/
-        ├── app.config.ts         ← provideRouter, provideAnimations, provideHttpClient
-        ├── app.component.ts      ← root router-outlet container
-        ├── app.component.html    ← displays <router-outlet>
-        │
-        ├── routing/
-        │   └── app.routes.ts     ← handles main single-page path plus nested details routes
-        │
-        ├── i18n/
-        │   └── en.ts             ← ALL UI strings as typed TS constant EN { nav, hero, about, ... }
-        │
-        ├── services/
-        │   ├── translate.service.ts  ← t(key), tArray(key), section(key) — dot-notation
-        │   ├── theme.service.ts      ← signal-based dark/light, localStorage persist
-        │   ├── scroll.service.ts     ← activeSection signal, isScrolled signal, scrollTo()
-        │   └── portfolio.service.ts  ← ALL profile data (skills, experience, projects, etc.)
-        ├── utils/
-        │   ├── viewport.util.ts      ← initRevealObserver() — IntersectionObserver for .reveal
-        │   └── animations.util.ts    ← startTypingAnimation(), clamp(), debounce()
-        │
+        ├── app.config.ts     ← provideRouter (onSameUrlNavigation: 'reload'), provideAnimations, provideHttpClient
+        ├── app.component.*   ← starfield + noise overlay + reading-progress bar + navbar/footer + <router-outlet>
+        ├── routing/app.routes.ts
+        ├── i18n/en.ts        ← TranslationSchema interface + EN dictionary (embeds workstation strings)
         ├── models/
-        │   └── portfolio.models.ts   ← interfaces: SkillCategory, Experience, Project,
-        │                                Publication, Education, Leadership, ContactForm
-        │
-        ├── shared-components/        ← global shared components
-        │   ├── navbar/               ← fixed top; glass on scroll; hamburger; active-link
-        │   ├── footer/               ← logo, copyright, built-with
-        │   └── theme-toggle/         ← dark/light theme switch button
-        │
-        └── pages/                    ← route page components
-            ├── main-portfolio/       ← shell assembling all section components on a single scroll page
-            │
-            ├── hero/                 ← full-screen; tagline with sub-bullets; avatar orbit ring
-            ├── about/                ← bio paragraphs + 4 stat cards
-            ├── skills/               ← 6 category cards with tech badges
-            ├── experience/           ← vertical timeline (2 entries: full-time + intern)
-            ├── projects/             ← 7 project cards; colored CSS var accent per card
-            │   └── project-details/  ← details page nested inside projects
-            ├── publications/         ← 2 research cards (IEEE + JSTR 2025)
-            │   └── publication-details/ ← details page nested inside publications
-            ├── education/            ← 3 edu cards + leadership sidebar
-            └── contact/              ← info panel + contact form (simulated submit)
+        │   ├── portfolio.models.ts   ← SkillCategory, Experience, Project, Publication, Education,
+        │   │                            Leadership, ContactForm, RunMateSlide/Feature/Data
+        │   └── workstation.models.ts ← PC rig, CPU/GPU/cooler/fan/RAM configs, airflow & thermal reports
+        ├── services/
+        │   ├── portfolio.service.ts   ← all portfolio content (local, hard-coded) + Supabase hydration hook
+        │   ├── supabase.service.ts    ← fetch-based PostgREST client (read doc, insert inquiry, track event)
+        │   ├── theme.service.ts       ← light/dark signal, localStorage, View Transitions ripple
+        │   ├── scroll.service.ts      ← activeSection / isScrolled signals, scrollTo(), return-to-section
+        │   ├── translate.service.ts   ← t(), tArray(), section()
+        │   └── workstation.service.ts ← Workstation lab state (staged vs applied config, computed thermals)
+        ├── utils/
+        │   ├── constants.ts           ← AppRoutes path map
+        │   ├── viewport.util.ts       ← initRevealObserver, observeNewElements, initSectionStageObserver, initScrollSpotlight
+        │   ├── animations.util.ts     ← startTypingAnimation, clamp, debounce
+        │   └── project-assets.generated.ts ← GENERATED — do not edit by hand
+        ├── shared-components/
+        │   ├── navbar/        ← fixed top bar, sliding active underline, mobile menu, theme toggle
+        │   ├── footer/        ← copyright, back-to-top
+        │   ├── starfield/     ← global 2D-canvas star background (fixed, behind everything)
+        │   ├── hero-sphere/   ← 2D-canvas "3D" tech sphere with orbiting satellites
+        │   ├── scroll-rail/   ← right-edge vertical scroll journey with section waypoints
+        │   └── live-telemetry/← 3-mode canvas visualiser (AWS / time-series / ML) — currently NOT mounted
+        └── pages/
+            ├── main-portfolio/ ← shell that stacks every home-page section
+            ├── hero/ about/ experience/ projects/ runmate/ publications/ education/ contact/
+            ├── projects/project-details/         ← /project/:slug
+            ├── publications/publication-details/ ← /publication/:slug
+            ├── skills/        ← standalone skills grid — currently NOT mounted (skills live in About)
+            └── workstation/   ← isolated PC-build lab (own navbar, footer, i18n, 4 child routes)
 ```
 
 ---
 
-## Design System
+## Routing
 
-### Color Tokens (`_variables.scss`)
-| Variable        | Value       | Usage                        |
-|-----------------|-------------|------------------------------|
-| `$bg-base`      | `#080d1a`   | Page background              |
-| `$bg-surface`   | `#0f1629`   | Alternating section bg       |
-| `$bg-card`      | `#141e33`   | Card backgrounds             |
-| `$primary`      | `#6366f1`   | Indigo — CTAs, accents       |
-| `$accent`       | `#06b6d4`   | Cyan — secondary highlights  |
-| `$text-primary` | `#f1f5f9`   | Body headings                |
-| `$text-secondary`| `#94a3b8`  | Body paragraphs              |
-| `$text-muted`   | `#64748b`   | Meta, labels                 |
+Defined in `src/app/routing/app.routes.ts`; path strings come from `AppRoutes` in `@utils/constants`.
 
-**Sections alternate** between `$bg-base` and `$bg-surface` for visual separation.
+| Path                         | Component                         | Notes |
+|------------------------------|-----------------------------------|-------|
+| `''`                         | `MainPortfolioComponent`          | Single-scroll home page |
+| `project/:id`                | `ProjectDetailsComponent`         | `:id` is a slug of `Project.name` |
+| `publication/:id`            | `PublicationDetailsComponent`     | `:id` is a slug of `Publication.title` |
+| `workstation`                | `WorkstationComponent` (shell)    | Redirects to `simulation` |
+| `workstation/simulation`     | `WorkstationSimulationComponent`  | Airflow simulator |
+| `workstation/specs`          | `WorkstationSpecsComponent`       | Hardware matrix |
+| `workstation/pressure`       | `WorkstationPressureComponent`    | Chassis pressure / CFM |
+| `workstation/benchmarks`     | `WorkstationBenchmarksComponent`  | Build/AI/thermal benchmarks |
+| `pc_config`                  | → `workstation`                   | Legacy alias |
+| `**`                         | → `''`                            | Catch-all |
 
-### Key Mixins (`_mixins.scss`)
-```scss
-@include m.glass()        // backdrop-filter glassmorphism
-@include m.glass-card     // glass + border-radius + hover lift
-@include m.btn-primary    // gradient pill button
-@include m.btn-outline    // ghost pill button
-@include m.tech-badge     // small mono chip for tech tags
-@include m.heading-gradient // gradient background-clip text
-@include m.container      // max-width 1200px, centered, padded
-@include m.sm / md / lg / xl  // responsive breakpoints
+**Slug rule** (used by `getProjectBySlug` / `getPublicationBySlug`):
+`name.toLowerCase().replace(/[^a-z0-9]+/g, '-')` — e.g. `"KEIAI Order App"` → `keiai-order-app`. Renaming a project changes its URL.
+
+All routes are eagerly loaded (no `loadComponent`).
+
+### Workstation isolation
+`AppComponent.isWorkstation` is true when the URL contains `/workstation` or `/pc_config`. In that case the portfolio navbar, footer and reading-progress bar are hidden and the Workstation shell renders its own navbar/footer. The starfield and noise overlay stay.
+
+---
+
+## Home Page Composition
+
+`main-portfolio.html` renders, in order:
+
+```
+<app-scroll-rail>
+hero → about → experience → projects → runmate → publications → education → contact
 ```
 
-### Scroll Reveal
-Any element with class `reveal` is invisible by default. `initRevealObserver()` (called in `AppComponent.ngOnInit`) adds `revealed` via IntersectionObserver when element enters viewport. Add `delay-1` through `delay-12` for stagger (80ms steps).
+Each section element gets `id="<section>"` and class `portfolio-stage`. After a 180 ms delay `MainPortfolioComponent` starts:
 
-```html
-<div class="reveal delay-2">Animates in on scroll</div>
-```
+- `initRevealObserver()` — adds `.revealed` to `.reveal` elements on entry.
+- `initSectionStageObserver()` — toggles `stage-entered` / `stage-active` on `.portfolio-stage` sections.
+- `initScrollSpotlight()` — scroll-linked spotlight effect; its cleanup function runs in `ngOnDestroy`.
+
+There is no separate Skills section on the page — skills are rendered as tabs inside **About** (`<div id="skills" class="merged-skills-block">`).
+
+### Navigation surfaces (keep in sync when adding/removing a section)
+
+| Place | What it lists |
+|-------|---------------|
+| `NavbarComponent.navLinks` | about, experience, projects, publications (highlight + badge `'3'`), contact |
+| `ScrollService.sections` | hero, about, experience, projects, publications, contact — drives `activeSection` |
+| `ScrollRailComponent` waypoints | about, experience, projects, runmate, publications, education, contact (numbered 01–07) |
+| `main-portfolio.html` | the actual DOM order above |
+
+`ScrollService` also restores position when navigating back: returning to `/` from `/project/*` scrolls to `#projects`, from `/publication/*` to `#publications`.
 
 ---
 
 ## Data Flow
 
 ```
-portfolio.service.ts  ──► Feature Component (injected)
-                               │
-                               ▼
-en.ts (i18n)  ──► TranslateService.t(key)  ──► Template {{ t.t('hero.name') }}
-                               │
-ThemeService (signal) ──────────────────────────► [class.scrolled], data-theme attr
-ScrollService (signal) ─────────────────────────► navbar active-link, isScrolled
+                    ┌──────────────────────────────┐
+                    │ PortfolioService (local data)│──► page components (inject)
+                    └──────────────┬───────────────┘
+                                   │ hydrateFromSupabase()  (AppComponent.ngOnInit)
+                                   ▼
+SupabaseService ── GET portfolio_documents?id=eq.main ──► remoteDocument signal (not yet consumed)
+       │
+       ├── POST research_inquiries   ◄── ContactComponent.onSubmit()
+       └── POST portfolio_views      ◄── Publications, PublicationDetails, LiveTelemetry (trackEvent)
+
+en.ts (EN) ──► TranslateService.t('a.b') / tArray() / section() ──► templates
+ThemeService (signal) ──► <html data-theme="light|dark"> + localStorage 'portfolio-theme'
+ScrollService (signals) ──► navbar active link, isScrolled, scroll-rail
+WorkstationService (signals) ──► /workstation/* pages only
 ```
+
+### PortfolioService
+Returns hard-coded arrays — this is the **source of truth for what is rendered**:
+`getSkillCategories()`, `getExperiences()`, `getProjects()` (16 projects, `office` | `personal`), `getProjectBySlug()`, `getPublications()`, `getPublicationBySlug()`, `getEducation()`, `getLeadership()`, `getRunMateData()`.
+
+Project screenshots are resolved with `getProjectScreenshots(key)` from the generated asset map, so dropping images into `src/assets/images/projects/<key>/` is enough (after the asset sync runs).
+
+### SupabaseService
+- Configured when both `environment.supabaseUrl` and `environment.supabaseAnonKey` are non-empty; otherwise every method is a silent no-op / `null` / `false`.
+- `fetchPortfolioDocument<T>(rowId = 'main')` — reads the `data` JSONB column; sets `connected` on success.
+- `submitInquiry(payload)` — inserts into `research_inquiries` (topic defaults to `Portfolio Contact`).
+- `trackEvent(eventType, target)` — fire-and-forget insert into `portfolio_views`; appends the visitor's IANA time zone to `target`.
+- Tracked event types: `research_section_view`, `paper_link_click`, `bibtex_copy`, `paper_view`, `viz_mode`.
+
+### Contact form
+`ContactComponent.onSubmit()` sends to Supabase **and** Web3Forms (`api.web3forms.com/submit`) in parallel. It reports success if either succeeds; the form clears and a success state shows for 5 s. The email row copies the address to the clipboard and opens Gmail compose.
+
+---
+
+## Supabase Backend (optional)
+
+Set up once via the Supabase SQL editor: run `supabase/schema.sql`, then `supabase/seed.sql`.
+
+| Table                 | Columns                                                         | Public (anon) access |
+|-----------------------|-----------------------------------------------------------------|----------------------|
+| `portfolio_documents` | `id text PK`, `data jsonb`, `updated_at`                        | SELECT only          |
+| `research_inquiries`  | `id uuid`, `name`, `email`, `organization`, `topic`, `message`, `created_at` (length checks) | INSERT only |
+| `portfolio_views`     | `id uuid`, `event_type` (≤60), `target` (≤200), `created_at`     | INSERT only          |
+
+RLS is enabled on all three. The frontend only ever uses the **publishable/anon** key — never place a `service_role` key in `environment.ts`. Inquiries and analytics are read from the Supabase dashboard.
+
+To run fully offline, blank `supabaseUrl` / `supabaseAnonKey`; the site keeps working on local data and Web3Forms.
+
+---
+
+## Theming
+
+- Two themes, both defined as CSS custom properties in `src/styles.scss`:
+  - `:root, [data-theme="dark"]` — deep navy surfaces, indigo → cyan accents.
+  - `[data-theme="light"]` — white / slate surfaces with emerald accents (`--hero-accent: #047857`).
+- **Default is light**: `index.html` ships `data-theme="light"` and `ThemeService.init()` falls back to `'light'` when nothing is saved.
+- Preference key: `localStorage['portfolio-theme']`.
+- `ThemeService.toggle(event)` uses `document.startViewTransition` to animate a circular clip-path ripple from the toggle button (reversed when going dark → light). Skipped when the API is missing or `prefers-reduced-motion` is set.
+- SCSS `$tokens` in `_variables.scss` hold the dark palette for mixins; component styles should prefer `var(--…)` so both themes work.
+
+---
+
+## Workstation Module (`/workstation`)
+
+A self-contained interactive "PC build lab" for the author's desktop, unrelated to the main portfolio content.
+
+- **Shell:** `pages/workstation/workstation.ts` — workstation navbar, page header, tab bar, staged-change banner, `<router-outlet>`, workstation footer.
+- **State:** `WorkstationService` holds signals for the active rig preset (`darkflash-leo`, `deepcool-matrexx40`, `maxcool-mc5`), selected CPU / cooler / GPU / fan model / RAM, and a **staged vs applied** pattern for airflow layout, fan speed profile and top-fan directions (`stage…()` → `apply…()` / `applyAllPendingChanges()` / `discardPendingChanges()`). Computed signals derive fan RPM, intake/exhaust CFM, net pressure, condition reports and trade-off analysis.
+- **Models:** `models/workstation.models.ts`.
+- **Strings:** `pages/workstation/i18n/workstation.i18n.ts` (`WorkstationI18n`, `WORKSTATION_I18N`), embedded into `EN.workstation`.
+
+---
+
+## Shared Visual Components
+
+| Component | Where used | Notes |
+|-----------|-----------|-------|
+| `StarfieldComponent` | `AppComponent` (global) | One fixed 2D canvas, ~65–130 stars + shooting stars, ~30–40 fps throttle, DPR 1.0, pauses when tab hidden or reduced motion, theme-aware colours, runs outside the Angular zone |
+| `HeroSphereComponent` | `hero.html` | Canvas sphere with gold + cyan rings and 6 satellites (Angular, TypeScript, Node.js, AWS, Flutter, Docker); pointer parallax + drag-to-rotate; pauses offscreen via IntersectionObserver |
+| `ScrollRailComponent` | `main-portfolio.html` | Right-edge scroll depth + clickable waypoints |
+| `LiveTelemetryComponent` | — | Not mounted anywhere; emits `viz_mode` analytics if re-enabled |
 
 ---
 
 ## Adding / Editing Content
 
-### Change profile data (skills, projects, experience, etc.)
-→ Edit `src/app/core/services/portfolio.service.ts`
+| Task | Edit |
+|------|------|
+| Projects, experience, publications, education, leadership, skills, RunMate data | `src/app/services/portfolio.service.ts` |
+| Project screenshots | Add images to `src/assets/images/projects/<key>/`, then `npm run sync:assets` (also runs automatically before dev/start/build). New folder names may need an alias in `ALIASES` inside `scripts/sync-project-assets.js` |
+| UI labels / copy | `src/app/i18n/en.ts` (update `TranslationSchema` first when adding keys) |
+| Workstation strings | `src/app/pages/workstation/i18n/workstation.i18n.ts` |
+| Contact details / socials | `src/app/pages/contact/contact.ts` |
+| Hero pillars, CTAs, socials | `src/app/pages/hero/hero.ts` (copy lives under `hero.*` in `en.ts`). Keep hero and About content non-overlapping: role/location/availability/stats/skills belong to About only |
+| Résumé PDFs | Linked file: `src/assets/PDF/Nafi_Ahmed_Resume.pdf`; other variants in `src/assets/docs/` (`npm run compile:resume` writes there) |
+| SEO | `src/index.html` (meta + JSON-LD), `src/sitemap.xml`, `src/robots.txt` |
+| Theme colours | `src/styles.scss` (CSS vars), `src/styles/_variables.scss` (SCSS tokens), `tailwind.config.js` |
+| Animations | `src/styles/_animations.scss`, `src/app/utils/viewport.util.ts` |
 
-### Change UI text / labels
-→ Edit `src/app/i18n/en.ts`
+### Add a new home-page section
+1. `npm run g:page -- my-section` (creates `src/app/pages/my-section/` with `.ts/.html/.scss`). See `.agents/workflows/create-page.md`.
+2. Add data to `PortfolioService` and interfaces to `@models/portfolio.models` if needed.
+3. Add i18n keys to `TranslationSchema` **and** `EN` in `en.ts`.
+4. Import the component in `MainPortfolioComponent.imports` and add `<app-my-section id="my-section" class="portfolio-stage">` in `main-portfolio.html` at the right position.
+5. Update the navigation surfaces listed above (`ScrollService.sections`, `NavbarComponent.navLinks`, `ScrollRailComponent` waypoints) as appropriate.
+6. `npm run lint`.
 
-### Add a new language (e.g. Bengali)
-1. Create `src/app/i18n/bn.ts` with same shape as `en.ts`
-2. In `TranslateService`, import `BN` and add to `_translations`
-3. Add a language toggle button to navbar calling `translateService.setLanguage('bn')`
-
-### Add a new section
-1. `ng generate component features/my-section --standalone --style=scss`
-2. Add data method to `portfolio.service.ts`
-3. Import and add `<app-my-section id="my-section">` in `app.component.html`
-4. Add `'my-section'` to `ScrollService.sections` array
-5. Add nav link in `NavbarComponent.navLinks`
-6. Add i18n keys in `en.ts`
-
-### Modify animations / transitions
-→ Edit `src/styles/_animations.scss` (keyframes)
-→ Edit `src/styles/_variables.scss` (`$transition-*` tokens)
+### Add a new language
+1. Create `src/app/i18n/bn.ts` exporting a `TranslationSchema` object.
+2. Widen `TranslateService._lang` beyond `'en'`, register the dictionary in `_translations`, and add a setter.
+3. Add a language switch in the navbar.
 
 ---
 
-## Section Order (DOM + Nav)
+## Scripts
 
-```
-hero → about → skills → experience → projects → publications → education → contact
-```
+| npm script | File | Purpose |
+|------------|------|---------|
+| `sync:assets` (+ pre-hooks) | `scripts/sync-project-assets.js` | Scans `assets/images/projects/` and `assets/images/runmate/`, writes `utils/project-assets.generated.ts` and `assets/project-gallery-manifest.json` |
+| `g:page` | `scripts/generate-page.js` | Scaffold a page under `src/app/pages/` |
+| `g:shared-component` | `scripts/generate-shared-component.js` | Scaffold under `src/app/shared-components/` |
+| `g:service` | `scripts/generate-service.js` | Scaffold `src/app/services/<name>.service.ts` |
+| `compile:resume` | `scripts/compile-resumes.js` | Compile `latex/*.tex` to PDFs in `src/assets/docs/` (local `xelatex` if available, otherwise online LaTeX services) |
+| `md:pdf` | `scripts/md-to-pdf.js` | Markdown → styled PDF via headless Chrome/Edge (`npm run md:pdf -- path/to/file.md`) |
+| `md:doc` | `scripts/generate-biodata-docx.js` | Build `bio/biodata.docx` with the `docx` library |
+
+---
+
+## Deployment
+
+- Vercel serves `dist/portfolio/browser` with a catch-all rewrite to `/index.html` (`vercel.json`).
+- `vercel-ignore-build.sh` is the Ignored Build Step: **only pushes to the `live` branch deploy**; `dev`, `main` and others are skipped.
+- Canonical URL: `https://nafi-ahmed.vercel.app/`.
 
 ---
 
 ## Known Limitations / TODOs
 
-- **Contact form** — submit is simulated (1.5s timeout). Wire to a real API (e.g. EmailJS, Formspree, or a backend endpoint) in `ContactComponent.onSubmit()`.
-- **Resume download** — PDF files are located at `src/assets/docs/Nafi_Ahmed_Resume.pdf` and `src/assets/docs/Nafi_Ahmed_Resume_DA.pdf` for the download buttons.
-- **Projects `hexToRgb()`** — used in template for dynamic `rgba()` backgrounds per project card. Lives in `projects.component.ts`.
-- **`_hexToRgb.tmp`** — stray temp file in `src/app/features/projects/`, can be deleted.
-- **Avatar orbit ring** in hero uses text "Fl" as Flutter placeholder — replace with a proper SVG icon if desired.
-- **No routing** — SPA with anchor-scroll only. If multi-page routing is needed, add routes and lazy-load sections.
+- **Supabase document is fetched but unused.** `PortfolioService.remoteDocument` is set by `hydrateFromSupabase()`, but no getter reads it — the page always renders the hard-coded data. In addition, `seed.sql` uses keys `skillCategories` / `experiences` / `profile`, while `RemotePortfolioDocument` expects `skills` / `experience`. Align the keys before wiring the getters to the remote document.
+- **Orphaned components:** `pages/skills/` and `shared-components/live-telemetry/` are not mounted anywhere. Either re-mount or delete them.
+- **Navigation lists drift:** navbar, `ScrollService.sections` and the scroll rail each keep their own section list (e.g. `runmate` and `education` are not in `ScrollService.sections`, so the navbar never highlights them).
+- **Two résumé locations:** the navbar and hero "Download CV" link to `src/assets/PDF/Nafi_Ahmed_Resume.pdf`, while `compile:resume` writes to `src/assets/docs/` (`Nafi_Ahmed_Resume.pdf`, `Nafi_Ahmed_Resume_5y.pdf`). Regenerating the résumé does not update the linked file unless it is copied to `assets/PDF/`.
+- **Hard-coded keys:** the Web3Forms access key and the Supabase publishable key are committed in source. Both are public-by-design, but rotate them if abuse appears.
+- **No unit tests** exist yet even though `npm test` is wired to `ng test`.
+- **`docs/googlec54f809aee227ae7.html`** is a stray copy of the Search Console token; only `src/googlec54f809aee227ae7.html` is served.

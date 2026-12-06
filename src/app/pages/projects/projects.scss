@@ -1,6 +1,21 @@
+/* ════════════════════════════════════════════════════════════════════
+   Projects — clean accent-tinted cards
+   Perf: no backdrop-filter or images; static gradient decoration;
+   transform/opacity-only motion; hover gated to fine pointers;
+   reduced-motion respected.
+   ════════════════════════════════════════════════════════════════════ */
+
 .projects-section {
   @apply py-16 relative overflow-hidden;
   background: transparent;
+
+  --pc-surface:      color-mix(in srgb, var(--bg-card) 70%, transparent);
+  --pc-border:       var(--border-color);
+
+  :host-context([data-theme="light"]) & {
+    --pc-surface:      #ffffff;
+    --pc-border:       rgba(15, 23, 42, 0.12);
+  }
 }
 
 .projects-container {
@@ -8,7 +23,7 @@
 }
 
 .projects-header {
-  @apply text-center mb-10;
+  @apply text-center mb-7;
 }
 
 .projects-title {
@@ -23,416 +38,355 @@
 }
 
 .projects-subtitle {
-  @apply text-text-secondary max-w-[560px] mx-auto;
+  @apply text-text-secondary max-w-[600px] mx-auto;
   font-size: 0.95rem;
   line-height: 1.6;
 }
 
-.projects-grid {
-  @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6;
+/* ── Origin filter (text tabs) ────────────────────────────────────── */
+.projects-filter {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 0 auto 2rem;
 }
 
-/* ── Architectural Project Card (Crisp Corners & High Contrast) ──── */
-.project-card {
+.filter-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.35rem 0;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 200ms ease;
+
+  .filter-count {
+    font-family: 'Azeret Mono', monospace;
+    font-size: 0.65rem;
+    opacity: 0.7;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--hero-accent);
+    transform: scaleX(0);
+    transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:hover { color: var(--text-primary); }
+
+  &.is-active {
+    color: var(--text-primary);
+    &::after { transform: scaleX(1); }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-outline);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+}
+
+/* ── Grid & entrance ──────────────────────────────────────────────── */
+.projects-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5;
+}
+
+.projects-grid:not(.is-inview) .pcard {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.projects-grid.is-inview .pcard {
+  /* `backwards` so the finished animation never overrides other transforms */
+  animation: pcardIn 560ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes pcardIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (max-width: 767px) {
+  .projects-grid.is-inview .pcard {
+    animation-duration: 380ms;
+    animation-delay: calc(var(--i, 0) * 35ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-grid .pcard,
+  .projects-grid:not(.is-inview) .pcard,
+  .projects-grid.is-inview .pcard {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+/* ── Card ─────────────────────────────────────────────────────────── */
+.pcard {
+  --accent: #38bdf8;
+
+  position: relative;
   display: flex;
   flex-direction: column;
-  padding: 1.35rem 1.4rem;
-  border-radius: 10px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
-  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 280ms ease;
-  position: relative;
+  padding: 1.3rem 1.35rem 1.15rem;
+  border-radius: 14px;
   overflow: hidden;
-  cursor: pointer;
+  border: 1px solid var(--pc-border);
+  /* Static accent wash in the top-right corner (no animation, no blur) */
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--accent) 12%, transparent) 0%, transparent 55%),
+    var(--pc-surface);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 300ms ease,
+              box-shadow 300ms ease;
 
-  /* Cursor-following surface radial sheen */
+  /* Accent line along the top edge */
   &::before {
     content: '';
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0;
-    background: radial-gradient(
-      340px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(56, 189, 248, 0.11),
-      transparent 65%
-    );
-    transition: opacity 280ms ease;
-
-    :host-context([data-theme="light"]) & {
-      background: radial-gradient(
-        340px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(4, 120, 87, 0.085),
-        transparent 65%
-      );
-    }
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 20%, transparent));
+    transform: scaleX(0.3);
+    transform-origin: left;
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Cursor-following 1px border radial sheen */
+  &:focus-within {
+    border-color: var(--accent);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--pc-border));
+      box-shadow: 0 18px 36px -22px color-mix(in srgb, var(--accent) 70%, transparent);
+
+      &::before { transform: scaleX(1); }
+
+      .pcard-icon { transform: rotate(-8deg) scale(1.08); }
+
+      .pcard-arrow {
+        color: #fff;
+        background: var(--accent);
+        border-color: var(--accent);
+
+        i { transform: translateX(2px); }
+      }
+    }
+  }
+}
+
+.pcard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.pcard-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 1rem;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pcard-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-family: 'Azeret Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+
+  &::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  &.is-office {
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.1);
+    border-color: rgba(99, 102, 241, 0.28);
+  }
+
+  :host-context([data-theme="light"]) & {
+    color: #047857;
+    background: rgba(4, 120, 87, 0.08);
+    border-color: rgba(4, 120, 87, 0.22);
+
+    &.is-office {
+      color: #3730a3;
+      background: rgba(67, 56, 202, 0.07);
+      border-color: rgba(67, 56, 202, 0.22);
+    }
+  }
+}
+
+.pcard-name {
+  margin: 0;
+  font-family: 'Host Grotesk', system-ui, sans-serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* Stretched link: whole card navigates to the detail page */
+.pcard-link {
+  color: var(--text-primary);
+  text-decoration: none;
+
   &::after {
     content: '';
     position: absolute;
     inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0;
-    background: radial-gradient(
-      240px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(56, 189, 248, 0.7),
-      transparent 70%
-    );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    transition: opacity 260ms ease;
-
-    :host-context([data-theme="light"]) & {
-      background: radial-gradient(
-        240px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(4, 120, 87, 0.65),
-        transparent 70%
-      );
-    }
-  }
-
-  > * {
-    position: relative;
     z-index: 1;
+    border-radius: 14px;
   }
 
-  &:hover::before,
-  &:hover::after {
-    opacity: 1;
-  }
+  &:focus-visible {
+    outline: none;
 
-  @media (hover: none) {
-    &::before,
     &::after {
-      display: none;
-    }
-  }
-
-  &:hover,
-  &.revealed:hover {
-    transform: translateY(-4px);
-    border-color: var(--glass-card-hover-border);
-    box-shadow: var(--glass-card-hover-shadow);
-  }
-
-  :host-context([data-theme="light"]) & {
-    background: #ffffff;
-    border-color: rgba(15, 23, 42, 0.13);
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 10px 26px -16px rgba(15, 23, 42, 0.12);
-
-    &:hover,
-    &.revealed:hover {
-      border-color: rgba(4, 120, 87, 0.48);
-      box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(4, 120, 87, 0.16);
+      outline: 2px solid var(--focus-outline);
+      outline-offset: -2px;
     }
   }
 }
 
-/* 1. Compact Inline Header Row (Icon + Identity + Actions) */
-.card-header-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.8rem;
-  margin-bottom: 0.85rem;
+.pcard-type {
+  margin: 0.2rem 0 0.7rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.7rem;
+  color: color-mix(in srgb, var(--accent) 65%, var(--text-muted));
 }
 
-.project-icon-wrapper {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.08rem;
-  flex-shrink: 0;
-  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  .project-card:hover & {
-    transform: scale(1.06);
-  }
-}
-
-.identity-info {
-  min-width: 0;
-  flex: 1;
-}
-
-.title-status-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 0.4rem;
-  min-width: 0;
-}
-
-.project-name-text {
-  font-family: 'Host Grotesk', system-ui, sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-  margin: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.project-role-text {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 400;
-  color: var(--text-muted);
-  margin-top: 3px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.card-action-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 5px;
-  background: var(--highlight-bg);
-  border: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  transition: all 200ms ease;
-
-  &:hover {
-    color: var(--text-primary);
-    border-color: var(--focus-outline);
-    background: rgba(255, 255, 255, 0.08);
-    transform: translateY(-1px);
-
-    :host-context([data-theme="light"]) & {
-      color: #047857;
-      border-color: #047857;
-      background: rgba(4, 120, 87, 0.08);
-    }
-  }
-}
-
-/* Sharp Status Tag with Dot Indicator */
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-family: 'Azeret Mono', monospace, sans-serif;
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  flex-shrink: 0;
-
-  .status-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-  }
-
-  &.status-office {
-    background: rgba(99, 102, 241, 0.1);
-    border: 1px solid rgba(99, 102, 241, 0.28);
-    color: #a5b4fc;
-
-    .status-dot {
-      background: #818cf8;
-      box-shadow: 0 0 6px rgba(129, 140, 248, 0.7);
-    }
-
-    :host-context([data-theme="light"]) & {
-      background: rgba(67, 56, 202, 0.08);
-      border-color: rgba(67, 56, 202, 0.24);
-      color: #3730a3;
-
-      .status-dot {
-        background: #4338ca;
-        box-shadow: none;
-      }
-    }
-  }
-
-  &.status-personal {
-    background: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.28);
-    color: #34d399;
-
-    .status-dot {
-      background: #10b981;
-      box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
-    }
-
-    :host-context([data-theme="light"]) & {
-      background: rgba(4, 120, 87, 0.09);
-      border-color: rgba(4, 120, 87, 0.26);
-      color: #065f46;
-
-      .status-dot {
-        background: #047857;
-        box-shadow: none;
-      }
-    }
-  }
-}
-
-/* 3. Summary Description */
-.project-desc-text {
-  font-size: 0.84rem;
-  color: var(--text-secondary);
+.pcard-desc {
+  margin: 0 0 1.1rem;
+  font-size: 0.85rem;
   line-height: 1.6;
-  margin-bottom: 1.1rem;
+  color: var(--text-secondary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  max-height: calc(1.6em * 2);
 }
 
-/* 4. Minimalist Card Footer */
-.card-footer {
+.pcard-footer {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--pc-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--border-color);
-  margin-top: auto;
+  gap: 0.75rem;
 }
 
-.tech-container {
+.pcard-reach {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 5px;
+  flex-wrap: wrap;
+  gap: 0.3rem;
   min-width: 0;
-  overflow: hidden;
-}
 
-.tech-badge {
-  font-size: 0.66rem;
-  font-weight: 500;
-  padding: 2px 7px;
-  border-radius: 4px;
-  background: var(--highlight-bg);
-  border: 1px solid var(--border-color);
-  color: var(--text-muted);
-  white-space: nowrap;
-  transition: color 200ms ease, border-color 200ms ease;
-
-  :host-context([data-theme="light"]) & {
-    background: #f8fafc;
-    border-color: rgba(15, 23, 42, 0.12);
-    color: #334155;
-  }
-
-  .project-card:hover & {
+  li {
+    padding: 0.14rem 0.5rem;
+    border-radius: 9999px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.64rem;
     color: var(--text-secondary);
-    border-color: rgba(255, 255, 255, 0.14);
-
-    :host-context([data-theme="light"]) & {
-      color: #0f172a;
-      border-color: rgba(4, 120, 87, 0.28);
-    }
+    background: var(--highlight-bg);
+    border: 1px solid var(--pc-border);
+    white-space: nowrap;
   }
 }
 
-.tech-badge-more {
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: transparent;
-}
-
-.details-link {
-  font-size: 0.78rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: all 200ms ease;
-  white-space: nowrap;
+.pcard-arrow {
   flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--pc-border));
+  transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
 
-  .link-arrow {
-    font-size: 0.7rem;
-    transition: transform 200ms ease;
-  }
-
-  .project-card:hover & .link-arrow {
-    transform: translateX(4px);
-  }
+  i { transition: transform 250ms ease; }
 }
 
-/* 5. View All / Show Less Toggle Row */
+/* ── Show all toggle ──────────────────────────────────────────────── */
 .projects-toggle-row {
   display: flex;
   justify-content: center;
-  margin-top: 2.25rem;
+  margin-top: 2rem;
 }
 
 .btn-toggle-projects {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.68rem 1.45rem;
-  border-radius: 8px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
+  gap: 0.5rem;
+  padding: 0.5rem 0.25rem;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-  transition: all 220ms cubic-bezier(0.16, 1, 0.3, 1);
-
-  :host-context([data-theme="light"]) & {
-    border-color: rgba(15, 23, 42, 0.15);
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-
-    &:hover {
-      border-color: #047857;
-      background: rgba(4, 120, 87, 0.06);
-      color: #065f46;
-      box-shadow: 0 6px 18px rgba(4, 120, 87, 0.16);
-    }
-  }
+  transition: color 200ms ease;
 
   .toggle-icon {
-    font-size: 0.72rem;
-    color: var(--hero-accent, #38bdf8);
-    transition: transform 220ms ease;
+    font-size: 0.7rem;
+    transition: transform 200ms ease;
   }
 
   &:hover {
-    border-color: rgba(99, 102, 241, 0.45);
-    background: rgba(99, 102, 241, 0.08);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.25);
+    color: var(--text-primary);
+
+    .toggle-icon { transform: translateY(2px); }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-outline);
+    outline-offset: 4px;
+    border-radius: 4px;
   }
 }
