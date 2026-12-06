@@ -1,22 +1,108 @@
+/* Footer — one slim row: copyright · icon links. */
+
 .footer-root {
-  @apply py-8 border-t relative overflow-hidden;
+  border-top: 1px solid var(--border-color);
   background: var(--bg-surface-translucent);
-  border-color: var(--border-color);
 }
 
 .footer-container {
-  @apply w-full max-w-[1200px] mx-auto px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4 relative z-10;
-}
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
 
-.footer-logo-btn {
-  @apply bg-transparent border-none font-mono text-base font-bold cursor-pointer flex items-center gap-0.5;
-  transition: all 0.25s ease;
+  @media (min-width: 1024px) {
+    padding: 0.85rem 2rem;
+  }
 
-  &:hover {
-    @apply scale-[1.03];
+  @media (max-width: 539px) {
+    justify-content: center;
   }
 }
 
-.footer-text {
-  @apply text-sm text-text-muted;
+.footer-sign {
+  /* Shares the row with the icons until it drops below ~18rem, then wraps above them */
+  flex: 1 1 18rem;
+  min-width: 0;
+
+  @media (max-width: 539px) {
+    text-align: center;
+  }
+}
+
+.footer-name {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.footer-quote {
+  margin: 0.15rem 0 0;
+  max-width: 46rem;
+  font-size: 0.74rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text-muted);
+
+  p {
+    display: inline;
+    margin: 0;
+  }
+
+  cite {
+    margin-left: 0.35rem;
+    font-style: normal;
+    white-space: nowrap;
+  }
+}
+
+.footer-icons {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.footer-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 150ms ease;
+
+  &:focus-visible {
+    color: var(--text-primary);
+    outline: 2px solid var(--focus-outline);
+    outline-offset: 1px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { color: var(--text-primary); }
+  }
+
+  /* Larger tap targets on touch screens */
+  @media (pointer: coarse) {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}
+
+.footer-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 0.35rem;
+  background: var(--border-color);
 }

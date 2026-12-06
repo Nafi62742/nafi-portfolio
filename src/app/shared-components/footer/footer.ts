@@ -1,27 +1,35 @@
-
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
-import { ScrollService } from '@services/scroll.service';
 import { TranslateService } from '@services/translate.service';
 
 /**
- * Footer component displaying copyright, year, and back-to-top navigation.
+ * Site footer: a single slim row with the copyright notice and icon links
+ * (GitHub, LinkedIn, résumé, Workstation Lab, back to top).
  */
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './footer.html',
   styleUrl: './footer.scss'
 })
 export class FooterComponent {
-  /** Current calendar year, used in the copyright notice. */
-  public readonly year: number = new Date().getFullYear();
+  public readonly t = inject(TranslateService);
+
+  /** Profile link for GitHub. */
+  public readonly githubUrl: string = 'https://github.com/Nafi62742';
+
+  /** Profile link for LinkedIn. */
+  public readonly linkedinUrl: string = 'https://linkedin.com/in/racer007';
+
+  /** Downloadable résumé (same file the navbar links to). */
+  public readonly resumeUrl: string = 'assets/PDF/Nafi_Ahmed_Resume.pdf';
 
   /**
-   * @param t - Translation service for i18n labels
-   * @param scroll - Scroll service for back-to-top navigation
+   * Smoothly scrolls back to the top of the page.
    */
-  public readonly t = inject(TranslateService);
-  public readonly scroll = inject(ScrollService);
+  public backToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }

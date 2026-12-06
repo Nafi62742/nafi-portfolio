@@ -1,21 +1,35 @@
 <footer class="footer-root">
   <div class="footer-container">
+    <div class="footer-sign">
+      <p class="footer-name">{{ t.t('footer.built_by') }}</p>
+      <blockquote class="footer-quote">
+        <p>“{{ t.t('footer.quote') }}”</p>
+        <cite>— {{ t.t('footer.quote_author') }}</cite>
+      </blockquote>
+    </div>
 
-    <button class="footer-logo-btn" (click)="scroll.scrollTo('hero')">
-      <span class="text-text-muted">&lt;</span>
-      <span class="text-text-primary">Nafi</span>
-      <span class="text-accent">.</span>
-      <span class="gradient-text">dev</span>
-      <span class="text-text-muted">/&gt;</span>
-    </button>
-
-    <p class="footer-text">
-      © {{ year }} Nafi Ahmed. {{ t.t('footer.rights') }}
-    </p>
-
-    <p class="footer-text">
-      {{ t.t('footer.built_with') }}
-    </p>
-
+    <nav class="footer-icons" aria-label="Footer">
+      <a class="footer-icon" [href]="githubUrl" target="_blank" rel="noopener noreferrer"
+         aria-label="GitHub" title="GitHub">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+      </a>
+      <a class="footer-icon" [href]="linkedinUrl" target="_blank" rel="noopener noreferrer"
+         aria-label="LinkedIn" title="LinkedIn">
+        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+      </a>
+      <a class="footer-icon" [href]="resumeUrl" target="_blank" rel="noopener" download
+         [attr.aria-label]="t.t('footer.resume')" [title]="t.t('footer.resume')">
+        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+      </a>
+      <a class="footer-icon" routerLink="/workstation"
+         [attr.aria-label]="t.t('footer.workstation')" [title]="t.t('footer.workstation')">
+        <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+      </a>
+      <span class="footer-sep" aria-hidden="true"></span>
+      <button type="button" class="footer-icon" (click)="backToTop()"
+              [attr.aria-label]="t.t('footer.back_to_top')" [title]="t.t('footer.back_to_top')">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+      </button>
+    </nav>
   </div>
 </footer>
