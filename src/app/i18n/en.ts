@@ -135,6 +135,12 @@ export interface TranslationSchema {
     slider_next:     string;
     gallery_hint:    string;
     tech_title:      string;
+    my_role:         string;
+    get_on:          string;
+    download_on:     string;
+    enlarge:         string;
+    features_label:  string;
+    case_study:      string;
   };
   publications: {
     section_label: string;
@@ -309,7 +315,13 @@ export const EN: TranslationSchema = {
     slider_prev:     'Previous slide',
     slider_next:     'Next slide',
     gallery_hint:    'Interactive Showcase • Auto-playing preview',
-    tech_title:      'Core Technology Stack & Architecture'
+    tech_title:      'Core Technology Stack & Architecture',
+    my_role:         'Core Developer',
+    get_on:          'Get it on',
+    download_on:     'Download on the',
+    enlarge:         'Enlarge screenshot',
+    features_label:  'Key features',
+    case_study:      'Read the full case study'
   },
   publications: {
     section_label: 'Publications',

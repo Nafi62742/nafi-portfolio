@@ -240,15 +240,21 @@ The education section (`src/app/pages/education/`) utilizes a responsive two-col
 
 ---
 
-### 5.7 RunMate Club Interactive App Showcase
+### 5.7 RunMate Club — Featured Mobile Application
 
-A custom product section (`src/app/pages/runmate/`) dedicated to the flagship marathon companion platform:
+The RunMate section (`src/app/pages/runmate/`) presents the flagship app the author co-built as Core Developer. All content comes from `PortfolioService.getRunMateData()`; screenshots live in `src/assets/images/runmate/`.
 
-- **Live Device Showcase**: Auto-playing mobile UI slide carousel (live GPS, leaderboard, race events, certificates, social groups, live run) with prev/next controls, dot navigation and per-slide accent colours and category tags.
-- **Fullscreen Viewer**: Clicking a slide opens a fullscreen image lightbox, closable via backdrop click or the `Escape` key.
-- **Feature, Metrics & Team Credits**: Feature cards (categorised as runners / races / organizers / tech), key metrics, collaboration and team-member credits.
-- **Tech Stack & Store Badges**: Direct links to Google Play, Apple App Store, the website and the Web Admin portal.
-- **Data Source**: Everything comes from `PortfolioService.getRunMateData()`; slide images live in `src/assets/images/runmate/`.
+- **Header**: "Featured Mobile Application" label, a **Core Developer** pill (shown when Nafi is listed in `coreDevelopers`), the gradient app name, tagline, description and collaboration credit. Store buttons (Google Play, App Store) and text links (runmate.club, Organizer Admin Hub) sit on the right on desktop and below on mobile.
+- **Showcase** (5 / 7 split on desktop, stacked on mobile):
+  - **Phone mockup** with dynamic island. Only the active screenshot is rendered and it cross-fades in on each change. An accent halo behind the phone shifts to the active slide's colour (a `background-color` transition with a radial mask, no blur). A floating chip shows the active feature, and tapping the screen opens the fullscreen lightbox. Swiping left/right changes slides on touch.
+  - **Feature list as slide picker**: six rows (icon, title, index). The active row expands with its description and stat pills, takes the slide's accent colour, and shows a thin autoplay progress bar (`transform: scaleX`, synced to the 5.5 s timer). This replaces the old pills + dots + arrow controls.
+- **Metrics strip**: four hairline-divided engineering metrics (battery resilience, live sync, anti-cheat, platforms).
+- **Footer**: tech-stack pills and a single "Read the full case study" link to `/project/runmate-club`.
+
+**Behaviour & performance:**
+- Autoplay runs only while the section is ≥25% visible (IntersectionObserver). It pauses on mouse hover (touch taps are ignored), while the lightbox is open, and never runs under `prefers-reduced-motion`.
+- The old `blur(120px)` glow orbs and the blurred `.glass-card` footer were replaced by static radial gradients. The only `backdrop-filter` left is on the lightbox, which exists only while open.
+- Only one screenshot request per slide. All motion is transform and opacity, and the floating chip only animates on fine-pointer devices.
 
 ---
 
