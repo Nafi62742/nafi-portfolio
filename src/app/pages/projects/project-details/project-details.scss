@@ -6,6 +6,10 @@
 /* Ambient Glow Orbs */
 .details-glow {
   @apply absolute pointer-events-none rounded-full blur-[140px] opacity-15;
+
+  @media (max-width: 767px) {
+    display: none;
+  }
 }
 
 .details-glow-left {
@@ -91,6 +95,10 @@
 
 .header-glow {
   @apply absolute top-0 right-0 w-[300px] h-[300px] rounded-full blur-[100px] opacity-15 pointer-events-none;
+
+  @media (max-width: 767px) {
+    display: none;
+  }
 
   :host-context([data-theme="light"]) & {
     opacity: 0.08;
