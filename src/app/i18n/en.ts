@@ -175,8 +175,12 @@ export interface TranslationSchema {
     location:            string;
   };
   footer: {
-    built_with:    string;
-    rights:        string;
+    built_by:      string;
+    quote:         string;
+    quote_author:  string;
+    resume:        string;
+    workstation:   string;
+    back_to_top:   string;
   };
   workstation: WorkstationI18n;
 }
@@ -356,8 +360,12 @@ export const EN: TranslationSchema = {
     location:            '305-306, Pirerbag, Jhillpar, Mirpur, Dhaka'
   },
   footer: {
-    built_with:  'Built by Nafi Ahmed',
-    rights:      'All rights reserved.'
+    built_by:     'Built by Nafi Ahmed',
+    quote:        'Any fool can write code that a computer can understand. Good programmers write code that humans can understand.',
+    quote_author: 'Martin Fowler',
+    resume:       'Résumé (PDF)',
+    workstation:  'Workstation Lab',
+    back_to_top:  'Back to top'
   },
   workstation: WORKSTATION_I18N
 };

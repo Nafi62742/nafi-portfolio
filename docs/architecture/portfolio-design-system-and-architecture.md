@@ -113,7 +113,7 @@ The homepage is organized into a rhythm of transparent sections (starfield fully
 │ 05 │ Publications    │ Global Starfield │ Academic Research Cards     │
 │ 06 │ Education       │ Translucent Surf │ Degree & Leadership Grid    │
 │ 07 │ Contact         │ Global Starfield │ Glassmorphism Form & Links  │
-│ —  │ Footer          │ Translucent Surf │ Brand Signature & Scroll-up │
+│ —  │ Footer          │ Translucent Surf │ Signature, Quote, Icons     │
 └────┴─────────────────┴──────────────────┴─────────────────────────────┘
 ```
 
@@ -283,6 +283,18 @@ A separate, full-page engineering showcase with its own navbar, footer and i18n 
 | Benchmarks | `workstation-benchmarks` | Build speeds, local AI inference, thermal stress curves, power-rail distribution |
 
 All state is held in `WorkstationService` signals with a **staged vs applied** pattern, so users can preview changes before committing them.
+
+---
+
+### 5.11 Site Footer
+
+A minimal, single slim row, shown on the home page and the project-detail pages; hidden on `/workstation`.
+
+- **Left**: "Built by Nafi Ahmed", with a small italic quote under it (Martin Fowler, "Any fool can write code that a computer can understand…").
+- **Right**: icon-only links with `aria-label` and `title`: GitHub, LinkedIn, résumé PDF, Workstation Lab (microchip icon, `routerLink="/workstation"`), a hairline divider, then back to top.
+- **Styling**: hairline top border, translucent surface, about 0.85rem vertical padding. Icons are muted and switch to the primary text colour on hover (fine pointers only) or on keyboard focus. Nothing else animates.
+- **Mobile**: the row wraps and centres below 480px.
+- **Copy**: `footer.built_by`, `footer.quote`, `footer.quote_author`, `footer.resume`, `footer.workstation`, `footer.back_to_top`. To change the quote, edit `footer.quote` and `footer.quote_author` in `en.ts`.
 
 ---
 
