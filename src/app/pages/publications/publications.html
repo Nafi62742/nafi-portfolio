@@ -12,17 +12,17 @@
       <div class="research-summary-bar">
         <span class="research-metric-item">
           <i class="fa-solid fa-book-journal-whills"></i>
-          <strong>3</strong> Peer-Reviewed Papers
+          <strong>3</strong> {{ t.t('publications.metric_papers') }}
         </span>
         <span class="ribbon-sep" aria-hidden="true">·</span>
         <span class="research-metric-item">
           <i class="fa-solid fa-award"></i>
-          IEEE Xplore &amp; Indexed Journals
+          {{ t.t('publications.metric_indexed') }}
         </span>
         <span class="ribbon-sep" aria-hidden="true">·</span>
         <span class="research-metric-item">
           <i class="fa-solid fa-microchip"></i>
-          Deep Learning, Computer Vision &amp; Time-Series ML
+          {{ t.t('publications.metric_fields') }}
         </span>
       </div>
     </div>
@@ -102,7 +102,7 @@
                 }
 
                 <a [routerLink]="['/publication', toSlug(pub.title)]" class="pub-details-btn">
-                  <span>Insights</span>
+                  <span>{{ t.t('publications.insights') }}</span>
                   <i class="fa-solid fa-arrow-right details-arrow"></i>
                 </a>
 
@@ -111,7 +111,7 @@
                     (click)="trackPaperClick(pub)"
                     class="pub-external-btn">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    <span>Paper / DOI</span>
+                    <span>{{ t.t('publications.paper_doi') }}</span>
                   </a>
                 }
               </div>

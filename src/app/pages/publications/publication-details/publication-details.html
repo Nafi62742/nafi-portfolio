@@ -5,13 +5,13 @@
       <div class="top-nav-bar">
         <button type="button" (click)="goBack()" class="btn-back group">
           <i class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i>
-          <span>Back to Publications</span>
+          <span>{{ t.t('publication_details.back') }}</span>
         </button>
 
-        <div class="breadcrumb-trail" aria-label="Breadcrumb">
-          <span class="crumb-root" (click)="goBack()" (keydown.enter)="goBack()" tabindex="0" role="button">Publications</span>
+        <div class="breadcrumb-trail" [attr.aria-label]="t.t('common.breadcrumb')">
+          <span class="crumb-root" (click)="goBack()" (keydown.enter)="goBack()" tabindex="0" role="button">{{ t.t('nav.publications') }}</span>
           <i class="fa-solid fa-chevron-right text-[9px] opacity-50"></i>
-          <span class="crumb-current">{{ p.year }} Paper</span>
+          <span class="crumb-current">{{ p.year }} {{ t.t('publication_details.paper') }}</span>
         </div>
       </div>
 
@@ -54,7 +54,7 @@
                 (click)="trackPaperClick(p)"
                 class="btn-action btn-highlight">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                <span>View Publication</span>
+                <span>{{ t.t('publication_details.view') }}</span>
               </a>
             }
           </div>
@@ -68,7 +68,7 @@
           <section class="editorial-block">
             <h2 class="section-eyebrow">
               <span class="eyebrow-idx">01</span>
-              <span>Abstract</span>
+              <span>{{ t.t('publication_details.abstract') }}</span>
             </h2>
             <blockquote class="abstract-text">
               {{ p.abstract }}
@@ -79,7 +79,7 @@
             <section class="editorial-block">
               <h2 class="section-eyebrow">
                 <span class="eyebrow-idx">02</span>
-                <span>Research Overview</span>
+                <span>{{ t.t('publication_details.overview') }}</span>
               </h2>
               <p class="overview-desc">{{ p.longDescription }}</p>
             </section>
@@ -90,7 +90,7 @@
               <div class="citation-header">
                 <h2 class="section-eyebrow mb-0">
                   <span class="eyebrow-idx">{{ p.longDescription ? '03' : '02' }}</span>
-                  <span>BibTeX Citation</span>
+                  <span>{{ t.t('publication_details.bibtex') }}</span>
                 </h2>
                 <button
                   type="button"
@@ -109,28 +109,28 @@
         <!-- Right: Hairline-Separated Metadata Dossier -->
         <aside class="right-column">
           <div class="dossier-section">
-            <h2 class="sidebar-eyebrow">Publication Dossier</h2>
+            <h2 class="sidebar-eyebrow">{{ t.t('publication_details.dossier') }}</h2>
 
             <dl class="dossier-list">
               <div class="meta-item">
-                <dt class="meta-label">Venue / Journal</dt>
+                <dt class="meta-label">{{ t.t('publication_details.venue') }}</dt>
                 <dd class="meta-val">{{ p.venue }}</dd>
               </div>
               <div class="meta-item">
-                <dt class="meta-label">Year</dt>
+                <dt class="meta-label">{{ t.t('publications.year') }}</dt>
                 <dd class="meta-val">{{ p.year }}</dd>
               </div>
               <div class="meta-item">
-                <dt class="meta-label">Authors</dt>
+                <dt class="meta-label">{{ t.t('publications.authors') }}</dt>
                 <dd class="meta-val">{{ p.authors }}</dd>
               </div>
               @if (p.link) {
                 <div class="meta-item">
-                  <dt class="meta-label">External Access</dt>
+                  <dt class="meta-label">{{ t.t('publication_details.external') }}</dt>
                   <dd class="meta-val">
                     <a [href]="p.link" target="_blank" rel="noopener noreferrer" (click)="trackPaperClick(p)" class="meta-link">
                       <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                      <span>Open Published Paper</span>
+                      <span>{{ t.t('publication_details.open_paper') }}</span>
                     </a>
                   </dd>
                 </div>
@@ -140,7 +140,7 @@
 
           @if (p.keywords && p.keywords.length) {
             <div class="dossier-section">
-              <h2 class="sidebar-eyebrow">Research Keywords</h2>
+              <h2 class="sidebar-eyebrow">{{ t.t('publication_details.keywords') }}</h2>
               <div class="keywords-inline-list">
                 @for (kw of p.keywords; track kw) {
                   <span class="keyword-token">

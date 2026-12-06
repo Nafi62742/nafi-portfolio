@@ -16,9 +16,9 @@
         <div class="channels-header">
           <span class="channels-eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            Direct Channels
+            {{ t.t('contact.channels_title') }}
           </span>
-          <span class="channels-sla">Replies within 24h</span>
+          <span class="channels-sla">{{ t.t('contact.channels_sla') }}</span>
         </div>
 
         <div class="channels-list">
@@ -69,7 +69,7 @@
             @if (copied()) {
               <span class="copied-indicator">
                 <i class="fa-solid fa-circle-check"></i>
-                Copied!
+                {{ t.t('contact.copied') }}
               </span>
             }
           </div>
@@ -106,7 +106,7 @@
           <div class="form-footer">
             <span class="form-hint">
               <i class="fa-solid fa-shield-halved"></i>
-              Sent directly to Nafi's inbox
+              {{ t.t('contact.sent_direct') }}
             </span>
 
             <button type="submit" id="btn-contact-submit"

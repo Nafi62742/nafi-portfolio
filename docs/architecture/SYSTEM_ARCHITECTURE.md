@@ -286,7 +286,7 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 |------|------|
 | Projects, experience, publications, education, leadership, skills, RunMate data | `src/app/services/portfolio.service.ts` |
 | Project screenshots | Add images to `src/assets/images/projects/<key>/`, then `npm run sync:assets` (also runs automatically before dev/start/build). New folder names may need an alias in `ALIASES` inside `scripts/sync-project-assets.js` |
-| UI labels / copy | `src/app/i18n/en.ts` (update `TranslationSchema` first when adding keys) |
+| UI labels / copy | `src/app/i18n/en.ts` (update `TranslationSchema` first when adding keys). All visible UI text and `aria-label`/`title` attributes go through `t.t()`. There is one section per home section, plus `common` (shared slider and lightbox labels), `project_details` and `publication_details`. Brand names (GitHub, LinkedIn, Google Play…) may stay literal. Portfolio content (projects, roles, papers) lives in `portfolio.service.ts` and is not translated |
 | Workstation strings | `src/app/pages/workstation/i18n/workstation.i18n.ts` |
 | Contact details / socials | `src/app/pages/contact/contact.ts` |
 | Hero pillars, CTAs, socials | `src/app/pages/hero/hero.ts` (copy lives under `hero.*` in `en.ts`). Keep hero and About content non-overlapping: role/location/availability/stats/skills belong to About only |
@@ -307,6 +307,7 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 1. Create `src/app/i18n/bn.ts` exporting a `TranslationSchema` object.
 2. Widen `TranslateService._lang` beyond `'en'`, register the dictionary in `_translations`, and add a setter.
 3. Add a language switch in the navbar.
+4. Portfolio content in `portfolio.service.ts` stays English unless it is also moved into the dictionaries.
 
 ---
 

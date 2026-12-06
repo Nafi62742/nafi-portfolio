@@ -14,8 +14,8 @@
         <div class="column-eyebrow">
           <span class="eyebrow-idx">01</span>
           <i class="fa-solid fa-graduation-cap eyebrow-icon"></i>
-          <h3 class="column-title">Academic Background</h3>
-          <span class="academic-stamp">B.Sc. · CSE</span>
+          <h3 class="column-title">{{ t.t('education.title') }}</h3>
+          <span class="academic-stamp">{{ t.t('education.stamp') }}</span>
         </div>
 
         <div class="education-entries">
@@ -46,9 +46,9 @@
             <div class="coursework-section">
               <div class="coursework-header-row">
                 <span class="coursework-label">
-                  <i class="fa-solid fa-book-open mr-1.5"></i>Core Syllabus &amp; Coursework
+                  <i class="fa-solid fa-book-open mr-1.5"></i>{{ t.t('education.coursework_title') }}
                 </span>
-                <span class="coursework-count">{{ edu.coursework.length }} Modules</span>
+                <span class="coursework-count">{{ edu.coursework.length }} {{ t.t('education.modules') }}</span>
               </div>
               <div class="coursework-inline-list" (mouseleave)="releaseCourse()">
                 @for (course of edu.coursework; track course; let cIdx = $index) {
@@ -74,7 +74,7 @@
         <div class="column-eyebrow">
           <span class="eyebrow-idx">02</span>
           <i class="fa-solid fa-users-gear eyebrow-icon"></i>
-          <h3 class="column-title">Leadership &amp; Activities</h3>
+          <h3 class="column-title">{{ t.t('education.leadership_title') }}</h3>
         </div>
 
         <div class="leadership-timeline">

@@ -29,16 +29,16 @@
       <div class="rm-stores">
         @if (runmateData.playstoreUrl) {
           <a class="rm-store" [href]="runmateData.playstoreUrl" target="_blank" rel="noopener noreferrer"
-             aria-label="Get RunMate Club on Google Play">
+             [attr.aria-label]="t.t('runmate.aria_playstore')">
             <i class="fa-brands fa-google-play" aria-hidden="true"></i>
-            <span><small>{{ t.t('runmate.get_on') }}</small>Google Play</span>
+            <span><small>{{ t.t('runmate.get_on') }}</small>{{ t.t('runmate.playstore_btn') }}</span>
           </a>
         }
         @if (runmateData.appstoreUrl) {
           <a class="rm-store" [href]="runmateData.appstoreUrl" target="_blank" rel="noopener noreferrer"
-             aria-label="Download RunMate Club on the App Store">
+             [attr.aria-label]="t.t('runmate.aria_appstore')">
             <i class="fa-brands fa-apple" aria-hidden="true"></i>
-            <span><small>{{ t.t('runmate.download_on') }}</small>App Store</span>
+            <span><small>{{ t.t('runmate.download_on') }}</small>{{ t.t('runmate.appstore_btn') }}</span>
           </a>
         }
         <div class="rm-weblinks">
@@ -144,9 +144,9 @@
   <!-- Fullscreen screenshot lightbox -->
   @if (activeFullscreenImage(); as fullImg) {
     <div class="runmate-lightbox-backdrop" (click)="onBackdropClick($event)" (keydown.escape)="closeFullscreen()"
-         tabindex="0" role="dialog" aria-modal="true" aria-label="Screenshot fullscreen preview">
+         tabindex="0" role="dialog" aria-modal="true" [attr.aria-label]="t.t('common.fullscreen_preview')">
       <div class="runmate-lightbox-dialog" role="document">
-        <button type="button" class="runmate-lightbox-close" (click)="closeFullscreen()" aria-label="Close fullscreen view">
+        <button type="button" class="runmate-lightbox-close" (click)="closeFullscreen()" [attr.aria-label]="t.t('common.close_fullscreen')">
           <i class="fa-solid fa-xmark"></i>
         </button>
         <div class="runmate-lightbox-img-wrap">
