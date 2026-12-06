@@ -51,6 +51,10 @@
   border-radius: 9999px;
   filter: blur(80px);
 
+  @media (max-width: 767px) {
+    filter: none; /* the radial gradient is already soft; skip the costly blur on phones */
+  }
+
   &-1 {
     width: 600px;
     height: 600px;
@@ -214,8 +218,11 @@
   text-align: left;
   cursor: pointer;
   overflow: hidden;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  /* Frosted glass only on large fine-pointer screens (it re-blurs the animated starfield each frame) */
+  @media (min-width: 1024px) and (hover: hover) {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.28s ease,
               background-color 0.28s ease,

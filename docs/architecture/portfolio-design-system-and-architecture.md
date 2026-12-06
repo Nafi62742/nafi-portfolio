@@ -113,7 +113,7 @@ The homepage is organized into a rhythm of transparent sections (starfield fully
 │ 05 │ Publications    │ Global Starfield │ Academic Research Cards     │
 │ 06 │ Education       │ Translucent Surf │ Degree & Leadership Grid    │
 │ 07 │ Contact         │ Global Starfield │ Glassmorphism Form & Links  │
-│ —  │ Footer          │ Translucent Surf │ Brand Signature & Scroll-up │
+│ —  │ Footer          │ Translucent Surf │ Signature, Quote, Icons     │
 └────┴─────────────────┴──────────────────┴─────────────────────────────┘
 ```
 
@@ -151,7 +151,7 @@ The hero graphic is a lightweight native HTML5 Canvas 2D interactive component (
   - Depth-filtered rendering (Painter's algorithm) ensuring true 3D occlusion behind and in front of the core sphere.
 - **Orbiting 3D Satellites**: 6 tech nodes (**Angular**, **TypeScript**, **Node.js**, **AWS**, **Flutter**, **Docker**) orbiting on distinct planes with brand-colored glowing badges and depth scaling.
 - **Interactivity**: Pointer parallax tilt and touch/mouse drag-to-rotate with smooth momentum damping.
-- **Performance**: Zero external 3D libraries, clamped DPR (`<= 1.5`), runs outside Angular Zone via `NgZone.runOutsideAngular()`, frame-rate throttling, and automatically pauses rendering when scrolled offscreen via `IntersectionObserver`.
+- **Performance**: Zero external 3D libraries. Static geometry (tilted rings, lattice lines, satellite planes) is precomputed once, and each frame only applies the view rotation, whose cos/sin are computed once per frame. Each ring and satellite is projected once per frame into reused typed arrays, which the back and front passes share, so nothing is allocated per frame. Satellite badges (glow + monogram) are cached sprites, so there is no per-frame `shadowBlur` or text drawing, and the core gradients are cached until the size or theme changes. Motion is time-based, so it keeps the same speed when frames drop, and drawing is capped near 60 fps. DPR is clamped (`<= 1.5`), the loop runs outside the Angular zone, it pauses offscreen via `IntersectionObserver`, and with reduced motion it sleeps once the sphere is still.
 
 ```
                   ┌──────────────────────────────┐
@@ -240,15 +240,21 @@ The education section (`src/app/pages/education/`) utilizes a responsive two-col
 
 ---
 
-### 5.7 RunMate Club Interactive App Showcase
+### 5.7 RunMate Club — Featured Mobile Application
 
-A custom product section (`src/app/pages/runmate/`) dedicated to the flagship marathon companion platform:
+The RunMate section (`src/app/pages/runmate/`) presents the flagship app the author co-built as Core Developer. All content comes from `PortfolioService.getRunMateData()`; screenshots live in `src/assets/images/runmate/`.
 
-- **Live Device Showcase**: Auto-playing mobile UI slide carousel (live GPS, leaderboard, race events, certificates, social groups, live run) with prev/next controls, dot navigation and per-slide accent colours and category tags.
-- **Fullscreen Viewer**: Clicking a slide opens a fullscreen image lightbox, closable via backdrop click or the `Escape` key.
-- **Feature, Metrics & Team Credits**: Feature cards (categorised as runners / races / organizers / tech), key metrics, collaboration and team-member credits.
-- **Tech Stack & Store Badges**: Direct links to Google Play, Apple App Store, the website and the Web Admin portal.
-- **Data Source**: Everything comes from `PortfolioService.getRunMateData()`; slide images live in `src/assets/images/runmate/`.
+- **Header**: "Featured Mobile Application" label, a **Core Developer** pill (shown when Nafi is listed in `coreDevelopers`), the gradient app name, tagline, description and collaboration credit. Store buttons (Google Play, App Store) and text links (runmate.club, Organizer Admin Hub) sit on the right on desktop and below on mobile.
+- **Showcase** (5 / 7 split on desktop, stacked on mobile):
+  - **Phone mockup** with dynamic island. Only the active screenshot is rendered and it cross-fades in on each change. An accent halo behind the phone shifts to the active slide's colour (a `background-color` transition with a radial mask, no blur). A floating chip shows the active feature, and tapping the screen opens the fullscreen lightbox. Swiping left/right changes slides on touch.
+  - **Feature list as slide picker**: six rows (icon, title, index). The active row expands with its description and stat pills, takes the slide's accent colour, and shows a thin autoplay progress bar (`transform: scaleX`, synced to the 5.5 s timer). This replaces the old pills + dots + arrow controls.
+- **Metrics strip**: four hairline-divided engineering metrics (battery resilience, live sync, anti-cheat, platforms).
+- **Footer**: tech-stack pills and a single "Read the full case study" link to `/project/runmate-club`.
+
+**Behaviour & performance:**
+- Autoplay runs only while the section is ≥25% visible (IntersectionObserver). It pauses on mouse hover (touch taps are ignored), while the lightbox is open, and never runs under `prefers-reduced-motion`.
+- The old `blur(120px)` glow orbs and the blurred `.glass-card` footer were replaced by static radial gradients. The only `backdrop-filter` left is on the lightbox, which exists only while open.
+- Only one screenshot request per slide. All motion is transform and opacity, and the floating chip only animates on fine-pointer devices.
 
 ---
 
@@ -277,6 +283,18 @@ A separate, full-page engineering showcase with its own navbar, footer and i18n 
 | Benchmarks | `workstation-benchmarks` | Build speeds, local AI inference, thermal stress curves, power-rail distribution |
 
 All state is held in `WorkstationService` signals with a **staged vs applied** pattern, so users can preview changes before committing them.
+
+---
+
+### 5.11 Site Footer
+
+A minimal, single slim row, shown on the home page and the project-detail pages; hidden on `/workstation`.
+
+- **Left**: "Built by Nafi Ahmed", with a small italic quote under it (Martin Fowler, "Any fool can write code that a computer can understand…").
+- **Right**: icon-only links with `aria-label` and `title`: GitHub, LinkedIn, résumé PDF, Workstation Lab (microchip icon, `routerLink="/workstation"`), a hairline divider, then back to top.
+- **Styling**: hairline top border, translucent surface, about 0.85rem vertical padding. Icons are muted and switch to the primary text colour on hover (fine pointers only) or on keyboard focus. Nothing else animates.
+- **Mobile**: the row wraps and centres below 480px.
+- **Copy**: `footer.built_by`, `footer.quote`, `footer.quote_author`, `footer.resume`, `footer.workstation`, `footer.back_to_top`. To change the quote, edit `footer.quote` and `footer.quote_author` in `en.ts`.
 
 ---
 
