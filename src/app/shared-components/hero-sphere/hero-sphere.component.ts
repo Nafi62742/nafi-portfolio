@@ -7,6 +7,7 @@ import {
   OnDestroy,
   PLATFORM_ID,
   ViewChild,
+  effect,
   inject
 } from '@angular/core';
 
@@ -41,14 +42,38 @@ interface AmbientParticle {
 }
 
 /**
- * 2D projected coordinate with depth scale factor.
+ * Static description of one orbital ring.
  */
-interface ProjectedPoint {
-  x: number;
-  y: number;
-  z: number;
-  scale: number;
+interface RingSpec {
+  radiusRatio: number;
+  tiltX: number;
+  tiltY: number;
+  tiltZ: number;
+  darkColor: string;
+  lightColor: string;
+  dashed: boolean;
 }
+
+/** Cos/sin pair of a view rotation, computed once per frame. */
+interface ViewRotation {
+  cx: number;
+  sx: number;
+  cy: number;
+  sy: number;
+}
+
+const RING_SEGMENTS: number = 72;
+const LATTICE_STEPS: number = 48;
+const FOV: number = 550;
+const DEG: number = Math.PI / 180;
+
+/** Ring specs, drawn in this order in both the back and the front pass. */
+const RINGS: ReadonlyArray<RingSpec> = [
+  { radiusRatio: 1.62, tiltX: 68 * DEG,  tiltY: 20 * DEG, tiltZ: 0,        darkColor: 'rgba(212, 175, 55, 0.85)', lightColor: 'rgba(217, 119, 6, 0.9)',  dashed: false },
+  { radiusRatio: 1.48, tiltX: 68 * DEG,  tiltY: 20 * DEG, tiltZ: 0,        darkColor: 'rgba(212, 175, 55, 0.25)', lightColor: 'rgba(217, 119, 6, 0.3)',  dashed: true },
+  { radiusRatio: 2.05, tiltX: -45 * DEG, tiltY: 0,        tiltZ: 30 * DEG, darkColor: 'rgba(6, 182, 212, 0.85)',  lightColor: 'rgba(2, 132, 199, 0.9)',  dashed: false },
+  { radiusRatio: 2.18, tiltX: -45 * DEG, tiltY: 0,        tiltZ: 30 * DEG, darkColor: 'rgba(6, 182, 212, 0.22)',  lightColor: 'rgba(2, 132, 199, 0.28)', dashed: true }
+];
 
 /**
  * Lightweight, high-performance 2D Canvas Technology Sphere component.
@@ -60,8 +85,17 @@ interface ProjectedPoint {
  * - 6 Orbiting tech satellites (Angular, TypeScript, Node.js, AWS, Flutter, Docker)
  * - Drifting ambient constellation starfield
  * - Pointer parallax tilt & touch/mouse drag-to-rotate with smooth momentum damping
- * - Zone-isolated 60fps rendering, clamped DPR, and viewport IntersectionObserver
- * - Zero external 3D libraries — ultra-low memory & CPU footprint on low-end devices
+ *
+ * Performance:
+ * - All static geometry (tilted rings, lattice lines, satellite planes) is precomputed
+ *   once; each frame only applies the view rotation, whose cos/sin are computed once
+ * - Every ring and satellite is projected once per frame into reused typed arrays and
+ *   shared by the back and front passes, so there is no per-frame garbage
+ * - Satellite badges (glow + monogram) are cached sprites: no per-frame shadowBlur or
+ *   text layout. Core gradients are cached until size or theme changes
+ * - Time-based motion (same speed when frames drop), drawing capped near 60 fps
+ * - Zone-isolated rendering, clamped DPR, pauses offscreen; with reduced motion the
+ *   loop sleeps once the sphere is still
  */
 @Component({
   selector: 'app-hero-sphere',
@@ -90,6 +124,7 @@ export class HeroSphereComponent implements AfterViewInit, OnDestroy {
   private dpr: number = 1;
   private cssWidth: number = 440;
   private cssHeight: number = 440;
+  private isDark: boolean = false;
 
   // Interaction & rotation state
   private currentRotX: number = 0;
@@ -186,10 +221,42 @@ export class HeroSphereComponent implements AfterViewInit, OnDestroy {
     })
   );
 
+  // ── Precomputed geometry (unit radius, after the fixed tilt) ──
+  /** Per ring: [x, y, z] × (RING_SEGMENTS + 1), tilted, unit radius. */
+  private readonly ringUnit: Float32Array[] = RINGS.map((r: RingSpec): Float32Array => this.buildTiltedCircle(r.tiltX, r.tiltY, r.tiltZ));
+  /** Per ring: projected [x, y, z] for the current frame (shared by both passes). */
+  private readonly ringProjected: Float32Array[] = RINGS.map((): Float32Array => new Float32Array((RING_SEGMENTS + 1) * 3));
+  /** Per satellite: the two tilted plane axes, [ax, ay, az, bx, by, bz]. */
+  private readonly nodeAxes: Float32Array[] = this.techNodes.map((n: OrbitingTechNode): Float32Array => {
+    const a: [number, number, number] = this.rotatePoint(1, 0, 0, n.tiltX, n.tiltY, n.tiltZ);
+    const b: [number, number, number] = this.rotatePoint(0, 0, 1, n.tiltX, n.tiltY, n.tiltZ);
+    return new Float32Array([a[0], a[1], a[2], b[0], b[1], b[2]]);
+  });
+  /** Per satellite: projected [x, y, z, scale] for the current frame. */
+  private readonly nodeProjected: Float32Array = new Float32Array(this.techNodes.length * 4);
+  /** Lattice polylines (5 latitudes + 6 meridians) on the unit sphere. */
+  private readonly latticeUnit: Float32Array[] = this.buildLattice();
+
+  // ── Cached render resources ──
+  private badgeSprites: HTMLCanvasElement[] = [];
+  private badgeSpriteKey: string = '';
+  private readonly badgeHalf: number = 30;
+  private gradientKey: string = '';
+  private auraGradient: CanvasGradient | null = null;
+  private coreGradient: CanvasGradient | null = null;
+
   /** Bound pointer event listeners for cleanup */
   private readonly onPointerMoveBound = (e: MouseEvent | TouchEvent): void => this.handlePointerMove(e);
   private readonly onPointerDownBound = (e: MouseEvent | TouchEvent): void => this.handlePointerDown(e);
   private readonly onPointerUpBound = (): void => this.handlePointerUp();
+
+  constructor() {
+    // Track the theme without reading the service every frame; wakes a sleeping loop.
+    effect((): void => {
+      this.isDark = this.themeService.isDark;
+      this.ngZone.runOutsideAngular((): void => this.ensureLoop());
+    });
+  }
 
   /**
    * Initializes canvas animation and listeners after view mounting.
@@ -209,7 +276,14 @@ export class HeroSphereComponent implements AfterViewInit, OnDestroy {
       this.initCanvas();
       this.initEventListeners();
       this.initObservers();
-      this.animFrameId = requestAnimationFrame(this.render);
+
+      // Badge monograms are baked into sprites: rebuild once web fonts are ready.
+      document.fonts?.ready.then((): void => {
+        this.badgeSpriteKey = '';
+        this.ensureLoop();
+      });
+
+      this.ensureLoop();
     });
   }
 
@@ -312,31 +386,34 @@ export class HeroSphereComponent implements AfterViewInit, OnDestroy {
     const container: HTMLDivElement = this.containerRef.nativeElement;
 
     this.resizeObserver = new ResizeObserver((entries: ResizeObserverEntry[]): void => {
-      for (let i: number = 0; i < entries.length; i++) {
-        const entry: ResizeObserverEntry = entries[i];
-        const width: number = entry.contentRect.width;
-        const height: number = entry.contentRect.height;
-        if (width > 0 && height > 0) {
-          this.updateCanvasDimensions(width, height);
-        }
+      const rect: DOMRectReadOnly = entries[entries.length - 1].contentRect;
+      if (rect.width > 0 && rect.height > 0) {
+        this.updateCanvasDimensions(rect.width, rect.height);
+        this.ensureLoop();
       }
     });
     this.resizeObserver.observe(container);
 
     this.intersectionObserver = new IntersectionObserver(
       (entries: IntersectionObserverEntry[]): void => {
-        for (let i: number = 0; i < entries.length; i++) {
-          const entry: IntersectionObserverEntry = entries[i];
-          const wasVisible: boolean = this.isVisible;
-          this.isVisible = entry.isIntersecting;
-          if (this.isVisible && !wasVisible && this.animFrameId === null) {
-            this.animFrameId = requestAnimationFrame(this.render);
-          }
-        }
+        this.isVisible = entries[entries.length - 1].isIntersecting;
+        this.ensureLoop();
       },
       { threshold: 0.05 }
     );
     this.intersectionObserver.observe(container);
+  }
+
+  /**
+   * Starts the render loop if it is not running and the sphere is on screen.
+   *
+   * @returns void
+   */
+  private ensureLoop(): void {
+    if (this.animFrameId === null && this.isVisible && this.ctx) {
+      this.lastTimestamp = 0;
+      this.animFrameId = requestAnimationFrame(this.render);
+    }
   }
 
   /**
@@ -346,8 +423,9 @@ export class HeroSphereComponent implements AfterViewInit, OnDestroy {
    * @returns void
    */
   private handlePointerMove(e: MouseEvent | TouchEvent): void {
-    const clientX: number = 'touches' in e ? e.touches[0].clientX : e.clientX;
-    const clientY: number = 'touches' in e ? e.touches[0].clientY : e.clientY;
+    const isTouch: boolean = 'touches' in e;
+    const clientX: number = isTouch ? (e as TouchEvent).touches[0].clientX : (e as MouseEvent).clientX;
+    const clientY: number = isTouch ? (e as TouchEvent).touches[0].clientY : (e as MouseEvent).clientY;
 
     if (this.isDragging) {
       const deltaX: number = clientX - this.prevPointerX;
@@ -357,12 +435,21 @@ export class HeroSphereComponent implements AfterViewInit, OnDestroy {
       this.prevPointerX = clientX;
       this.prevPointerY = clientY;
     } else {
-      const rect: DOMRect = this.containerRef.nativeElement.getBoundingClientRect();
-      const nx: number = ((clientX - rect.left) / rect.width) * 2 - 1;
-      const ny: number = -(((clientY - rect.top) / rect.height) * 2 - 1);
+      // Mouse: offsetX/Y avoid a layout read (the canvas fills the container exactly).
+      let nx: number;
+      let ny: number;
+      if (isTouch) {
+        const rect: DOMRect = this.containerRef.nativeElement.getBoundingClientRect();
+        nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+        ny = -(((clientY - rect.top) / rect.height) * 2 - 1);
+      } else {
+        nx = ((e as MouseEvent).offsetX / this.cssWidth) * 2 - 1;
+        ny = -(((e as MouseEvent).offsetY / this.cssHeight) * 2 - 1);
+      }
       this.targetRotX = -ny * 0.28;
       this.targetRotY = nx * 0.38;
     }
+    this.ensureLoop();
   }
 
   /**
@@ -375,6 +462,7 @@ export class HeroSphereComponent implements AfterViewInit, OnDestroy {
     this.isDragging = true;
     this.prevPointerX = 'touches' in e ? e.touches[0].clientX : e.clientX;
     this.prevPointerY = 'touches' in e ? e.touches[0].clientY : e.clientY;
+    this.ensureLoop();
   }
 
   /**
@@ -388,13 +476,8 @@ export class HeroSphereComponent implements AfterViewInit, OnDestroy {
 
   /**
    * Rotates a 3D coordinate around X, Y, and Z axes sequentially.
+   * Used only for one-time geometry precomputation.
    *
-   * @param x - X coordinate in 3D space
-   * @param y - Y coordinate in 3D space
-   * @param z - Z coordinate in 3D space
-   * @param rx - Rotation angle in radians around X axis
-   * @param ry - Rotation angle in radians around Y axis
-   * @param rz - Rotation angle in radians around Z axis
    * @returns Transformed 3D coordinate tuple [x, y, z]
    */
   private rotatePoint(
@@ -405,19 +488,16 @@ export class HeroSphereComponent implements AfterViewInit, OnDestroy {
     ry: number,
     rz: number
   ): [number, number, number] {
-    // 1. Rotate around X axis
     const cosRx: number = Math.cos(rx);
     const sinRx: number = Math.sin(rx);
     const y1: number = y * cosRx - z * sinRx;
     const z1: number = y * sinRx + z * cosRx;
 
-    // 2. Rotate around Y axis
     const cosRy: number = Math.cos(ry);
     const sinRy: number = Math.sin(ry);
     const x2: number = x * cosRy + z1 * sinRy;
     const z2: number = -x * sinRy + z1 * cosRy;
 
-    // 3. Rotate around Z axis
     const cosRz: number = Math.cos(rz);
     const sinRz: number = Math.sin(rz);
     const x3: number = x2 * cosRz - y1 * sinRz;
@@ -427,420 +507,316 @@ export class HeroSphereComponent implements AfterViewInit, OnDestroy {
   }
 
   /**
-   * Projects a 3D point into 2D canvas pixel coordinates using perspective projection.
+   * Precomputes a unit circle (in the XZ plane) after a fixed tilt.
    *
-   * @param x - Transformed X coordinate
-   * @param y - Transformed Y coordinate
-   * @param z - Transformed Z coordinate
-   * @param cx - Center X offset on the canvas
-   * @param cy - Center Y offset on the canvas
-   * @param fov - Focal length for perspective division
-   * @returns 2D canvas screen coordinate with depth scale
+   * @returns Flat [x, y, z] array of RING_SEGMENTS + 1 points
    */
-  private project(
-    x: number,
-    y: number,
-    z: number,
-    cx: number,
-    cy: number,
-    fov: number
-  ): ProjectedPoint {
-    const scale: number = fov / Math.max(10, fov - z);
-    return {
-      x: cx + x * scale,
-      y: cy + y * scale,
-      z: z,
-      scale: scale
-    };
+  private buildTiltedCircle(tiltX: number, tiltY: number, tiltZ: number): Float32Array {
+    const out: Float32Array = new Float32Array((RING_SEGMENTS + 1) * 3);
+    for (let i: number = 0; i <= RING_SEGMENTS; i++) {
+      const theta: number = (i / RING_SEGMENTS) * Math.PI * 2;
+      const p: [number, number, number] = this.rotatePoint(Math.cos(theta), 0, Math.sin(theta), tiltX, tiltY, tiltZ);
+      out[i * 3] = p[0];
+      out[i * 3 + 1] = p[1];
+      out[i * 3 + 2] = p[2];
+    }
+    return out;
   }
 
   /**
-   * Main 60fps rendering loop using pure 2D Canvas and mathematical depth sorting.
+   * Precomputes the lattice polylines on the unit sphere.
+   *
+   * @returns One flat [x, y, z] array per latitude/meridian line
+   */
+  private buildLattice(): Float32Array[] {
+    const lines: Float32Array[] = [];
+
+    const latitudes: number[] = [-50, -25, 0, 25, 50];
+    for (let l: number = 0; l < latitudes.length; l++) {
+      const latRad: number = (latitudes[l] * Math.PI) / 180;
+      const rSlice: number = Math.cos(latRad);
+      const ySlice: number = Math.sin(latRad);
+      const line: Float32Array = new Float32Array((LATTICE_STEPS + 1) * 3);
+      for (let s: number = 0; s <= LATTICE_STEPS; s++) {
+        const lonRad: number = (s / LATTICE_STEPS) * Math.PI * 2;
+        line[s * 3] = rSlice * Math.cos(lonRad);
+        line[s * 3 + 1] = ySlice;
+        line[s * 3 + 2] = rSlice * Math.sin(lonRad);
+      }
+      lines.push(line);
+    }
+
+    const meridians: number[] = [0, 30, 60, 90, 120, 150];
+    for (let m: number = 0; m < meridians.length; m++) {
+      const mAngle: number = (meridians[m] * Math.PI) / 180;
+      const line: Float32Array = new Float32Array((LATTICE_STEPS + 1) * 3);
+      for (let s: number = 0; s <= LATTICE_STEPS; s++) {
+        const latRad: number = -Math.PI / 2 + (s / LATTICE_STEPS) * Math.PI;
+        line[s * 3] = Math.cos(latRad) * Math.sin(mAngle);
+        line[s * 3 + 1] = Math.sin(latRad);
+        line[s * 3 + 2] = Math.cos(latRad) * Math.cos(mAngle);
+      }
+      lines.push(line);
+    }
+
+    return lines;
+  }
+
+  /**
+   * Cos/sin of a view rotation (X then Y; the Z term of the original transform is always 0).
+   */
+  private viewRotation(rx: number, ry: number): ViewRotation {
+    return { cx: Math.cos(rx), sx: Math.sin(rx), cy: Math.cos(ry), sy: Math.sin(ry) };
+  }
+
+  /**
+   * Main rendering loop using pure 2D Canvas and mathematical depth sorting.
    *
    * @returns void
    */
-  private render = (): void => {
-    if (!this.isVisible) {
-      this.animFrameId = null;
+  private render = (now: number): void => {
+    this.animFrameId = null;
+    const ctx: CanvasRenderingContext2D | null = this.ctx;
+    if (!ctx || !this.isVisible) {
       return;
     }
 
-    const now: number = performance.now();
     if (this.lastTimestamp > 0 && now - this.lastTimestamp < 14) {
       this.animFrameId = requestAnimationFrame(this.render);
       return;
     }
+    // Motion constants are per 60 fps frame; scale them by elapsed time.
+    const f: number = this.lastTimestamp > 0 ? Math.min((now - this.lastTimestamp) / (1000 / 60), 3) : 1;
     this.lastTimestamp = now;
 
-    const ctx: CanvasRenderingContext2D | null = this.ctx;
-    if (!ctx) {
-      return;
-    }
-
-    // Smooth rotational damping
-    this.currentRotX += (this.targetRotX - this.currentRotX) * 0.06;
-    this.currentRotY += (this.targetRotY - this.currentRotY) * 0.06;
+    // Smooth rotational damping (frame-rate independent form of `+= diff * 0.06`)
+    const damp: number = 1 - Math.pow(1 - 0.06, f);
+    this.currentRotX += (this.targetRotX - this.currentRotX) * damp;
+    this.currentRotY += (this.targetRotY - this.currentRotY) * damp;
 
     if (!this.prefersReducedMotion) {
-      this.autoRotY += 0.0016;
-    }
-
-    // Advance orbital satellite angles
-    for (let i: number = 0; i < this.techNodes.length; i++) {
-      const node: OrbitingTechNode = this.techNodes[i];
-      if (!this.prefersReducedMotion) {
-        node.angle += node.speed;
+      this.autoRotY += 0.0016 * f;
+      for (let i: number = 0; i < this.techNodes.length; i++) {
+        this.techNodes[i].angle += this.techNodes[i].speed * f;
       }
     }
 
     const cx: number = this.cssWidth / 2;
     const cy: number = this.cssHeight / 2;
     const baseRadius: number = Math.min(this.cssWidth, this.cssHeight) * 0.21;
-    const fov: number = 550;
-    const isDark: boolean = this.themeService.isDark;
+    const isDark: boolean = this.isDark;
+
+    this.ensureBadgeSprites(isDark);
+    this.ensureGradients(ctx, cx, cy, baseRadius, isDark);
+
+    // View rotations, computed once per frame
+    const orbitRot: ViewRotation = this.viewRotation(this.currentRotX, this.currentRotY + this.autoRotY * 0.5);
+    const latticeRot: ViewRotation = this.viewRotation(this.currentRotX, this.currentRotY + this.autoRotY);
+
+    // Project every ring and satellite once; both passes reuse the result
+    for (let r: number = 0; r < RINGS.length; r++) {
+      this.projectRing(r, baseRadius * RINGS[r].radiusRatio, orbitRot, cx, cy);
+    }
+    this.projectSatellites(baseRadius, orbitRot, cx, cy);
 
     // Clear frame
-    ctx.save();
-    ctx.scale(this.dpr, this.dpr);
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.clearRect(0, 0, this.cssWidth, this.cssHeight);
 
     // 1. Background ambient particles
-    this.drawBackgroundParticles(ctx, cx, cy, fov);
+    this.drawBackgroundParticles(ctx, cx, cy, f);
 
     // 2. PASS 1 (Behind Sphere: Z < 0): Back segments of rings and satellites
-    this.drawOrbitalRing(
-      ctx,
-      cx,
-      cy,
-      baseRadius * 1.62,
-      (68 * Math.PI) / 180,
-      (20 * Math.PI) / 180,
-      0,
-      isDark ? 'rgba(212, 175, 55, 0.85)' : 'rgba(217, 119, 6, 0.9)',
-      false,
-      true,
-      fov
-    );
-    this.drawOrbitalRing(
-      ctx,
-      cx,
-      cy,
-      baseRadius * 1.48,
-      (68 * Math.PI) / 180,
-      (20 * Math.PI) / 180,
-      0,
-      isDark ? 'rgba(212, 175, 55, 0.25)' : 'rgba(217, 119, 6, 0.3)',
-      true,
-      true,
-      fov
-    );
-
-    this.drawOrbitalRing(
-      ctx,
-      cx,
-      cy,
-      baseRadius * 2.05,
-      (-45 * Math.PI) / 180,
-      0,
-      (30 * Math.PI) / 180,
-      isDark ? 'rgba(6, 182, 212, 0.85)' : 'rgba(2, 132, 199, 0.9)',
-      false,
-      true,
-      fov
-    );
-    this.drawOrbitalRing(
-      ctx,
-      cx,
-      cy,
-      baseRadius * 2.18,
-      (-45 * Math.PI) / 180,
-      0,
-      (30 * Math.PI) / 180,
-      isDark ? 'rgba(6, 182, 212, 0.22)' : 'rgba(2, 132, 199, 0.28)',
-      true,
-      true,
-      fov
-    );
-
-    this.drawSatellites(ctx, cx, cy, baseRadius, true, isDark, fov);
+    for (let r: number = 0; r < RINGS.length; r++) {
+      this.drawRing(ctx, r, isDark, true);
+    }
+    this.drawSatellites(ctx, true);
 
     // 3. PASS 2 (Center Core Sphere: Z = 0): Central metallic sphere & wireframe lattice
     this.drawCoreSphere(ctx, cx, cy, baseRadius, isDark);
-    this.drawWireframeLattice(ctx, cx, cy, baseRadius, isDark, fov);
+    this.drawWireframeLattice(ctx, cx, cy, baseRadius, isDark, latticeRot);
 
     // 4. PASS 3 (In Front of Sphere: Z >= 0): Front segments of rings and satellites
-    this.drawOrbitalRing(
-      ctx,
-      cx,
-      cy,
-      baseRadius * 1.62,
-      (68 * Math.PI) / 180,
-      (20 * Math.PI) / 180,
-      0,
-      isDark ? 'rgba(212, 175, 55, 0.85)' : 'rgba(217, 119, 6, 0.9)',
-      false,
-      false,
-      fov
-    );
-    this.drawOrbitalRing(
-      ctx,
-      cx,
-      cy,
-      baseRadius * 1.48,
-      (68 * Math.PI) / 180,
-      (20 * Math.PI) / 180,
-      0,
-      isDark ? 'rgba(212, 175, 55, 0.25)' : 'rgba(217, 119, 6, 0.3)',
-      true,
-      false,
-      fov
-    );
+    for (let r: number = 0; r < RINGS.length; r++) {
+      this.drawRing(ctx, r, isDark, false);
+    }
+    this.drawSatellites(ctx, false);
 
-    this.drawOrbitalRing(
-      ctx,
-      cx,
-      cy,
-      baseRadius * 2.05,
-      (-45 * Math.PI) / 180,
-      0,
-      (30 * Math.PI) / 180,
-      isDark ? 'rgba(6, 182, 212, 0.85)' : 'rgba(2, 132, 199, 0.9)',
-      false,
-      false,
-      fov
-    );
-    this.drawOrbitalRing(
-      ctx,
-      cx,
-      cy,
-      baseRadius * 2.18,
-      (-45 * Math.PI) / 180,
-      0,
-      (30 * Math.PI) / 180,
-      isDark ? 'rgba(6, 182, 212, 0.22)' : 'rgba(2, 132, 199, 0.28)',
-      true,
-      false,
-      fov
-    );
-
-    this.drawSatellites(ctx, cx, cy, baseRadius, false, isDark, fov);
-
-    ctx.restore();
-
-    this.animFrameId = requestAnimationFrame(this.render);
+    // With reduced motion nothing moves on its own: sleep once the damping has settled.
+    const settled: boolean = this.prefersReducedMotion
+      && !this.isDragging
+      && Math.abs(this.targetRotX - this.currentRotX) < 1e-4
+      && Math.abs(this.targetRotY - this.currentRotY) < 1e-4;
+    if (!settled) {
+      this.animFrameId = requestAnimationFrame(this.render);
+    }
   };
 
   /**
-   * Draws drifting ambient constellation particles in 3D space.
-   *
-   * @param ctx - Canvas 2D rendering context
-   * @param cx - Center X coordinate
-   * @param cy - Center Y coordinate
-   * @param fov - Perspective focal length
-   * @returns void
+   * Projects one ring into its reusable buffer.
    */
-  private drawBackgroundParticles(
-    ctx: CanvasRenderingContext2D,
-    cx: number,
-    cy: number,
-    fov: number
-  ): void {
-    ctx.save();
+  private projectRing(index: number, radius: number, rot: ViewRotation, cx: number, cy: number): void {
+    const src: Float32Array = this.ringUnit[index];
+    const out: Float32Array = this.ringProjected[index];
+    for (let i: number = 0; i <= RING_SEGMENTS; i++) {
+      const x: number = src[i * 3] * radius;
+      const y: number = src[i * 3 + 1] * radius;
+      const z: number = src[i * 3 + 2] * radius;
+      const y1: number = y * rot.cx - z * rot.sx;
+      const z1: number = y * rot.sx + z * rot.cx;
+      const x2: number = x * rot.cy + z1 * rot.sy;
+      const z2: number = -x * rot.sy + z1 * rot.cy;
+      const scale: number = FOV / Math.max(10, FOV - z2);
+      out[i * 3] = cx + x2 * scale;
+      out[i * 3 + 1] = cy + y1 * scale;
+      out[i * 3 + 2] = z2;
+    }
+  }
+
+  /**
+   * Projects every satellite into the reusable buffer [x, y, z, scale].
+   */
+  private projectSatellites(baseRadius: number, rot: ViewRotation, cx: number, cy: number): void {
+    for (let i: number = 0; i < this.techNodes.length; i++) {
+      const node: OrbitingTechNode = this.techNodes[i];
+      const ax: Float32Array = this.nodeAxes[i];
+      const r: number = baseRadius * node.orbitRadiusRatio;
+      const c: number = Math.cos(node.angle) * r;
+      const s: number = Math.sin(node.angle) * r;
+      const x: number = c * ax[0] + s * ax[3];
+      const y: number = c * ax[1] + s * ax[4];
+      const z: number = c * ax[2] + s * ax[5];
+      const y1: number = y * rot.cx - z * rot.sx;
+      const z1: number = y * rot.sx + z * rot.cx;
+      const x2: number = x * rot.cy + z1 * rot.sy;
+      const z2: number = -x * rot.sy + z1 * rot.cy;
+      const scale: number = FOV / Math.max(10, FOV - z2);
+      this.nodeProjected[i * 4] = cx + x2 * scale;
+      this.nodeProjected[i * 4 + 1] = cy + y1 * scale;
+      this.nodeProjected[i * 4 + 2] = z2;
+      this.nodeProjected[i * 4 + 3] = scale;
+    }
+  }
+
+  /**
+   * Draws drifting ambient constellation particles in 3D space.
+   */
+  private drawBackgroundParticles(ctx: CanvasRenderingContext2D, cx: number, cy: number, f: number): void {
+    const rot: ViewRotation = this.viewRotation(this.currentRotX * 0.4, this.currentRotY * 0.4 + this.autoRotY * 0.3);
     for (let i: number = 0; i < this.particles.length; i++) {
       const p: AmbientParticle = this.particles[i];
-      p.phase += p.speed;
+      p.phase += p.speed * f;
 
-      const world: [number, number, number] = this.rotatePoint(
-        p.x,
-        p.y,
-        p.z,
-        this.currentRotX * 0.4,
-        this.currentRotY * 0.4 + this.autoRotY * 0.3,
-        0
-      );
-      const proj: ProjectedPoint = this.project(world[0], world[1], world[2], cx, cy, fov);
+      const y1: number = p.y * rot.cx - p.z * rot.sx;
+      const z1: number = p.y * rot.sx + p.z * rot.cx;
+      const x2: number = p.x * rot.cy + z1 * rot.sy;
+      const z2: number = -p.x * rot.sy + z1 * rot.cy;
+      const scale: number = FOV / Math.max(10, FOV - z2);
 
       const alpha: number = 0.2 + 0.2 * Math.sin(p.phase);
       ctx.beginPath();
-      ctx.arc(proj.x, proj.y, p.radius * proj.scale, 0, Math.PI * 2);
+      ctx.arc(cx + x2 * scale, cy + y1 * scale, p.radius * scale, 0, Math.PI * 2);
       ctx.fillStyle = p.color;
       ctx.globalAlpha = Math.max(0.1, Math.min(1, alpha));
       ctx.fill();
     }
-    ctx.restore();
+    ctx.globalAlpha = 1;
   }
 
   /**
-   * Renders an orbital ring tilted in 3D space with depth-filtered segment passes.
-   *
-   * @param ctx - Canvas 2D rendering context
-   * @param cx - Center X coordinate
-   * @param cy - Center Y coordinate
-   * @param radius - Ring radius in 3D units
-   * @param tiltX - Fixed ring tilt angle around X axis
-   * @param tiltY - Fixed ring tilt angle around Y axis
-   * @param tiltZ - Fixed ring tilt angle around Z axis
-   * @param color - Stroke color string
-   * @param isDashed - Whether to render with dashed styling
-   * @param isBehindPass - True to render segments behind center plane, false for front
-   * @param fov - Perspective focal length
-   * @returns void
+   * Strokes the back (z < -6) or front segments of a pre-projected ring.
    */
-  private drawOrbitalRing(
-    ctx: CanvasRenderingContext2D,
-    cx: number,
-    cy: number,
-    radius: number,
-    tiltX: number,
-    tiltY: number,
-    tiltZ: number,
-    color: string,
-    isDashed: boolean,
-    isBehindPass: boolean,
-    fov: number
-  ): void {
-    const segments: number = 72;
-    const points: ProjectedPoint[] = [];
+  private drawRing(ctx: CanvasRenderingContext2D, index: number, isDark: boolean, isBehindPass: boolean): void {
+    const spec: RingSpec = RINGS[index];
+    const pts: Float32Array = this.ringProjected[index];
 
-    for (let i: number = 0; i <= segments; i++) {
-      const theta: number = (i / segments) * Math.PI * 2;
-      const x0: number = Math.cos(theta) * radius;
-      const y0: number = 0;
-      const z0: number = Math.sin(theta) * radius;
-
-      const tilted: [number, number, number] = this.rotatePoint(x0, y0, z0, tiltX, tiltY, tiltZ);
-      const world: [number, number, number] = this.rotatePoint(
-        tilted[0],
-        tilted[1],
-        tilted[2],
-        this.currentRotX,
-        this.currentRotY + this.autoRotY * 0.5,
-        0
-      );
-
-      points.push(this.project(world[0], world[1], world[2], cx, cy, fov));
-    }
-
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = isDashed ? 1 : 2;
-    if (isDashed) {
-      ctx.setLineDash([4, 6]);
-    } else {
-      ctx.setLineDash([]);
-    }
+    ctx.strokeStyle = isDark ? spec.darkColor : spec.lightColor;
+    ctx.lineWidth = spec.dashed ? 1 : 2;
+    ctx.setLineDash(spec.dashed ? [4, 6] : []);
 
     let inSubpath: boolean = false;
     ctx.beginPath();
-    for (let i: number = 0; i < segments; i++) {
-      const p1: ProjectedPoint = points[i];
-      const p2: ProjectedPoint = points[i + 1];
-      const avgZ: number = (p1.z + p2.z) / 2;
+    for (let i: number = 0; i < RING_SEGMENTS; i++) {
+      const avgZ: number = (pts[i * 3 + 2] + pts[i * 3 + 5]) / 2;
       const isMatch: boolean = isBehindPass ? avgZ < -6 : avgZ >= -6;
-
       if (isMatch) {
         if (!inSubpath) {
-          ctx.moveTo(p1.x, p1.y);
+          ctx.moveTo(pts[i * 3], pts[i * 3 + 1]);
           inSubpath = true;
         }
-        ctx.lineTo(p2.x, p2.y);
+        ctx.lineTo(pts[i * 3 + 3], pts[i * 3 + 4]);
       } else {
         inSubpath = false;
       }
     }
     ctx.stroke();
-    ctx.restore();
+    ctx.setLineDash([]);
+  }
+
+  /**
+   * Caches the aura and core gradients until the size or theme changes.
+   */
+  private ensureGradients(ctx: CanvasRenderingContext2D, cx: number, cy: number, radius: number, isDark: boolean): void {
+    const key: string = `${cx}|${cy}|${radius}|${isDark}`;
+    if (key === this.gradientKey && this.auraGradient && this.coreGradient) {
+      return;
+    }
+    this.gradientKey = key;
+
+    const aura: CanvasGradient = ctx.createRadialGradient(cx, cy, radius * 0.7, cx, cy, radius * 1.55);
+    if (isDark) {
+      aura.addColorStop(0, 'rgba(99, 102, 241, 0.22)');
+      aura.addColorStop(0.5, 'rgba(6, 182, 212, 0.12)');
+      aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    } else {
+      aura.addColorStop(0, 'rgba(99, 102, 241, 0.14)');
+      aura.addColorStop(0.5, 'rgba(6, 182, 212, 0.08)');
+      aura.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    }
+    this.auraGradient = aura;
+
+    const core: CanvasGradient = ctx.createRadialGradient(
+      cx - radius * 0.32, cy - radius * 0.32, radius * 0.05,
+      cx, cy, radius
+    );
+    if (isDark) {
+      core.addColorStop(0, '#334155');
+      core.addColorStop(0.2, '#1e293b');
+      core.addColorStop(0.65, '#0f172a');
+      core.addColorStop(1, '#020617');
+    } else {
+      core.addColorStop(0, '#ffffff');
+      core.addColorStop(0.25, '#f1f5f9');
+      core.addColorStop(0.7, '#cbd5e1');
+      core.addColorStop(1, '#64748b');
+    }
+    this.coreGradient = core;
   }
 
   /**
    * Renders the central metallic core sphere with radial energy aura and specular gradient.
-   *
-   * @param ctx - Canvas 2D rendering context
-   * @param cx - Center X coordinate
-   * @param cy - Center Y coordinate
-   * @param radius - Sphere radius in pixels
-   * @param isDark - Active theme indicator
-   * @returns void
    */
-  private drawCoreSphere(
-    ctx: CanvasRenderingContext2D,
-    cx: number,
-    cy: number,
-    radius: number,
-    isDark: boolean
-  ): void {
-    ctx.save();
-
+  private drawCoreSphere(ctx: CanvasRenderingContext2D, cx: number, cy: number, radius: number, isDark: boolean): void {
     // 1. Soft atmospheric energy glow behind the core
-    const auraGradient: CanvasGradient = ctx.createRadialGradient(
-      cx,
-      cy,
-      radius * 0.7,
-      cx,
-      cy,
-      radius * 1.55
-    );
-    if (isDark) {
-      auraGradient.addColorStop(0, 'rgba(99, 102, 241, 0.22)');
-      auraGradient.addColorStop(0.5, 'rgba(6, 182, 212, 0.12)');
-      auraGradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    } else {
-      auraGradient.addColorStop(0, 'rgba(99, 102, 241, 0.14)');
-      auraGradient.addColorStop(0.5, 'rgba(6, 182, 212, 0.08)');
-      auraGradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    }
     ctx.beginPath();
     ctx.arc(cx, cy, radius * 1.55, 0, Math.PI * 2);
-    ctx.fillStyle = auraGradient;
+    ctx.fillStyle = this.auraGradient as CanvasGradient;
     ctx.fill();
 
-    // 2. High-definition metallic core sphere with specular gradient
-    const lightOffsetX: number = -radius * 0.32;
-    const lightOffsetY: number = -radius * 0.32;
-    const coreGradient: CanvasGradient = ctx.createRadialGradient(
-      cx + lightOffsetX,
-      cy + lightOffsetY,
-      radius * 0.05,
-      cx,
-      cy,
-      radius
-    );
-
-    if (isDark) {
-      coreGradient.addColorStop(0, '#334155');
-      coreGradient.addColorStop(0.2, '#1e293b');
-      coreGradient.addColorStop(0.65, '#0f172a');
-      coreGradient.addColorStop(1, '#020617');
-    } else {
-      coreGradient.addColorStop(0, '#ffffff');
-      coreGradient.addColorStop(0.25, '#f1f5f9');
-      coreGradient.addColorStop(0.7, '#cbd5e1');
-      coreGradient.addColorStop(1, '#64748b');
-    }
-
+    // 2. Metallic core sphere with specular gradient
     ctx.beginPath();
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-    ctx.fillStyle = coreGradient;
+    ctx.fillStyle = this.coreGradient as CanvasGradient;
     ctx.fill();
 
     // 3. Delicate metallic specular rim
     ctx.lineWidth = 1.5;
     ctx.strokeStyle = isDark ? 'rgba(212, 175, 55, 0.35)' : 'rgba(217, 119, 6, 0.4)';
     ctx.stroke();
-
-    ctx.restore();
   }
 
   /**
-   * Renders the 3D rotating wireframe geodesic lattice over the front hemisphere.
-   *
-   * @param ctx - Canvas 2D rendering context
-   * @param cx - Center X coordinate
-   * @param cy - Center Y coordinate
-   * @param radius - Core sphere radius in pixels
-   * @param isDark - Active theme indicator
-   * @param fov - Perspective focal length
-   * @returns void
+   * Renders the rotating wireframe lattice over the front hemisphere.
    */
   private drawWireframeLattice(
     ctx: CanvasRenderingContext2D,
@@ -848,45 +824,33 @@ export class HeroSphereComponent implements AfterViewInit, OnDestroy {
     cy: number,
     radius: number,
     isDark: boolean,
-    fov: number
+    rot: ViewRotation
   ): void {
-    ctx.save();
     ctx.strokeStyle = isDark ? 'rgba(212, 175, 55, 0.22)' : 'rgba(180, 83, 9, 0.24)';
     ctx.lineWidth = 1;
 
-    // 1. Latitudinal arcs
-    const latitudes: number[] = [-50, -25, 0, 25, 50];
-    const steps: number = 48;
-
-    for (let l: number = 0; l < latitudes.length; l++) {
-      const latRad: number = (latitudes[l] * Math.PI) / 180;
-      const rSlice: number = radius * Math.cos(latRad);
-      const ySlice: number = radius * Math.sin(latRad);
-
+    for (let l: number = 0; l < this.latticeUnit.length; l++) {
+      const line: Float32Array = this.latticeUnit[l];
       let inPath: boolean = false;
       ctx.beginPath();
-      for (let s: number = 0; s <= steps; s++) {
-        const lonRad: number = (s / steps) * Math.PI * 2;
-        const x0: number = rSlice * Math.cos(lonRad);
-        const y0: number = ySlice;
-        const z0: number = rSlice * Math.sin(lonRad);
+      for (let s: number = 0; s <= LATTICE_STEPS; s++) {
+        const x: number = line[s * 3] * radius;
+        const y: number = line[s * 3 + 1] * radius;
+        const z: number = line[s * 3 + 2] * radius;
+        const y1: number = y * rot.cx - z * rot.sx;
+        const z1: number = y * rot.sx + z * rot.cx;
+        const z2: number = -x * rot.sy + z1 * rot.cy;
 
-        const world: [number, number, number] = this.rotatePoint(
-          x0,
-          y0,
-          z0,
-          this.currentRotX,
-          this.currentRotY + this.autoRotY,
-          0
-        );
-
-        if (world[2] > 0) {
-          const pt: ProjectedPoint = this.project(world[0], world[1], world[2], cx, cy, fov);
+        if (z2 > 0) {
+          const x2: number = x * rot.cy + z1 * rot.sy;
+          const scale: number = FOV / Math.max(10, FOV - z2);
+          const px: number = cx + x2 * scale;
+          const py: number = cy + y1 * scale;
           if (!inPath) {
-            ctx.moveTo(pt.x, pt.y);
+            ctx.moveTo(px, py);
             inPath = true;
           } else {
-            ctx.lineTo(pt.x, pt.y);
+            ctx.lineTo(px, py);
           }
         } else {
           inPath = false;
@@ -894,127 +858,70 @@ export class HeroSphereComponent implements AfterViewInit, OnDestroy {
       }
       ctx.stroke();
     }
-
-    // 2. Longitudinal meridians
-    const meridians: number[] = [0, 30, 60, 90, 120, 150];
-    for (let m: number = 0; m < meridians.length; m++) {
-      const mAngle: number = (meridians[m] * Math.PI) / 180;
-      let inPath: boolean = false;
-      ctx.beginPath();
-      for (let s: number = 0; s <= steps; s++) {
-        const latRad: number = -Math.PI / 2 + (s / steps) * Math.PI;
-        const x0: number = radius * Math.cos(latRad) * Math.sin(mAngle);
-        const y0: number = radius * Math.sin(latRad);
-        const z0: number = radius * Math.cos(latRad) * Math.cos(mAngle);
-
-        const world: [number, number, number] = this.rotatePoint(
-          x0,
-          y0,
-          z0,
-          this.currentRotX,
-          this.currentRotY + this.autoRotY,
-          0
-        );
-
-        if (world[2] > 0) {
-          const pt: ProjectedPoint = this.project(world[0], world[1], world[2], cx, cy, fov);
-          if (!inPath) {
-            ctx.moveTo(pt.x, pt.y);
-            inPath = true;
-          } else {
-            ctx.lineTo(pt.x, pt.y);
-          }
-        } else {
-          inPath = false;
-        }
-      }
-      ctx.stroke();
-    }
-
-    ctx.restore();
   }
 
   /**
-   * Renders the orbiting technology satellites with badges and brand color accents.
-   *
-   * @param ctx - Canvas 2D rendering context
-   * @param cx - Center X coordinate
-   * @param cy - Center Y coordinate
-   * @param baseRadius - Core sphere base radius
-   * @param isBehindPass - True to render satellites with negative depth (behind center)
-   * @param isDark - Active theme indicator
-   * @param fov - Perspective focal length
-   * @returns void
+   * Builds the badge sprites (glow, disc, border, monogram) for the current theme.
+   * Drawn at 1.6× the device resolution so they stay crisp when enlarged by perspective.
    */
-  private drawSatellites(
-    ctx: CanvasRenderingContext2D,
-    cx: number,
-    cy: number,
-    baseRadius: number,
-    isBehindPass: boolean,
-    isDark: boolean,
-    fov: number
-  ): void {
+  private ensureBadgeSprites(isDark: boolean): void {
+    const key: string = `${isDark}|${this.dpr}`;
+    if (key === this.badgeSpriteKey) {
+      return;
+    }
+    this.badgeSpriteKey = key;
+
+    const res: number = this.dpr * 1.6;
+    const half: number = this.badgeHalf;
+    const px: number = Math.ceil(half * 2 * res);
+
+    this.badgeSprites = this.techNodes.map((node: OrbitingTechNode): HTMLCanvasElement => {
+      const canvas: HTMLCanvasElement = document.createElement('canvas');
+      canvas.width = canvas.height = px;
+      const c: CanvasRenderingContext2D = canvas.getContext('2d') as CanvasRenderingContext2D;
+      c.scale(res, res);
+
+      // shadowBlur ignores the transform: scale it so the on-screen glow matches 9 device px.
+      c.shadowColor = node.color;
+      c.shadowBlur = (9 * res) / this.dpr;
+
+      c.beginPath();
+      c.arc(half, half, 18, 0, Math.PI * 2);
+      c.fillStyle = isDark ? '#0b111e' : '#ffffff';
+      c.fill();
+
+      c.lineWidth = 2;
+      c.strokeStyle = node.color;
+      c.stroke();
+
+      c.shadowBlur = 0;
+      c.font = 'bold 11px "Space Grotesk", "Inter", sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillStyle = isDark ? '#f8fafc' : '#0f172a';
+      c.fillText(node.iconText, half, half + 0.5);
+      return canvas;
+    });
+  }
+
+  /**
+   * Draws the cached satellite badges for the back (z < -6) or front pass.
+   */
+  private drawSatellites(ctx: CanvasRenderingContext2D, isBehindPass: boolean): void {
+    ctx.globalAlpha = isBehindPass ? 0.6 : 1.0;
     for (let i: number = 0; i < this.techNodes.length; i++) {
-      const node: OrbitingTechNode = this.techNodes[i];
-      const orbitRadius: number = baseRadius * node.orbitRadiusRatio;
-
-      const x0: number = Math.cos(node.angle) * orbitRadius;
-      const y0: number = 0;
-      const z0: number = Math.sin(node.angle) * orbitRadius;
-
-      const tilted: [number, number, number] = this.rotatePoint(
-        x0,
-        y0,
-        z0,
-        node.tiltX,
-        node.tiltY,
-        node.tiltZ
-      );
-      const world: [number, number, number] = this.rotatePoint(
-        tilted[0],
-        tilted[1],
-        tilted[2],
-        this.currentRotX,
-        this.currentRotY + this.autoRotY * 0.5,
-        0
-      );
-
-      const isMatch: boolean = isBehindPass ? world[2] < -6 : world[2] >= -6;
+      const z: number = this.nodeProjected[i * 4 + 2];
+      const isMatch: boolean = isBehindPass ? z < -6 : z >= -6;
       if (!isMatch) {
         continue;
       }
-
-      const proj: ProjectedPoint = this.project(world[0], world[1], world[2], cx, cy, fov);
-      const badgeR: number = Math.max(13, Math.round(18 * proj.scale));
-
-      ctx.save();
-      ctx.globalAlpha = isBehindPass ? 0.6 : 1.0;
-
-      // Glow halo
-      ctx.shadowColor = node.color;
-      ctx.shadowBlur = Math.round(9 * proj.scale);
-
-      // Badge disc
-      ctx.beginPath();
-      ctx.arc(proj.x, proj.y, badgeR, 0, Math.PI * 2);
-      ctx.fillStyle = isDark ? '#0b111e' : '#ffffff';
-      ctx.fill();
-
-      // Badge border
-      ctx.lineWidth = Math.max(1.5, 2 * proj.scale);
-      ctx.strokeStyle = node.color;
-      ctx.stroke();
-
-      // Monogram label
-      ctx.shadowBlur = 0;
-      ctx.font = `bold ${Math.max(9, Math.round(11 * proj.scale))}px "Space Grotesk", "Inter", sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = isDark ? '#f8fafc' : '#0f172a';
-      ctx.fillText(node.iconText, proj.x, proj.y + 0.5);
-
-      ctx.restore();
+      const x: number = this.nodeProjected[i * 4];
+      const y: number = this.nodeProjected[i * 4 + 1];
+      // Matches the original badge size: max(13, round(18 * scale)) radius
+      const badgeR: number = Math.max(13, Math.round(18 * this.nodeProjected[i * 4 + 3]));
+      const size: number = (this.badgeHalf * 2 * badgeR) / 18;
+      ctx.drawImage(this.badgeSprites[i], x - size / 2, y - size / 2, size, size);
     }
+    ctx.globalAlpha = 1;
   }
 }

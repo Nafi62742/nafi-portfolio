@@ -151,7 +151,7 @@ The hero graphic is a lightweight native HTML5 Canvas 2D interactive component (
   - Depth-filtered rendering (Painter's algorithm) ensuring true 3D occlusion behind and in front of the core sphere.
 - **Orbiting 3D Satellites**: 6 tech nodes (**Angular**, **TypeScript**, **Node.js**, **AWS**, **Flutter**, **Docker**) orbiting on distinct planes with brand-colored glowing badges and depth scaling.
 - **Interactivity**: Pointer parallax tilt and touch/mouse drag-to-rotate with smooth momentum damping.
-- **Performance**: Zero external 3D libraries, clamped DPR (`<= 1.5`), runs outside Angular Zone via `NgZone.runOutsideAngular()`, frame-rate throttling, and automatically pauses rendering when scrolled offscreen via `IntersectionObserver`.
+- **Performance**: Zero external 3D libraries. Static geometry (tilted rings, lattice lines, satellite planes) is precomputed once, and each frame only applies the view rotation, whose cos/sin are computed once per frame. Each ring and satellite is projected once per frame into reused typed arrays, which the back and front passes share, so nothing is allocated per frame. Satellite badges (glow + monogram) are cached sprites, so there is no per-frame `shadowBlur` or text drawing, and the core gradients are cached until the size or theme changes. Motion is time-based, so it keeps the same speed when frames drop, and drawing is capped near 60 fps. DPR is clamped (`<= 1.5`), the loop runs outside the Angular zone, it pauses offscreen via `IntersectionObserver`, and with reduced motion it sleeps once the sphere is still.
 
 ```
                   ┌──────────────────────────────┐
