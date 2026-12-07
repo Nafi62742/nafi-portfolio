@@ -71,6 +71,26 @@ export interface WorkstationI18n {
   specs_title: string;
   specs_subtitle: string;
 
+  /** Specs page */
+  specs_filter_label: string;
+  specs_filter_all: string;
+  specs_filter_compute: string;
+  specs_filter_gpu: string;
+  specs_filter_cooling: string;
+  specs_filter_storage: string;
+  specs_filter_power: string;
+  spec_highlights: string;
+  spec_more_specs: string;
+  spec_show_less: string;
+  spec_inspect: string;
+  specs_tradeoff_label: string;
+  tradeoff_tab_chassis: string;
+  tradeoff_tab_cpu: string;
+  tradeoff_tab_gpu: string;
+  tradeoff_tab_cooler: string;
+  tradeoff_tab_psu: string;
+  tradeoff_tab_all: string;
+
   /** Footer & Navigation Return */
   return_to_portfolio: string;
   footer_tagline: string;
@@ -135,6 +155,25 @@ export const WORKSTATION_I18N: WorkstationI18n = {
   benchmarks_subtitle:        'Real-world developer build benchmarks, local AI inference throughput, and 100% sustained thermal torture testing.',
   specs_title:                'Personal Rig Specifications & Component Blueprint',
   specs_subtitle:             'Detailed component inventory, architectural rationale, and acoustic profiles for active desktop hardware.',
+
+  specs_filter_label:         'Filter components',
+  specs_filter_all:           'All',
+  specs_filter_compute:       'Compute & Board',
+  specs_filter_gpu:           'Graphics & Display',
+  specs_filter_cooling:       'Cooling & Fans',
+  specs_filter_storage:       'Storage & RAM',
+  specs_filter_power:         'Chassis & Power',
+  spec_highlights:            'Highlights',
+  spec_more_specs:            'more specs',
+  spec_show_less:             'Show less',
+  spec_inspect:               'Show in simulation',
+  specs_tradeoff_label:       'Trade-off categories',
+  tradeoff_tab_chassis:       'Rigs & Chassis',
+  tradeoff_tab_cpu:           'Processors (CPU)',
+  tradeoff_tab_gpu:           'Graphics (GPU)',
+  tradeoff_tab_cooler:        'CPU Coolers',
+  tradeoff_tab_psu:           'Power (PSU)',
+  tradeoff_tab_all:           'All Trade-offs',
 
   return_to_portfolio:        'Return to Main Portfolio (Nafi.dev)',
   footer_tagline:             'SYS::WORKSTATION Hardware & Aerodynamics Lab',

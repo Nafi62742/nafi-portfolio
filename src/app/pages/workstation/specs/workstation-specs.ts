@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 
 import { WORKSTATION_I18N, WorkstationI18n } from '../i18n/workstation.i18n';
@@ -14,10 +14,62 @@ import {
 } from '@models/workstation.models';
 import { WorkstationService } from '@services/workstation.service';
 
+type SpecFilterId = 'all' | 'compute' | 'gpu' | 'cooling' | 'storage' | 'power';
+type SpecCategory = WorkstationComponentSpec['category'];
+type TradeoffCategory = 'all' | 'cpu' | 'gpu' | 'cooler' | 'chassis' | 'psu';
+
+/** One component filter chip. */
+interface SpecFilter {
+  id:         SpecFilterId;
+  labelKey:   keyof WorkstationI18n;
+  icon:       string;
+  color:      string;
+  categories: ReadonlyArray<SpecCategory>;
+}
+
+/** Component filter chips, in display order ('all' has no category list). */
+const SPEC_FILTERS: ReadonlyArray<SpecFilter> = [
+  { id: 'all',     labelKey: 'specs_filter_all',     icon: 'fa-layer-group', color: 'text-cyan-400',    categories: [] },
+  { id: 'compute', labelKey: 'specs_filter_compute', icon: 'fa-microchip',   color: 'text-cyan-400',    categories: ['cpu', 'motherboard'] },
+  { id: 'gpu',     labelKey: 'specs_filter_gpu',     icon: 'fa-gamepad',     color: 'text-emerald-400', categories: ['gpu'] },
+  { id: 'cooling', labelKey: 'specs_filter_cooling', icon: 'fa-fan',         color: 'text-rose-400',    categories: ['cooler', 'fans'] },
+  { id: 'storage', labelKey: 'specs_filter_storage', icon: 'fa-hard-drive',  color: 'text-indigo-400',  categories: ['storage', 'ram'] },
+  { id: 'power',   labelKey: 'specs_filter_power',   icon: 'fa-bolt',        color: 'text-amber-400',   categories: ['psu', 'case'] }
+];
+
 /**
- * Hardware specifications matrix and component deep-dive explorer.
- * Features category filtering, system vitals summary, detailed technical cards,
- * workload suitability tags, and an interactive component inspection modal.
+ * Simulation inspector target for each spec category. The inspector only knows
+ * cpu/gpu/ram/vrm/psu/nvme/hdd-bay/case (+ individual fans); anything else used to
+ * fall through to the CPU report.
+ */
+const SIM_TARGET: Record<SpecCategory, string> = {
+  cpu:         'cpu',
+  cooler:      'cpu',
+  motherboard: 'vrm',
+  gpu:         'gpu',
+  ram:         'ram',
+  storage:     'nvme',
+  psu:         'psu',
+  case:        'case',
+  fans:        'case'
+};
+
+/** Trade-off studio tabs, in display order. */
+const TRADEOFF_TABS: ReadonlyArray<{ id: TradeoffCategory; icon: string; labelKey: keyof WorkstationI18n }> = [
+  { id: 'chassis', icon: 'fa-server',      labelKey: 'tradeoff_tab_chassis' },
+  { id: 'cpu',     icon: 'fa-microchip',   labelKey: 'tradeoff_tab_cpu' },
+  { id: 'gpu',     icon: 'fa-gamepad',     labelKey: 'tradeoff_tab_gpu' },
+  { id: 'cooler',  icon: 'fa-fan',         labelKey: 'tradeoff_tab_cooler' },
+  { id: 'psu',     icon: 'fa-bolt',        labelKey: 'tradeoff_tab_psu' },
+  { id: 'all',     icon: 'fa-layer-group', labelKey: 'tradeoff_tab_all' }
+];
+
+/** Spec rows shown on a collapsed card. */
+const KEY_SPEC_COUNT: number = 4;
+
+/**
+ * Hardware specifications page: rig vitals, filterable component cards
+ * (compact, expandable in place) and the trade-off comparison matrices.
  */
 @Component({
   selector: 'app-workstation-specs',
@@ -36,13 +88,16 @@ export class WorkstationSpecsComponent {
   /** Router instance. */
   private readonly router: Router = inject(Router);
 
-  /** Full array of component specs from WorkstationService (dynamically reactive to active rig). */
+  /** Number of spec rows on a collapsed card. */
+  public readonly keySpecCount: number = KEY_SPEC_COUNT;
+
+  /** Full array of component specs (reactive to the active rig). */
   public readonly allSpecs = computed<Array<WorkstationComponentSpec>>(() => {
     this.ws.activeRigId();
     return this.ws.getWorkstationSpecs();
   });
 
-  /** System vitals summary metrics (dynamically reactive to active rig). */
+  /** System vitals summary metrics (reactive to the active rig). */
   public readonly vitals = computed<SystemVitalsSummary | null>(() => {
     this.ws.activeRigId();
     return this.ws.getSystemVitals();
@@ -54,22 +109,41 @@ export class WorkstationSpecsComponent {
   /** Active rig profile configuration details. */
   public readonly currentRig = this.ws.currentRigProfile;
 
-  /** Currently selected filter category. */
-  public readonly activeFilter = signal<'all' | 'compute' | 'gpu' | 'cooling' | 'power' | 'storage'>('all');
+  /** Currently selected component filter. */
+  public readonly activeFilter = signal<SpecFilterId>('all');
 
-  /** Currently selected category in the Trade-Off Analysis Studio. */
-  public readonly activeTradeoffCategory = signal<'all' | 'cpu' | 'gpu' | 'cooler' | 'chassis' | 'psu'>('all');
+  /** Filter chips with live counts; empty categories are hidden. */
+  public readonly filters = computed<Array<SpecFilter & { count: number }>>(() => {
+    const specs: Array<WorkstationComponentSpec> = this.allSpecs();
+    return SPEC_FILTERS
+      .map((f: SpecFilter) => ({
+        ...f,
+        count: f.id === 'all' ? specs.length : specs.filter((s) => f.categories.includes(s.category)).length
+      }))
+      .filter((f) => f.id === 'all' || f.count > 0);
+  });
+
+  /** Component specs matching the active filter. */
+  public readonly filteredSpecs = computed<Array<WorkstationComponentSpec>>(() => {
+    const filter: SpecFilter | undefined = SPEC_FILTERS.find((f) => f.id === this.activeFilter());
+    const specs: Array<WorkstationComponentSpec> = this.allSpecs();
+    if (!filter || filter.id === 'all') {
+      return specs;
+    }
+    return specs.filter((s) => filter.categories.includes(s.category));
+  });
+
+  /** Names of cards currently expanded to show every spec. */
+  public readonly expanded = signal<ReadonlySet<string>>(new Set<string>());
+
+  /** Trade-off studio tabs. */
+  public readonly tradeoffTabs = TRADEOFF_TABS;
+
+  /** Currently selected category in the trade-off studio (one table group at a time by default). */
+  public readonly activeTradeoffCategory = signal<TradeoffCategory>('chassis');
 
   /** Dynamic hardware trade-off and safety analysis from WorkstationService. */
   public readonly activeCustomizationAnalysis = this.ws.activeCustomizationAnalysis;
-
-  /** Sets category in the Trade-Off Analysis Studio. */
-  public setTradeoffCategory(category: 'all' | 'cpu' | 'gpu' | 'cooler' | 'chassis' | 'psu'): void {
-    this.activeTradeoffCategory.set(category);
-  }
-
-  /** Currently open modal component for deep inspection, or null when closed. */
-  public readonly modalComponent = signal<WorkstationComponentSpec | null>(null);
 
   /** Gets GPU options for side-by-side comparison. */
   public get gpuOptions(): Array<GpuOptionConfig> {
@@ -97,91 +171,69 @@ export class WorkstationSpecsComponent {
   }
 
   /**
-   * Global keyboard listener to close modal on Escape key.
+   * Sets the component filter.
    *
-   * @param event - Keyboard event
+   * @param filter - Target filter id.
    */
-  @HostListener('window:keydown', ['$event'])
-  public handleKeydown(event: KeyboardEvent): void {
-    if (event.key === 'Escape' && this.modalComponent() !== null) {
-      this.closeModal();
-    }
-  }
-
-  /**
-   * Sets category filter.
-   *
-   * @param filter - Target filter string.
-   */
-  public setFilter(filter: 'all' | 'compute' | 'gpu' | 'cooling' | 'power' | 'storage'): void {
+  public setFilter(filter: SpecFilterId): void {
     this.activeFilter.set(filter);
   }
 
+  /** Sets category in the trade-off studio. */
+  public setTradeoffCategory(category: TradeoffCategory): void {
+    this.activeTradeoffCategory.set(category);
+  }
+
   /**
-   * Gets filtered component specifications.
+   * Whether a card is expanded.
    *
-   * @returns Filtered array of WorkstationComponentSpec.
+   * @param name - Spec card name.
    */
-  public get filteredSpecs(): Array<WorkstationComponentSpec> {
-    const filter = this.activeFilter();
-    const specs = this.allSpecs();
-
-    if (filter === 'all') {
-      return specs;
-    }
-    if (filter === 'compute') {
-      return specs.filter((s) => s.category === 'cpu' || s.category === 'motherboard');
-    }
-    if (filter === 'gpu') {
-      return specs.filter((s) => s.category === 'gpu');
-    }
-    if (filter === 'cooling') {
-      return specs.filter((s) => s.category === 'cooler' || s.category === 'fans');
-    }
-    if (filter === 'power') {
-      return specs.filter((s) => s.category === 'psu' || s.category === 'case');
-    }
-    if (filter === 'storage') {
-      return specs.filter((s) => s.category === 'storage' || s.category === 'ram');
-    }
-    return specs;
+  public isExpanded(name: string): boolean {
+    return this.expanded().has(name);
   }
 
   /**
-   * Opens component deep-dive modal.
+   * Expands or collapses a card in place.
    *
-   * @param comp - Target component spec.
+   * @param name - Spec card name.
    */
-  public openModal(comp: WorkstationComponentSpec): void {
-    this.modalComponent.set(comp);
+  public toggleExpanded(name: string): void {
+    this.expanded.update((current: ReadonlySet<string>) => {
+      const next: Set<string> = new Set(current);
+      if (next.has(name)) {
+        next.delete(name);
+      } else {
+        next.add(name);
+      }
+      return next;
+    });
   }
 
   /**
-   * Closes deep-dive modal.
-   */
-  public closeModal(): void {
-    this.modalComponent.set(null);
-  }
-
-  /**
-   * Closes the component deep-dive modal when clicking the backdrop overlay.
+   * Hidden-content summary for the expand button, e.g. "4 more specs · 4 highlights".
    *
-   * @param event - Mouse event from the backdrop
+   * @param item - Spec card.
    */
-  public onBackdropClick(event: MouseEvent): void {
-    if (event.target === event.currentTarget) {
-      this.closeModal();
+  public moreLabel(item: WorkstationComponentSpec): string {
+    const extra: number = Math.max(0, item.details.length - KEY_SPEC_COUNT);
+    const parts: Array<string> = [];
+    if (extra > 0) {
+      parts.push(`${extra} ${this.labels.spec_more_specs}`);
     }
+    if (item.features.length > 0) {
+      parts.push(`${item.features.length} ${this.labels.spec_highlights.toLowerCase()}`);
+    }
+    return parts.join(' · ');
   }
 
   /**
-   * Selects component and navigates to the live aerodynamic simulation.
+   * Selects the matching part in the live simulation and navigates there.
    *
    * @param comp - Target component spec.
    */
   public inspectInSimulation(comp: WorkstationComponentSpec): void {
-    this.ws.selectComponent(comp.category);
-    this.closeModal();
+    this.ws.selectComponent(SIM_TARGET[comp.category] ?? 'cpu');
     this.router.navigate(['/workstation/simulation']);
   }
 

@@ -1,5 +1,11 @@
 <section class="specs-page-root">
 
+  <!-- PAGE HEADING -->
+  <header class="specs-heading">
+    <h2>{{ labels.specs_title }}</h2>
+    <p>{{ labels.specs_subtitle }}</p>
+  </header>
+
   <!-- SYSTEM VITALS SUMMARY STRIP -->
   @if (vitals(); as v) {
     <div class="system-vitals-strip glass-card mb-8 animate-fade-in">
@@ -58,131 +64,87 @@
     </div>
   }
 
-  <!-- CATEGORY FILTER CHIPS BAR -->
-  <div class="filter-deck glass-card mb-8">
-    <div class="flex items-center justify-between flex-wrap gap-4">
-      <div class="flex items-center gap-2">
-        <i class="fa-solid fa-filter text-cyan-400 text-sm"></i>
-        <span class="text-xs font-bold text-text-primary uppercase tracking-wider">Filter Components:</span>
-      </div>
-      <div class="filter-pills-row">
-        <button
-          type="button"
-          class="filter-pill"
-          [class.active]="activeFilter() === 'all'"
-          (click)="setFilter('all')">
-          <span>All ({{ allSpecs().length }})</span>
-        </button>
-        <button
-          type="button"
-          class="filter-pill"
-          [class.active]="activeFilter() === 'compute'"
-          (click)="setFilter('compute')">
-          <i class="fa-solid fa-microchip mr-1.5 text-cyan-400"></i>
-          <span>Compute &amp; Board</span>
-        </button>
-        <button
-          type="button"
-          class="filter-pill"
-          [class.active]="activeFilter() === 'gpu'"
-          (click)="setFilter('gpu')">
-          <i class="fa-solid fa-gamepad mr-1.5 text-emerald-400"></i>
-          <span>Graphics &amp; AI</span>
-        </button>
-        <button
-          type="button"
-          class="filter-pill"
-          [class.active]="activeFilter() === 'cooling'"
-          (click)="setFilter('cooling')">
-          <i class="fa-solid fa-fan mr-1.5 text-rose-400"></i>
-          <span>Cooling &amp; Fans</span>
-        </button>
-        <button
-          type="button"
-          class="filter-pill"
-          [class.active]="activeFilter() === 'storage'"
-          (click)="setFilter('storage')">
-          <i class="fa-solid fa-hard-drive mr-1.5 text-indigo-400"></i>
-          <span>Storage &amp; RAM</span>
-        </button>
-        <button
-          type="button"
-          class="filter-pill"
-          [class.active]="activeFilter() === 'power'"
-          (click)="setFilter('power')">
-          <i class="fa-solid fa-bolt mr-1.5 text-amber-400"></i>
-          <span>Chassis &amp; Power</span>
-        </button>
-      </div>
-    </div>
+  <!-- COMPONENT FILTER -->
+  <div class="filter-deck" role="group" [attr.aria-label]="labels.specs_filter_label">
+    @for (f of filters(); track f.id) {
+      <button
+        type="button"
+        class="filter-pill"
+        [class.active]="activeFilter() === f.id"
+        [attr.aria-pressed]="activeFilter() === f.id"
+        (click)="setFilter(f.id)">
+        <i class="fa-solid" [ngClass]="[f.icon, f.color]" aria-hidden="true"></i>
+        <span>{{ labels[f.labelKey] }}</span>
+        <span class="filter-count">{{ f.count }}</span>
+      </button>
+    }
   </div>
 
-  <!-- SPECS CARDS GRID -->
+  <!-- SPEC CARDS (compact; expand in place) -->
   <div class="specs-cards-grid">
-    @for (item of filteredSpecs; track item.name) {
-      <div class="spec-card glass-card animate-fade-in" [style.--component-accent]="item.accentColor">
-        <div class="spec-card-top-border" [style.background]="'linear-gradient(90deg, transparent, ' + item.accentColor + ', transparent)'"></div>
-        
-        <div class="spec-card-header">
-          <div class="spec-icon-box" [style.background]="'rgba(' + hexToRgb(item.accentColor) + ', 0.12)'" [style.borderColor]="'rgba(' + hexToRgb(item.accentColor) + ', 0.3)'">
-            <i class="fa-solid" [ngClass]="item.icon" [style.color]="item.accentColor"></i>
+    @for (item of filteredSpecs(); track item.name; let i = $index) {
+      <article class="spec-card" [style.--accent]="item.accentColor" [style.--accent-rgb]="hexToRgb(item.accentColor)">
+        <header class="spec-card-header">
+          <div class="spec-icon-box" aria-hidden="true">
+            <i class="fa-solid" [ngClass]="item.icon"></i>
           </div>
           <div class="spec-titles">
-            <div class="spec-category-badge">{{ item.name }}</div>
+            <span class="spec-category">{{ item.name }}</span>
             <h3 class="spec-model-name">{{ item.model }}</h3>
             <span class="spec-brand">{{ item.brand }}</span>
           </div>
-          @if (item.badge) {
-            <span class="spec-feature-badge" [style.color]="item.accentColor" [style.borderColor]="'rgba(' + hexToRgb(item.accentColor) + ', 0.3)'">
-              {{ item.badge }}
-            </span>
-          }
-        </div>
+        </header>
 
-        <!-- Technical Details Key-Value Table -->
-        <div class="spec-details-table">
-          @for (detail of item.details; track detail.label) {
+        @if (item.badge) {
+          <p class="spec-badge">{{ item.badge }}</p>
+        }
+
+        <dl class="spec-details">
+          @for (detail of (isExpanded(item.name) ? item.details : item.details.slice(0, keySpecCount)); track detail.label) {
             <div class="detail-row">
-              <span class="d-label">{{ detail.label }}</span>
-              <span class="d-value">{{ detail.value }}</span>
+              <dt>{{ detail.label }}</dt>
+              <dd>{{ detail.value }}</dd>
             </div>
           }
-        </div>
+        </dl>
 
-        <!-- Key Capabilities -->
-        <div class="spec-features-list">
-          <span class="features-title">Highlights:</span>
-          <ul>
-            @for (feat of item.features; track feat) {
-              <li>
-                <i class="fa-solid fa-check text-xs mr-2" [style.color]="item.accentColor"></i>
-                <span>{{ feat }}</span>
-              </li>
+        @if (isExpanded(item.name)) {
+          <div class="spec-more" [id]="'spec-more-' + i">
+            @if (item.features.length) {
+              <h4 class="spec-more-title">{{ labels.spec_highlights }}</h4>
+              <ul class="spec-features">
+                @for (feat of item.features; track feat) {
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>{{ feat }}</span></li>
+                }
+              </ul>
             }
-          </ul>
-        </div>
-
-        <!-- Role in Airflow / Thermals -->
-        @if (item.roleInThermal) {
-          <div class="thermal-role-box">
-            <i class="fa-solid fa-temperature-arrow-up text-xs mr-2 text-amber-400"></i>
-            <span>{{ item.roleInThermal }}</span>
+            @if (item.roleInThermal) {
+              <p class="thermal-role-box">
+                <i class="fa-solid fa-temperature-arrow-up" aria-hidden="true"></i>
+                <span>{{ item.roleInThermal }}</span>
+              </p>
+            }
           </div>
         }
 
-        <!-- Card Footer Actions -->
-        <div class="card-actions-row">
-          <button type="button" class="btn-card-action btn-dive" (click)="openModal(item)">
-            <i class="fa-solid fa-circle-info mr-1.5"></i>
-            <span>Deep Dive</span>
+        <footer class="card-actions-row">
+          @if (moreLabel(item)) {
+            <button
+              type="button"
+              class="btn-expand"
+              [attr.aria-expanded]="isExpanded(item.name)"
+              [attr.aria-controls]="'spec-more-' + i"
+              (click)="toggleExpanded(item.name)">
+              <span>{{ isExpanded(item.name) ? labels.spec_show_less : moreLabel(item) }}</span>
+              <i class="fa-solid fa-chevron-down" [class.is-open]="isExpanded(item.name)" aria-hidden="true"></i>
+            </button>
+          }
+          <button type="button" class="btn-sim" (click)="inspectInSimulation(item)" [title]="labels.spec_inspect">
+            <i class="fa-solid fa-wind" aria-hidden="true"></i>
+            <span>{{ labels.spec_inspect }}</span>
           </button>
-          <button type="button" class="btn-card-action btn-sim" (click)="inspectInSimulation(item)">
-            <i class="fa-solid fa-wind mr-1.5"></i>
-            <span>Inspect in Simulation</span>
-          </button>
-        </div>
-
-      </div>
+        </footer>
+      </article>
     }
   </div>
 
@@ -206,56 +168,19 @@
         </p>
       </div>
 
-      <!-- Category Filter Pills Bar -->
-      <div class="tradeoff-category-pills">
-        <button
-          type="button"
-          class="tradeoff-pill-btn"
-          [class.active]="activeTradeoffCategory() === 'all'"
-          (click)="setTradeoffCategory('all')">
-          <i class="fa-solid fa-layer-group text-xs"></i>
-          <span>All Trade-offs</span>
-        </button>
-        <button
-          type="button"
-          class="tradeoff-pill-btn"
-          [class.active]="activeTradeoffCategory() === 'cpu'"
-          (click)="setTradeoffCategory('cpu')">
-          <i class="fa-solid fa-microchip text-xs"></i>
-          <span>Processors (CPU)</span>
-        </button>
-        <button
-          type="button"
-          class="tradeoff-pill-btn"
-          [class.active]="activeTradeoffCategory() === 'gpu'"
-          (click)="setTradeoffCategory('gpu')">
-          <i class="fa-solid fa-gamepad text-xs"></i>
-          <span>Graphics (GPU)</span>
-        </button>
-        <button
-          type="button"
-          class="tradeoff-pill-btn"
-          [class.active]="activeTradeoffCategory() === 'cooler'"
-          (click)="setTradeoffCategory('cooler')">
-          <i class="fa-solid fa-fan text-xs"></i>
-          <span>CPU Coolers</span>
-        </button>
-        <button
-          type="button"
-          class="tradeoff-pill-btn"
-          [class.active]="activeTradeoffCategory() === 'chassis'"
-          (click)="setTradeoffCategory('chassis')">
-          <i class="fa-solid fa-wind text-xs"></i>
-          <span>Chassis &amp; Flow</span>
-        </button>
-        <button
-          type="button"
-          class="tradeoff-pill-btn"
-          [class.active]="activeTradeoffCategory() === 'psu'"
-          (click)="setTradeoffCategory('psu')">
-          <i class="fa-solid fa-bolt text-xs"></i>
-          <span>Power (PSU)</span>
-        </button>
+      <!-- Category Filter Pills Bar (one group at a time; "All" renders every table) -->
+      <div class="tradeoff-category-pills" role="group" [attr.aria-label]="labels.specs_tradeoff_label">
+        @for (c of tradeoffTabs; track c.id) {
+          <button
+            type="button"
+            class="tradeoff-pill-btn"
+            [class.active]="activeTradeoffCategory() === c.id"
+            [attr.aria-pressed]="activeTradeoffCategory() === c.id"
+            (click)="setTradeoffCategory(c.id)">
+            <i class="fa-solid text-xs" [ngClass]="c.icon" aria-hidden="true"></i>
+            <span>{{ labels[c.labelKey] }}</span>
+          </button>
+        }
       </div>
     </div>
   </div>
@@ -1597,86 +1522,5 @@
     }
 
   </div>
-
-  <!-- INTERACTIVE COMPONENT DEEP DIVE MODAL -->
-  @if (modalComponent(); as comp) {
-    <div
-      class="modal-backdrop"
-      (click)="onBackdropClick($event)"
-      (keydown.escape)="closeModal()"
-      tabindex="0"
-      role="dialog"
-      aria-modal="true"
-      [attr.aria-label]="comp.name + ' Specifications'">
-      <div class="modal-dialog glass-card animate-scale-up" role="document" [style.--component-accent]="comp.accentColor">
-        <div class="modal-top-accent" [style.background]="'linear-gradient(90deg, transparent, ' + comp.accentColor + ', transparent)'"></div>
-        
-        <!-- Modal Header -->
-        <div class="modal-header">
-          <div class="flex items-center gap-3">
-            <div class="modal-icon-box" [style.background]="'rgba(' + hexToRgb(comp.accentColor) + ', 0.15)'" [style.borderColor]="'rgba(' + hexToRgb(comp.accentColor) + ', 0.4)'">
-              <i class="fa-solid text-lg" [ngClass]="comp.icon" [style.color]="comp.accentColor"></i>
-            </div>
-            <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-text-muted">{{ comp.name }}</span>
-              <h3 class="text-lg font-bold text-text-primary">{{ comp.model }}</h3>
-              <span class="text-xs text-text-secondary">{{ comp.brand }}</span>
-            </div>
-          </div>
-          <button type="button" class="btn-close-modal" (click)="closeModal()" aria-label="Close modal">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <!-- Modal Body Content -->
-        <div class="modal-body">
-          <div class="modal-section-title">
-            <i class="fa-solid fa-sliders text-cyan-400 mr-1.5"></i>
-            <span>Detailed Hardware Specifications</span>
-          </div>
-          <div class="modal-specs-table">
-            @for (d of comp.details; track d.label) {
-              <div class="m-row">
-                <span class="m-label">{{ d.label }}</span>
-                <span class="m-val">{{ d.value }}</span>
-              </div>
-            }
-          </div>
-
-          <div class="modal-section-title mt-5">
-            <i class="fa-solid fa-microchip text-indigo-400 mr-1.5"></i>
-            <span>Architecture Capabilities</span>
-          </div>
-          <ul class="modal-features-list">
-            @for (f of comp.features; track f) {
-              <li>
-                <i class="fa-solid fa-check text-xs mr-2" [style.color]="comp.accentColor"></i>
-                <span>{{ f }}</span>
-              </li>
-            }
-          </ul>
-
-          @if (comp.roleInThermal) {
-            <div class="modal-thermal-box mt-5">
-              <span class="font-bold text-xs text-amber-300 block mb-1">
-                <i class="fa-solid fa-wind mr-1.5 text-amber-400"></i>
-                Thermal &amp; Aerodynamic Integration:
-              </span>
-              <p class="text-xs text-text-secondary leading-relaxed">{{ comp.roleInThermal }}</p>
-            </div>
-          }
-        </div>
-
-        <!-- Modal Footer Actions -->
-        <div class="modal-footer">
-          <button type="button" class="btn-inspect-sim pulse-glow" (click)="inspectInSimulation(comp)">
-            <i class="fa-solid fa-wind mr-1.5"></i>
-            <span>View in Aerodynamic Simulation</span>
-          </button>
-        </div>
-
-      </div>
-    </div>
-  }
 
 </section>
