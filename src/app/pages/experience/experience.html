@@ -51,7 +51,7 @@
                 @if (group.roles.length > 1) {
                   <div class="promotion-callout">
                     <i class="fa-solid fa-bolt-lightning"></i>
-                    <span>Fast-Track Promotion (2 mos)</span>
+                    <span>{{ t.t('experience.fast_track') }}</span>
                   </div>
                 }
               </div>
@@ -101,7 +101,7 @@
 
             <!-- Inline Tech Stack Strip -->
             <div class="card-tech-footer">
-              <span class="tech-label">Core Stack</span>
+              <span class="tech-label">{{ t.t('experience.core_stack') }}</span>
               <div class="tech-wrapper">
                 @for (tech of group.combinedTech; track tech) {
                   <span class="tech-chip">{{ tech }}</span>

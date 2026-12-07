@@ -135,6 +135,7 @@
   border-radius: 4px;
   font-family: 'Fira Code', monospace;
   font-size: 0.6rem;
+  @media (max-width: 767px) { font-size: 0.66rem; } /* ≥10.5px on phones */
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -282,6 +283,7 @@
   border-radius: 4px;
   font-family: 'Fira Code', monospace;
   font-size: 0.62rem;
+  @media (max-width: 767px) { font-size: 0.66rem; } /* ≥10.5px on phones */
   font-weight: 600;
   letter-spacing: 0.03em;
 

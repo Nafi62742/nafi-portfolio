@@ -49,7 +49,7 @@
             <span class="status-pulse-dot"></span>
             <span class="status-pulse-text">{{ t.t('about.status_active') }}</span>
           </span>
-          <span class="facts-timezone">GMT+6 • Dhaka</span>
+          <span class="facts-timezone">{{ t.t('about.timezone') }}</span>
         </div>
 
         <dl class="dossier-list">
@@ -65,7 +65,7 @@
         </dl>
 
         <blockquote class="editorial-quote">
-          <p>"What doesn't kill you makes you stronger."</p>
+          <p>"{{ t.t('about.quote') }}"</p>
         </blockquote>
       </aside>
 
@@ -81,7 +81,7 @@
           <span class="merged-skills-sub">{{ t.t('skills.subtitle') }}</span>
         </div>
 
-        <div #skillTabRail class="skills-filter-rail" role="tablist" aria-label="Filter technologies by domain">
+        <div #skillTabRail class="skills-filter-rail" role="tablist" [attr.aria-label]="t.t('about.skills_filter_label')">
           <button
             #skillTabBtn
             type="button"
@@ -91,7 +91,7 @@
             [class.is-active]="activeSkillFilter() === 'all'"
             [attr.aria-selected]="activeSkillFilter() === 'all'"
             (click)="setSkillFilter('all')">
-            All
+            {{ t.t('about.skills_all') }}
           </button>
           @for (cat of skillCategories; track cat.key) {
             <button

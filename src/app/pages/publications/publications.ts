@@ -108,9 +108,9 @@ export class PublicationsComponent implements AfterViewInit, OnDestroy {
    */
   public getPublicationType(venue: string): string {
     if (venue.toLowerCase().includes('ieee') || venue.toLowerCase().includes('conference')) {
-      return 'IEEE Conference Paper';
+      return this.t.t('publications.type_conference');
     }
-    return 'Journal Article';
+    return this.t.t('publications.type_journal');
   }
 
   /**

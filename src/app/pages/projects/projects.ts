@@ -149,10 +149,10 @@ export class ProjectsComponent implements AfterViewInit, OnDestroy {
 
     if (p.playstore || /android/.test(stack)) { reach.push('Android'); }
     if (p.appstore) { reach.push('iOS'); }
-    if (reach.length === 0 && /mobile|flutter/.test(type)) { reach.push('Mobile'); }
-    if (/web/.test(type) || hasWebLink) { reach.push('Web'); }
-    if (/aws|firebase|supabase|cloud functions/.test(stack)) { reach.push('Cloud'); }
-    if (/game/.test(type)) { reach.push('Game'); }
+    if (reach.length === 0 && /mobile|flutter/.test(type)) { reach.push(this.t.t('projects.reach_mobile')); }
+    if (/web/.test(type) || hasWebLink) { reach.push(this.t.t('projects.reach_web')); }
+    if (/aws|firebase|supabase|cloud functions/.test(stack)) { reach.push(this.t.t('projects.reach_cloud')); }
+    if (/game/.test(type)) { reach.push(this.t.t('projects.reach_game')); }
 
     return {
       project: p,

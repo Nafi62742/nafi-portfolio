@@ -48,7 +48,7 @@
         class="theme-toggle-btn"
         (click)="theme.toggle($event)"
         id="btn-theme-toggle"
-        aria-label="Toggle theme">
+        [attr.aria-label]="t.t('nav.toggle_theme')">
         <i class="fa-solid" [class.fa-sun]="theme.isDark" [class.fa-moon]="!theme.isDark"></i>
       </button>
 
@@ -67,7 +67,7 @@
         class="hamburger-btn"
         id="btn-hamburger"
         (click)="toggleMenu()"
-        aria-label="Toggle menu">
+        [attr.aria-label]="t.t('nav.toggle_menu')">
         <span class="hamburger-line"
           [style.transform]="menuOpen() ? 'translateY(7px) rotate(45deg)' : 'none'">
         </span>

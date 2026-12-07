@@ -15,6 +15,12 @@ export interface TranslationSchema {
     education:    string;
     contact:      string;
     resume:       string;
+    about_stack:        string;
+    jump_to:            string;
+    toggle_theme:       string;
+    toggle_menu:        string;
+    scroll_journey:     string;
+    section_waypoints:  string;
   };
   hero: {
     greeting:     string;
@@ -42,6 +48,10 @@ export interface TranslationSchema {
     pillar_research_desc:  string;
     find_me:      string;
     email_copied: string;
+    aria_github:    string;
+    aria_linkedin:  string;
+    send_email:     string;
+    sphere_label:   string;
   };
   about: {
     section_label:      string;
@@ -68,6 +78,10 @@ export interface TranslationSchema {
     focus_label:        string;
     focus_val:          string;
     status_active:      string;
+    timezone:             string;
+    quote:                string;
+    skills_filter_label:  string;
+    skills_all:           string;
   };
   skills: {
     section_label: string;
@@ -94,6 +108,8 @@ export interface TranslationSchema {
     career_trajectory:    string;
     joined_xorgeek_title: string;
     joined_xorgeek_desc:  string;
+    fast_track:  string;
+    core_stack:  string;
   };
   projects: {
     section_label:     string;
@@ -117,6 +133,10 @@ export interface TranslationSchema {
     filter_personal:   string;
     reach_label:       string;
     show_less:         string;
+    reach_mobile:  string;
+    reach_web:     string;
+    reach_cloud:   string;
+    reach_game:    string;
   };
   runmate: {
     section_label:   string;
@@ -141,6 +161,8 @@ export interface TranslationSchema {
     enlarge:         string;
     features_label:  string;
     case_study:      string;
+    aria_playstore:  string;
+    aria_appstore:   string;
   };
   publications: {
     section_label: string;
@@ -149,6 +171,13 @@ export interface TranslationSchema {
     published_in:  string;
     year:          string;
     authors:       string;
+    metric_papers:    string;
+    metric_indexed:   string;
+    metric_fields:    string;
+    insights:         string;
+    paper_doi:        string;
+    type_conference:  string;
+    type_journal:     string;
   };
   education: {
     section_label: string;
@@ -157,6 +186,10 @@ export interface TranslationSchema {
     gpa:           string;
     cgpa:          string;
     coursework:    string;
+    stamp:             string;
+    coursework_title:  string;
+    modules:           string;
+    leadership_title:  string;
   };
   contact: {
     section_label:       string;
@@ -173,6 +206,10 @@ export interface TranslationSchema {
     success_msg:         string;
     or_reach:            string;
     location:            string;
+    channels_title:  string;
+    channels_sla:    string;
+    copied:          string;
+    sent_direct:     string;
   };
   footer: {
     built_by:      string;
@@ -181,6 +218,58 @@ export interface TranslationSchema {
     resume:        string;
     workstation:   string;
     back_to_top:   string;
+    nav_label:  string;
+  };
+  common: {
+    breadcrumb:          string;
+    fullscreen_preview:  string;
+    close_fullscreen:    string;
+    view_fullscreen:     string;
+    prev_screenshot:     string;
+    next_screenshot:     string;
+    slide_indicators:    string;
+  };
+  project_details: {
+    back:                string;
+    live_platform:       string;
+    repository:          string;
+    screenshots_slider:  string;
+    overview_title:      string;
+    overview_subtitle:   string;
+    scope_title:         string;
+    highlights_title:    string;
+    matrix_title:        string;
+    matrix_subtitle:     string;
+    video_title:         string;
+    video_subtitle:      string;
+    video_player:        string;
+    tech_used:           string;
+    specs_title:         string;
+    spec_category:       string;
+    spec_platform:       string;
+    spec_collaboration:  string;
+    spec_team_lead:      string;
+    spec_core_devs:      string;
+    spec_core_dev:       string;
+    spec_teammates:      string;
+    links_title:         string;
+    link_website:        string;
+    link_playstore:      string;
+    link_appstore:       string;
+    link_github:         string;
+  };
+  publication_details: {
+    back:        string;
+    paper:       string;
+    view:        string;
+    abstract:    string;
+    overview:    string;
+    bibtex:      string;
+    dossier:     string;
+    venue:       string;
+    external:    string;
+    open_paper:  string;
+    keywords:    string;
   };
   workstation: WorkstationI18n;
 }
@@ -199,7 +288,13 @@ export const EN: TranslationSchema = {
     publications: 'Publications',
     education:    'Education',
     contact:      'Contact',
-    resume:       'Resume'
+    resume:       'Resume',
+    about_stack:        'About & Stack',
+    jump_to:            'Jump to',
+    toggle_theme:       'Toggle theme',
+    toggle_menu:        'Toggle menu',
+    scroll_journey:     'Page scroll journey',
+    section_waypoints:  'Section waypoints'
   },
   hero: {
     greeting:      "Hi, I'm",
@@ -226,7 +321,11 @@ export const EN: TranslationSchema = {
     pillar_research:       'Applied ML',
     pillar_research_desc:  'Food vision · Face-based BMR · Drought forecasting',
     find_me:       'Find me on',
-    email_copied:  'Email copied!'
+    email_copied:  'Email copied!',
+    aria_github:    'GitHub profile',
+    aria_linkedin:  'LinkedIn profile',
+    send_email:     'Send email',
+    sphere_label:   'Interactive technology sphere with metallic orbital rings'
   },
   about: {
     section_label:      'About Me',
@@ -252,7 +351,11 @@ export const EN: TranslationSchema = {
     education_val:      'B.Sc. in CSE • AUST',
     focus_label:        'Core Focus',
     focus_val:          'Full-Stack & Cloud Architecture',
-    status_active:      'Available for Opportunities'
+    status_active:      'Available for Opportunities',
+    timezone:             'GMT+6 • Dhaka',
+    quote:                'What doesn\'t kill you makes you stronger.',
+    skills_filter_label:  'Filter technologies by domain',
+    skills_all:           'All'
   },
   skills: {
     section_label: 'Skills',
@@ -278,7 +381,9 @@ export const EN: TranslationSchema = {
     promotion_desc:       'Transitioned from 2-month internship to core engineering role following high-impact delivery on mobile architecture and backend pipelines.',
     career_trajectory:    'Career Progression',
     joined_xorgeek_title: 'Transitioned to Enterprise Engineering at XORGeek',
-    joined_xorgeek_desc:  'Brought hands-on project and mobile architecture experience to deliver production platforms at scale.'
+    joined_xorgeek_desc:  'Brought hands-on project and mobile architecture experience to deliver production platforms at scale.',
+    fast_track:  'Fast-Track Promotion (2 mos)',
+    core_stack:  'Core Stack'
   },
   projects: {
     section_label:     'Projects',
@@ -301,7 +406,11 @@ export const EN: TranslationSchema = {
     filter_office:     'XORGeek',
     filter_personal:   'Personal',
     reach_label:       'Platforms',
-    show_less:         'Show Less'
+    show_less:         'Show Less',
+    reach_mobile:  'Mobile',
+    reach_web:     'Web',
+    reach_cloud:   'Cloud',
+    reach_game:    'Game'
   },
   runmate: {
     section_label:   'Featured Mobile Application',
@@ -325,7 +434,9 @@ export const EN: TranslationSchema = {
     download_on:     'Download on the',
     enlarge:         'Enlarge screenshot',
     features_label:  'Key features',
-    case_study:      'Read the full case study'
+    case_study:      'Read the full case study',
+    aria_playstore:  'Get RunMate Club on Google Play',
+    aria_appstore:   'Download RunMate Club on the App Store'
   },
   publications: {
     section_label: 'Publications',
@@ -333,7 +444,14 @@ export const EN: TranslationSchema = {
     subtitle:      'Peer-reviewed research in Machine Learning and Deep Learning.',
     published_in:  'Published in',
     year:          'Year',
-    authors:       'Authors'
+    authors:       'Authors',
+    metric_papers:    'Peer-Reviewed Papers',
+    metric_indexed:   'IEEE Xplore & Indexed Journals',
+    metric_fields:    'Deep Learning, Computer Vision & Time-Series ML',
+    insights:         'Insights',
+    paper_doi:        'Paper / DOI',
+    type_conference:  'IEEE Conference Paper',
+    type_journal:     'Journal Article'
   },
   education: {
     section_label: 'Education',
@@ -341,7 +459,11 @@ export const EN: TranslationSchema = {
     subtitle:      'My formal education journey.',
     gpa:           'GPA',
     cgpa:          'CGPA',
-    coursework:    'Key Coursework'
+    coursework:    'Key Coursework',
+    stamp:             'B.Sc. · CSE',
+    coursework_title:  'Core Syllabus & Coursework',
+    modules:           'Modules',
+    leadership_title:  'Leadership & Activities'
   },
   contact: {
     section_label:       'Contact',
@@ -357,7 +479,11 @@ export const EN: TranslationSchema = {
     sending:             'Sending...',
     success_msg:         'Message sent! I\'ll get back to you soon.',
     or_reach:            'Or reach me directly',
-    location:            '305-306, Pirerbag, Jhillpar, Mirpur, Dhaka'
+    location:            '305-306, Pirerbag, Jhillpar, Mirpur, Dhaka',
+    channels_title:  'Direct Channels',
+    channels_sla:    'Replies within 24h',
+    copied:          'Copied!',
+    sent_direct:     'Sent directly to Nafi\'s inbox'
   },
   footer: {
     built_by:     'Built by Nafi Ahmed',
@@ -365,7 +491,59 @@ export const EN: TranslationSchema = {
     quote_author: 'Martin Fowler',
     resume:       'Résumé (PDF)',
     workstation:  'Workstation Lab',
-    back_to_top:  'Back to top'
+    back_to_top:  'Back to top',
+    nav_label:  'Footer'
+  },
+  common: {
+    breadcrumb:          'Breadcrumb',
+    fullscreen_preview:  'Screenshot fullscreen preview',
+    close_fullscreen:    'Close fullscreen view',
+    view_fullscreen:     'View fullscreen',
+    prev_screenshot:     'Previous screenshot',
+    next_screenshot:     'Next screenshot',
+    slide_indicators:    'Slide indicators'
+  },
+  project_details: {
+    back:                'Back to Projects',
+    live_platform:       'Live Platform',
+    repository:          'Repository',
+    screenshots_slider:  'Application screenshots slider',
+    overview_title:      'Project Overview & Architecture',
+    overview_subtitle:   'Executive Summary & Technical Breakdown',
+    scope_title:         'Detailed Scope & Implementation',
+    highlights_title:    'Key Technical Achievements & Impact',
+    matrix_title:        'Platform Feature & Architecture Matrix',
+    matrix_subtitle:     'Explore capabilities across Runners, Marathons, Organizer Admin, and Cloud Architecture',
+    video_title:         'Video Demonstration',
+    video_subtitle:      'Interactive Walkthrough & Feature Demo',
+    video_player:        'YouTube video player',
+    tech_used:           'Technologies Used',
+    specs_title:         'Project Specifications',
+    spec_category:       'Category',
+    spec_platform:       'Platform Type',
+    spec_collaboration:  'Collaboration',
+    spec_team_lead:      'Team Lead',
+    spec_core_devs:      'Core Developers',
+    spec_core_dev:       'Core Developer',
+    spec_teammates:      'Engineering Teammates',
+    links_title:         'Direct Links',
+    link_website:        'Live Website',
+    link_playstore:      'Google Play Store',
+    link_appstore:       'Apple App Store',
+    link_github:         'GitHub Source'
+  },
+  publication_details: {
+    back:        'Back to Publications',
+    paper:       'Paper',
+    view:        'View Publication',
+    abstract:    'Abstract',
+    overview:    'Research Overview',
+    bibtex:      'BibTeX Citation',
+    dossier:     'Publication Dossier',
+    venue:       'Venue / Journal',
+    external:    'External Access',
+    open_paper:  'Open Published Paper',
+    keywords:    'Research Keywords'
   },
   workstation: WORKSTATION_I18N
 };

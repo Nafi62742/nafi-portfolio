@@ -284,6 +284,24 @@ A separate, full-page engineering showcase with its own navbar, footer and i18n 
 
 All state is held in `WorkstationService` signals with a **staged vs applied** pattern, so users can preview changes before committing them.
 
+Every control appears once:
+
+| Control | Where |
+| :--- | :--- |
+| Back to the portfolio | Navbar ("Portfolio" link) |
+| Rig preset | Header "Active Build" dropdown |
+| Section navigation | Header tabs (2×2 grid on mobile; no hamburger drawer) |
+| Apply / discard staged changes | One sticky bar under the navbar (`position: sticky; top: 84px`); subpages only show "Staged" tags |
+| Component details (Specs) | Expand in place on the card ("N more specs · N highlights"); there is no separate popup |
+| Show a part in the simulation (Specs) | "Show in simulation" on each card. It maps the category to the inspector target: motherboard→VRM, storage→NVMe, cooler→CPU, fans→case |
+
+**Specs page:**
+- **Heading:** `specs_title` / `specs_subtitle`.
+- **Vitals strip.**
+- **Filter chips:** with live counts; empty categories are hidden; they scroll sideways on phones.
+- **Cards:** compact, showing 4 key specs, with highlights and the thermal role revealed on expand.
+- **Trade-off studio:** opens on **Rigs & Chassis**, one table group at a time ("All" renders every table).
+
 ---
 
 ### 5.11 Site Footer

@@ -31,12 +31,16 @@ export interface WorkstationI18n {
   gpu_flow_legend: string;
   exhaust_legend: string;
 
-  /** Staged Actions */
-  apply_layout_btn: string;
-  apply_profile_btn: string;
-  apply_fans_btn: string;
-  apply_mods_btn: string;
+  /** Staged Actions (one global apply/discard bar) */
   staged_tag: string;
+  pending_title: string;
+  pending_desc: string;
+  apply_all_btn: string;
+  discard_btn: string;
+
+  /** Shell navigation */
+  sections_label: string;
+  theme_toggle: string;
 
   /** Hardware Customizer Deck */
   hardware_customizer_title: string;
@@ -66,6 +70,26 @@ export interface WorkstationI18n {
   benchmarks_subtitle: string;
   specs_title: string;
   specs_subtitle: string;
+
+  /** Specs page */
+  specs_filter_label: string;
+  specs_filter_all: string;
+  specs_filter_compute: string;
+  specs_filter_gpu: string;
+  specs_filter_cooling: string;
+  specs_filter_storage: string;
+  specs_filter_power: string;
+  spec_highlights: string;
+  spec_more_specs: string;
+  spec_show_less: string;
+  spec_inspect: string;
+  specs_tradeoff_label: string;
+  tradeoff_tab_chassis: string;
+  tradeoff_tab_cpu: string;
+  tradeoff_tab_gpu: string;
+  tradeoff_tab_cooler: string;
+  tradeoff_tab_psu: string;
+  tradeoff_tab_all: string;
 
   /** Footer & Navigation Return */
   return_to_portfolio: string;
@@ -97,11 +121,14 @@ export const WORKSTATION_I18N: WorkstationI18n = {
   gpu_flow_legend:            'GPU Upward Flow',
   exhaust_legend:             'Hot Exhaust',
 
-  apply_layout_btn:           'Apply Layout',
-  apply_profile_btn:          'Apply Profile',
-  apply_fans_btn:             'Apply Fan Setup',
-  apply_mods_btn:             'APPLY MODS',
   staged_tag:                 'Staged',
+  pending_title:              'Unapplied Changes Staged',
+  pending_desc:               'Apply to update the live airflow, aerodynamics and thermal readings.',
+  apply_all_btn:              'Apply Changes',
+  discard_btn:                'Discard',
+
+  sections_label:             'Workstation sections',
+  theme_toggle:               'Toggle theme',
 
   hardware_customizer_title:   'Hardware Component Customizer',
   hardware_customizer_subtitle: 'Real-time dynamic impact on airflow CFM, thermals & acoustics',
@@ -128,6 +155,25 @@ export const WORKSTATION_I18N: WorkstationI18n = {
   benchmarks_subtitle:        'Real-world developer build benchmarks, local AI inference throughput, and 100% sustained thermal torture testing.',
   specs_title:                'Personal Rig Specifications & Component Blueprint',
   specs_subtitle:             'Detailed component inventory, architectural rationale, and acoustic profiles for active desktop hardware.',
+
+  specs_filter_label:         'Filter components',
+  specs_filter_all:           'All',
+  specs_filter_compute:       'Compute & Board',
+  specs_filter_gpu:           'Graphics & Display',
+  specs_filter_cooling:       'Cooling & Fans',
+  specs_filter_storage:       'Storage & RAM',
+  specs_filter_power:         'Chassis & Power',
+  spec_highlights:            'Highlights',
+  spec_more_specs:            'more specs',
+  spec_show_less:             'Show less',
+  spec_inspect:               'Show in simulation',
+  specs_tradeoff_label:       'Trade-off categories',
+  tradeoff_tab_chassis:       'Rigs & Chassis',
+  tradeoff_tab_cpu:           'Processors (CPU)',
+  tradeoff_tab_gpu:           'Graphics (GPU)',
+  tradeoff_tab_cooler:        'CPU Coolers',
+  tradeoff_tab_psu:           'Power (PSU)',
+  tradeoff_tab_all:           'All Trade-offs',
 
   return_to_portfolio:        'Return to Main Portfolio (Nafi.dev)',
   footer_tagline:             'SYS::WORKSTATION Hardware & Aerodynamics Lab',

@@ -2,11 +2,12 @@ import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, OnDestroy, inject, signal } from '@angular/core';
 
 import { ScrollService } from '@services/scroll.service';
+import { TranslateService } from '@services/translate.service';
 
 interface ScrollWaypoint {
   id:    string;
   index: string;
-  label: string;
+  labelKey: string;
 }
 
 /**
@@ -22,16 +23,17 @@ interface ScrollWaypoint {
 })
 export class ScrollRailComponent implements AfterViewInit, OnDestroy {
   private readonly scrollService = inject(ScrollService);
+  public readonly t = inject(TranslateService);
 
   /** Ordered portfolio sections tracked along the vertical rail (excludes Hero at 0%). */
   public readonly waypoints: Array<ScrollWaypoint> = [
-    { id: 'about',        index: '01', label: 'About & Stack' },
-    { id: 'experience',   index: '02', label: 'Experience' },
-    { id: 'projects',     index: '03', label: 'Projects' },
-    { id: 'runmate',      index: '04', label: 'RunMate' },
-    { id: 'publications', index: '05', label: 'Publications' },
-    { id: 'education',    index: '06', label: 'Education' },
-    { id: 'contact',      index: '07', label: 'Contact' }
+    { id: 'about',        index: '01', labelKey: 'nav.about_stack' },
+    { id: 'experience',   index: '02', labelKey: 'nav.experience' },
+    { id: 'projects',     index: '03', labelKey: 'nav.projects' },
+    { id: 'runmate',      index: '04', labelKey: 'nav.runmate' },
+    { id: 'publications', index: '05', labelKey: 'nav.publications' },
+    { id: 'education',    index: '06', labelKey: 'nav.education' },
+    { id: 'contact',      index: '07', labelKey: 'nav.contact' }
   ];
 
   /** Overall page scroll percentage in [0, 100]. */

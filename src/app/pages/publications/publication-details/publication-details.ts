@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Publication } from '@models/portfolio.models';
 import { PortfolioService } from '@services/portfolio.service';
 import { SupabaseService } from '@services/supabase.service';
+import { TranslateService } from '@services/translate.service';
 import { AppRoutes } from '@utils/constants';
 
 /**
@@ -29,6 +30,7 @@ export class PublicationDetailsComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly portfolioService = inject(PortfolioService);
   private readonly supabase = inject(SupabaseService);
+  public readonly t = inject(TranslateService);
 
   /**
    * Angular lifecycle hook — loads the publication matching the route slug.
@@ -63,9 +65,9 @@ export class PublicationDetailsComponent implements OnInit {
    */
   public getPublicationType(venue: string): string {
     if (venue.toLowerCase().includes('ieee') || venue.toLowerCase().includes('conference')) {
-      return 'IEEE Conference Paper';
+      return this.t.t('publications.type_conference');
     }
-    return 'Journal Article';
+    return this.t.t('publications.type_journal');
   }
 
   /**

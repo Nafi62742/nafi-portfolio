@@ -1,5 +1,7 @@
 .workstation-page {
-  @apply pt-20 sm:pt-28 pb-16 sm:pb-24 min-h-screen relative z-[1] overflow-hidden;
+  @apply pt-20 sm:pt-28 pb-16 sm:pb-24 min-h-screen relative z-[1];
+  /* clip (not hidden) so the sticky apply bar keeps working */
+  overflow: clip;
   background-color: transparent;
 
   /* ══════════════════════════════════════════════════════════════
@@ -130,24 +132,6 @@
   @apply w-full max-w-[1240px] mx-auto px-3.5 sm:px-6 relative z-10;
 }
 
-/* Top Breadcrumb Bar */
-.top-nav-bar {
-  @apply flex items-center justify-end gap-4 mb-3 sm:mb-4;
-}
-
-.breadcrumb-trail {
-  @apply inline-flex items-center gap-2 text-xs font-medium text-text-muted;
-
-  .crumb-mid {
-    @apply hover:text-cyan-300 transition-colors cursor-pointer text-text-secondary;
-  }
-
-  .crumb-current {
-    @apply font-bold text-cyan-400;
-    text-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
-  }
-}
-
 /* Page Header Card (Cyber CAD Console) */
 .page-header-card {
   @apply p-4 sm:p-8 rounded-2xl sm:rounded-3xl mb-6 sm:mb-8 relative overflow-hidden;
@@ -216,14 +200,6 @@
         background-color: #050c1c;
         color: #e0f2fe;
         padding: 8px 12px;
-      }
-    }
-
-    .rig-meta-pill {
-      @apply flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-text-muted font-mono;
-
-      .sep {
-        color: rgba(255, 255, 255, 0.15);
       }
     }
   }
@@ -331,7 +307,11 @@
 /* Staged / Apply Changes Controls & Banners */
 .pending-banner {
   @apply flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl mb-8 border;
-  background: rgba(245, 158, 11, 0.08);
+  /* The one place to apply/discard staged changes: stays in reach while scrolling */
+  position: sticky;
+  top: 84px;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg-card) 92%, #f59e0b);
   border-color: rgba(245, 158, 11, 0.4);
   box-shadow: 0 10px 25px rgba(245, 158, 11, 0.15), inset 0 0 15px rgba(245, 158, 11, 0.05);
 

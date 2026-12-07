@@ -262,7 +262,14 @@ To run fully offline, blank `supabaseUrl` / `supabaseAnonKey`; the site keeps wo
 
 A self-contained interactive "PC build lab" for the author's desktop, unrelated to the main portfolio content.
 
-- **Shell:** `pages/workstation/workstation.ts` — workstation navbar, page header, tab bar, staged-change banner, `<router-outlet>`, workstation footer.
+- **Shell:** `pages/workstation/workstation.ts`, which renders, in order:
+  - the workstation navbar: a "Portfolio" link back to `/`, the module brand and the theme toggle. It has no tabs or apply buttons;
+  - the page header: the "Active Build" rig dropdown (the only rig picker), a spec strip and the four section tabs (the only section navigation, a 2×2 grid on mobile);
+  - one sticky staged-change bar with **Apply Changes / Discard**, the only place staged changes are applied;
+  - `<router-outlet>`;
+  - the workstation footer.
+
+  Subpages stage changes and show "Staged" tags, but have no apply buttons of their own. Don't add second copies of these controls.
 - **State:** `WorkstationService` holds signals for the active rig preset (`darkflash-leo`, `deepcool-matrexx40`, `maxcool-mc5`), selected CPU / cooler / GPU / fan model / RAM, and a **staged vs applied** pattern for airflow layout, fan speed profile and top-fan directions (`stage…()` → `apply…()` / `applyAllPendingChanges()` / `discardPendingChanges()`). Computed signals derive fan RPM, intake/exhaust CFM, net pressure, condition reports and trade-off analysis.
 - **Models:** `models/workstation.models.ts`.
 - **Strings:** `pages/workstation/i18n/workstation.i18n.ts` (`WorkstationI18n`, `WORKSTATION_I18N`), embedded into `EN.workstation`.
@@ -286,7 +293,7 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 |------|------|
 | Projects, experience, publications, education, leadership, skills, RunMate data | `src/app/services/portfolio.service.ts` |
 | Project screenshots | Add images to `src/assets/images/projects/<key>/`, then `npm run sync:assets` (also runs automatically before dev/start/build). New folder names may need an alias in `ALIASES` inside `scripts/sync-project-assets.js` |
-| UI labels / copy | `src/app/i18n/en.ts` (update `TranslationSchema` first when adding keys) |
+| UI labels / copy | `src/app/i18n/en.ts` (update `TranslationSchema` first when adding keys). All visible UI text and `aria-label`/`title` attributes go through `t.t()`. There is one section per home section, plus `common` (shared slider and lightbox labels), `project_details` and `publication_details`. Brand names (GitHub, LinkedIn, Google Play…) may stay literal. Portfolio content (projects, roles, papers) lives in `portfolio.service.ts` and is not translated |
 | Workstation strings | `src/app/pages/workstation/i18n/workstation.i18n.ts` |
 | Contact details / socials | `src/app/pages/contact/contact.ts` |
 | Hero pillars, CTAs, socials | `src/app/pages/hero/hero.ts` (copy lives under `hero.*` in `en.ts`). Keep hero and About content non-overlapping: role/location/availability/stats/skills belong to About only |
@@ -307,6 +314,7 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 1. Create `src/app/i18n/bn.ts` exporting a `TranslationSchema` object.
 2. Widen `TranslateService._lang` beyond `'en'`, register the dictionary in `_translations`, and add a setter.
 3. Add a language switch in the navbar.
+4. Portfolio content in `portfolio.service.ts` stays English unless it is also moved into the dictionaries.
 
 ---
 

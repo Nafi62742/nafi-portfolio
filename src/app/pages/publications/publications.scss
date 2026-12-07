@@ -217,6 +217,7 @@
   border-radius: 4px;
   font-family: 'Fira Code', monospace;
   font-size: 0.62rem;
+  @media (max-width: 767px) { font-size: 0.66rem; } /* ≥10.5px on phones */
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;

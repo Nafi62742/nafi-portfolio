@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 
 import { ThemeService } from '@services/theme.service';
+import { TranslateService } from '@services/translate.service';
 
 /**
  * Configuration interface for orbiting technology nodes.
@@ -114,6 +115,7 @@ export class HeroSphereComponent implements AfterViewInit, OnDestroy {
   private readonly ngZone: NgZone = inject(NgZone);
   private readonly themeService: ThemeService = inject(ThemeService);
   private readonly platformId: object = inject(PLATFORM_ID);
+  public readonly t: TranslateService = inject(TranslateService);
 
   private ctx: CanvasRenderingContext2D | null = null;
   private animFrameId: number | null = null;

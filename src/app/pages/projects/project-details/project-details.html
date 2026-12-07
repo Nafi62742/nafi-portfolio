@@ -9,11 +9,11 @@
       <div class="top-nav-bar">
         <button (click)="goBack()" class="btn-back group">
           <i class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1.5"></i>
-          <span>Back to Projects</span>
+          <span>{{ t.t('project_details.back') }}</span>
         </button>
 
         <div class="breadcrumb-trail">
-          <span class="crumb-root" (click)="goBack()" (keydown.enter)="goBack()" role="button" tabindex="0">Projects</span>
+          <span class="crumb-root" (click)="goBack()" (keydown.enter)="goBack()" role="button" tabindex="0">{{ t.t('nav.projects') }}</span>
           <i class="fa-solid fa-chevron-right text-[10px] text-text-muted"></i>
           <span class="crumb-current" [style.color]="p.color">{{ p.name }}</span>
         </div>
@@ -61,28 +61,28 @@
             @if (p.link) {
               <a [href]="p.link" target="_blank" rel="noopener noreferrer" class="btn-action btn-highlight" [style.background]="p.color">
                 <i class="fa-solid fa-globe"></i>
-                <span>Live Platform</span>
+                <span>{{ t.t('project_details.live_platform') }}</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5"></i>
               </a>
             }
             @if (p.playstore) {
               <a [href]="p.playstore" target="_blank" rel="noopener noreferrer" class="btn-action btn-playstore">
                 <i class="fa-brands fa-google-play"></i>
-                <span>Google Play</span>
+                <span>{{ t.t('runmate.playstore_btn') }}</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-60"></i>
               </a>
             }
             @if (p.appstore) {
               <a [href]="p.appstore" target="_blank" rel="noopener noreferrer" class="btn-action btn-appstore">
                 <i class="fa-brands fa-apple"></i>
-                <span>App Store</span>
+                <span>{{ t.t('runmate.appstore_btn') }}</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-0.5 opacity-60"></i>
               </a>
             }
             @if (p.github) {
               <a [href]="p.github" target="_blank" rel="noopener noreferrer" class="btn-action">
                 <i class="fa-brands fa-github"></i>
-                <span>Repository</span>
+                <span>{{ t.t('project_details.repository') }}</span>
               </a>
             }
             @if (p.additionalLinks) {
@@ -101,7 +101,7 @@
       @if (p.screenshots && p.screenshots.length > 0) {
         <section
           class="hero-slider-section"
-          aria-label="Application screenshots slider"
+          [attr.aria-label]="t.t('project_details.screenshots_slider')"
           (mouseenter)="pauseAutoSlide()"
           (mouseleave)="resumeAutoSlide()">
           <div class="slider-stage">
@@ -113,7 +113,7 @@
               type="button"
               class="slider-fullscreen-btn"
               (click)="openLightbox(activeSlideIndex())"
-              aria-label="View fullscreen">
+              [attr.aria-label]="t.t('common.view_fullscreen')">
               <i class="fa-solid fa-expand"></i>
             </button>
 
@@ -122,7 +122,7 @@
                 type="button"
                 class="stage-nav-btn stage-nav-prev"
                 (click)="prevSlide()"
-                aria-label="Previous screenshot">
+                [attr.aria-label]="t.t('common.prev_screenshot')">
                 <i class="fa-solid fa-chevron-left"></i>
               </button>
             }
@@ -150,13 +150,13 @@
                 type="button"
                 class="stage-nav-btn stage-nav-next"
                 (click)="nextSlide()"
-                aria-label="Next screenshot">
+                [attr.aria-label]="t.t('common.next_screenshot')">
                 <i class="fa-solid fa-chevron-right"></i>
               </button>
             }
 
             @if (p.screenshots.length > 1) {
-              <div class="slider-dots" role="tablist" aria-label="Slide indicators">
+              <div class="slider-dots" role="tablist" [attr.aria-label]="t.t('common.slide_indicators')">
                 @for (shot of p.screenshots; track shot; let idx = $index) {
                   <button
                     type="button"
@@ -185,8 +185,8 @@
                 <i class="fa-solid fa-align-left" [style.color]="p.color"></i>
               </div>
               <div class="header-text-group">
-                <h2 class="section-title">Project Overview & Architecture</h2>
-                <span class="section-subtitle-tag">Executive Summary & Technical Breakdown</span>
+                <h2 class="section-title">{{ t.t('project_details.overview_title') }}</h2>
+                <span class="section-subtitle-tag">{{ t.t('project_details.overview_subtitle') }}</span>
               </div>
             </div>
 
@@ -204,7 +204,7 @@
                 <div class="extended-desc-wrapper">
                   <h3 class="desc-subheading">
                     <i class="fa-solid fa-cube text-xs" [style.color]="p.color"></i>
-                    Detailed Scope & Implementation
+                    {{ t.t('project_details.scope_title') }}
                   </h3>
                   <p class="overview-desc-extended">
                     {{ p.longDescription }}
@@ -221,7 +221,7 @@
                   <div class="highlight-icon" [style.background]="p.color">
                     <i class="fa-solid fa-sparkles text-white text-xs"></i>
                   </div>
-                  <h3 class="highlight-title">Key Technical Achievements & Impact</h3>
+                  <h3 class="highlight-title">{{ t.t('project_details.highlights_title') }}</h3>
                 </div>
                 <p class="highlight-desc">{{ p.highlights }}</p>
               </div>
@@ -236,8 +236,8 @@
                   <i class="fa-solid fa-cubes" [style.color]="p.color"></i>
                 </div>
                 <div class="header-text-group">
-                  <h2 class="section-title">Platform Feature &amp; Architecture Matrix</h2>
-                  <span class="section-subtitle-tag">Explore capabilities across Runners, Marathons, Organizer Admin, and Cloud Architecture</span>
+                  <h2 class="section-title">{{ t.t('project_details.matrix_title') }}</h2>
+                  <span class="section-subtitle-tag">{{ t.t('project_details.matrix_subtitle') }}</span>
                 </div>
               </div>
 
@@ -314,14 +314,14 @@
                   <i class="fa-brands fa-youtube text-red-400"></i>
                 </div>
                 <div class="header-text-group">
-                  <h2 class="section-title">Video Demonstration</h2>
-                  <span class="section-subtitle-tag">Interactive Walkthrough & Feature Demo</span>
+                  <h2 class="section-title">{{ t.t('project_details.video_title') }}</h2>
+                  <span class="section-subtitle-tag">{{ t.t('project_details.video_subtitle') }}</span>
                 </div>
               </div>
               <div class="video-container">
                 <iframe
                   [src]="yUrl"
-                  title="YouTube video player"
+                  [title]="t.t('project_details.video_player')"
                   frameborder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowfullscreen
@@ -339,7 +339,7 @@
               <div class="sidebar-icon-box">
                 <i class="fa-solid fa-layer-group text-primary"></i>
               </div>
-              <h2 class="sidebar-title">Technologies Used</h2>
+              <h2 class="sidebar-title">{{ t.t('project_details.tech_used') }}</h2>
             </div>
             <div class="tech-badge-container">
               @for (tech of p.tech; track tech) {
@@ -357,14 +357,14 @@
               <div class="sidebar-icon-box">
                 <i class="fa-solid fa-circle-nodes text-accent"></i>
               </div>
-              <h2 class="details-sidebar-title">Project Specifications</h2>
+              <h2 class="details-sidebar-title">{{ t.t('project_details.specs_title') }}</h2>
             </div>
 
             <div class="meta-list">
               <div class="meta-item">
                 <span class="meta-label">
                   <i class="fa-solid fa-folder-tree text-text-muted"></i>
-                  Category
+                  {{ t.t('project_details.spec_category') }}
                 </span>
                 <span class="meta-val">{{ p.category === 'office' ? 'Production Enterprise' : 'Personal Application' }}</span>
               </div>
@@ -372,7 +372,7 @@
               <div class="meta-item">
                 <span class="meta-label">
                   <i class="fa-solid fa-cube text-text-muted"></i>
-                  Platform Type
+                  {{ t.t('project_details.spec_platform') }}
                 </span>
                 <span class="meta-val">{{ p.type }}</span>
               </div>
@@ -381,7 +381,7 @@
                 <div class="meta-item highlight-meta-item">
                   <span class="meta-label">
                     <i class="fa-solid fa-handshake text-indigo-400"></i>
-                    Collaboration
+                    {{ t.t('project_details.spec_collaboration') }}
                   </span>
                   <span class="meta-val text-indigo-300 font-semibold">{{ p.collaboration }}</span>
                 </div>
@@ -391,7 +391,7 @@
                 <div class="meta-item">
                   <span class="meta-label">
                     <i class="fa-solid fa-user-tie text-text-muted"></i>
-                    Team Lead
+                    {{ t.t('project_details.spec_team_lead') }}
                   </span>
                   <span class="meta-val font-semibold text-text-primary">{{ p.teamLead }}</span>
                 </div>
@@ -401,7 +401,7 @@
                 <div class="meta-item core-dev-item">
                   <span class="meta-label">
                     <i class="fa-solid fa-code text-cyan-400"></i>
-                    Core Developers
+                    {{ t.t('project_details.spec_core_devs') }}
                   </span>
                   <div class="meta-team-pills">
                     @for (dev of p.coreDevelopers; track dev) {
@@ -413,7 +413,7 @@
                 <div class="meta-item core-dev-item">
                   <span class="meta-label">
                     <i class="fa-solid fa-code text-cyan-400"></i>
-                    Core Developer
+                    {{ t.t('project_details.spec_core_dev') }}
                   </span>
                   <span class="meta-val font-bold text-cyan-300">{{ p.coreDeveloper }}</span>
                 </div>
@@ -423,7 +423,7 @@
                 <div class="meta-item">
                   <span class="meta-label">
                     <i class="fa-solid fa-users text-text-muted"></i>
-                    Engineering Teammates
+                    {{ t.t('project_details.spec_teammates') }}
                   </span>
                   <div class="meta-team-pills">
                     @for (member of p.teamMembers; track member) {
@@ -437,34 +437,34 @@
                 <div class="meta-item meta-links-item">
                   <span class="meta-label">
                     <i class="fa-solid fa-arrow-up-right-from-square text-text-muted"></i>
-                    Direct Links
+                    {{ t.t('project_details.links_title') }}
                   </span>
                   <div class="sidebar-links-col">
                     @if (p.link) {
                       <a [href]="p.link" target="_blank" rel="noopener noreferrer" class="meta-link">
                         <i class="fa-solid fa-globe text-cyan-400"></i>
-                        <span>Live Website</span>
+                        <span>{{ t.t('project_details.link_website') }}</span>
                         <i class="fa-solid fa-external-link text-[10px] ml-auto opacity-50"></i>
                       </a>
                     }
                     @if (p.playstore) {
                       <a [href]="p.playstore" target="_blank" rel="noopener noreferrer" class="meta-link">
                         <i class="fa-brands fa-google-play text-emerald-400"></i>
-                        <span>Google Play Store</span>
+                        <span>{{ t.t('project_details.link_playstore') }}</span>
                         <i class="fa-solid fa-external-link text-[10px] ml-auto opacity-50"></i>
                       </a>
                     }
                     @if (p.appstore) {
                       <a [href]="p.appstore" target="_blank" rel="noopener noreferrer" class="meta-link">
                         <i class="fa-brands fa-apple text-text-primary"></i>
-                        <span>Apple App Store</span>
+                        <span>{{ t.t('project_details.link_appstore') }}</span>
                         <i class="fa-solid fa-external-link text-[10px] ml-auto opacity-50"></i>
                       </a>
                     }
                     @if (p.github) {
                       <a [href]="p.github" target="_blank" rel="noopener noreferrer" class="meta-link">
                         <i class="fa-brands fa-github text-text-secondary"></i>
-                        <span>GitHub Source</span>
+                        <span>{{ t.t('project_details.link_github') }}</span>
                         <i class="fa-solid fa-external-link text-[10px] ml-auto opacity-50"></i>
                       </a>
                     }
@@ -495,10 +495,10 @@
         tabindex="0"
         role="dialog"
         aria-modal="true"
-        aria-label="Screenshot fullscreen preview"
+        [attr.aria-label]="t.t('common.fullscreen_preview')"
       >
         <div class="lightbox-dialog" role="document">
-          <button type="button" class="lightbox-close-btn" (click)="closeLightbox()" aria-label="Close fullscreen view">
+          <button type="button" class="lightbox-close-btn" (click)="closeLightbox()" [attr.aria-label]="t.t('common.close_fullscreen')">
             <i class="fa-solid fa-xmark"></i>
           </button>
 
@@ -516,7 +516,7 @@
               type="button"
               class="lightbox-nav-btn lightbox-prev"
               (click)="prevLightboxImage()"
-              aria-label="Previous screenshot"
+              [attr.aria-label]="t.t('common.prev_screenshot')"
             >
               <i class="fa-solid fa-chevron-left"></i>
             </button>
@@ -524,7 +524,7 @@
               type="button"
               class="lightbox-nav-btn lightbox-next"
               (click)="nextLightboxImage()"
-              aria-label="Next screenshot"
+              [attr.aria-label]="t.t('common.next_screenshot')"
             >
               <i class="fa-solid fa-chevron-right"></i>
             </button>
