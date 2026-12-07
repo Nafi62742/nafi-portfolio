@@ -1,40 +1,5 @@
 <section class="specs-page-root">
 
-  <!-- RIG PRESET QUICK SELECTOR DECK -->
-  <div class="rig-quick-deck glass-card mb-6">
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-3">
-      <div class="flex items-center gap-2">
-        <i class="fa-solid fa-server text-cyan-400 text-sm"></i>
-        <span class="text-xs font-bold uppercase tracking-wider text-text-primary font-mono">ACTIVE HARDWARE RIG PROFILE</span>
-      </div>
-      <span class="text-[11px] text-text-muted font-mono">Click to toggle components &amp; live diagnostics</span>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-      @for (rig of rigPresets; track rig.id) {
-        <button
-          type="button"
-          class="rig-preset-btn text-left p-3.5 rounded-xl border transition-all cursor-pointer"
-          [style.background]="activeRigId() === rig.id ? 'rgba(6, 182, 212, 0.12)' : 'rgba(255, 255, 255, 0.03)'"
-          [style.borderColor]="activeRigId() === rig.id ? 'rgba(6, 182, 212, 0.5)' : 'rgba(255, 255, 255, 0.08)'"
-          (click)="selectRig(rig.id)">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <div class="flex items-center gap-2">
-              <i class="fa-solid" [ngClass]="rig.id === 'darkflash-leo' ? 'fa-desktop text-cyan-400' : (rig.id === 'maxcool-mc5' ? 'fa-wind text-amber-400' : 'fa-microchip text-emerald-400')"></i>
-              <span class="text-xs sm:text-sm font-bold text-text-primary">{{ rig.name }}</span>
-            </div>
-            @if (activeRigId() === rig.id) {
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
-                <i class="fa-solid fa-circle-check mr-1 text-[10px]"></i>ACTIVE
-              </span>
-            }
-          </div>
-          <div class="font-mono text-[11px] text-cyan-300">{{ rig.cpuName.split('(')[0] }} • {{ rig.gpuName.split('(')[0] }}</div>
-          <div class="text-[11px] text-text-muted mt-0.5">{{ rig.caseName }} ({{ rig.caseDimensions }})</div>
-        </button>
-      }
-    </div>
-  </div>
-
   <!-- SYSTEM VITALS SUMMARY STRIP -->
   @if (vitals(); as v) {
     <div class="system-vitals-strip glass-card mb-8 animate-fade-in">
@@ -1707,9 +1672,6 @@
           <button type="button" class="btn-inspect-sim pulse-glow" (click)="inspectInSimulation(comp)">
             <i class="fa-solid fa-wind mr-1.5"></i>
             <span>View in Aerodynamic Simulation</span>
-          </button>
-          <button type="button" class="btn-dismiss" (click)="closeModal()">
-            <span>Close</span>
           </button>
         </div>
 

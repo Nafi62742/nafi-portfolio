@@ -1,78 +1,28 @@
 <header class="ws-nav-root">
   <div class="ws-nav-container">
-    <!-- LEFT: Module Identity -->
+    <!-- LEFT: Back to the portfolio · Module identity -->
     <div class="ws-left-group">
-      <a routerLink="/workstation/simulation" class="ws-brand-link" title="SYS::WORKSTATION Lab">
-        <i class="fa-solid fa-server text-cyan-400 text-sm"></i>
-        <span class="ws-brand-text font-mono font-bold tracking-wider">SYS::WORKSTATION</span>
+      <a routerLink="/" class="ws-back-link" [attr.aria-label]="labels.return_to_portfolio" [title]="labels.return_to_portfolio">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        <span>{{ labels.breadcrumb_root }}</span>
+      </a>
+      <span class="ws-divider" aria-hidden="true"></span>
+      <a routerLink="/workstation/simulation" class="ws-brand-link">
+        <i class="fa-solid fa-server text-cyan-400 text-sm" aria-hidden="true"></i>
+        <span class="ws-brand-text font-mono font-bold tracking-wider">{{ labels.module_brand }}</span>
       </a>
     </div>
 
-    <!-- RIGHT: Staged Mods, Theme Toggle & Mobile Hamburger -->
+    <!-- RIGHT: Theme toggle -->
     <div class="ws-right-group">
-      <!-- Staged modifications alert pill (if any) -->
-      @if (ws.hasAnyPendingChange()) {
-        <button
-          type="button"
-          class="ws-staged-btn"
-          (click)="applyMods()"
-          title="Apply staged hardware modifications">
-          <i class="fa-solid fa-bolt mr-1 text-[10px] text-amber-400"></i>
-          <span class="font-mono text-[11px] font-bold">APPLY MODS</span>
-        </button>
-      }
-
-      <!-- Theme Toggle -->
       <button
         type="button"
         class="theme-toggle-btn"
         (click)="theme.toggle($event)"
         id="ws-nav-theme-toggle"
-        aria-label="Toggle theme">
-        <i class="fa-solid" [class.fa-sun]="theme.isDark" [class.fa-moon]="!theme.isDark"></i>
-      </button>
-
-      <!-- Mobile Hamburger Button -->
-      <button
-        type="button"
-        class="hamburger-btn lg:hidden"
-        id="ws-nav-hamburger"
-        (click)="toggleMenu()"
-        aria-label="Toggle workstation menu">
-        <span class="hamburger-line"
-          [style.transform]="menuOpen() ? 'translateY(7px) rotate(45deg)' : 'none'">
-        </span>
-        <span class="hamburger-line"
-          [style.opacity]="menuOpen() ? '0' : '1'"
-          [style.transform]="menuOpen() ? 'scaleX(0)' : 'none'">
-        </span>
-        <span class="hamburger-line"
-          [style.transform]="menuOpen() ? 'translateY(-7px) rotate(-45deg)' : 'none'">
-        </span>
+        [attr.aria-label]="labels.theme_toggle">
+        <i class="fa-solid" [class.fa-sun]="theme.isDark" [class.fa-moon]="!theme.isDark" aria-hidden="true"></i>
       </button>
     </div>
-  </div>
-
-  <!-- Mobile Drawer Menu -->
-  <div class="ws-mobile-menu"
-    [class.ws-mobile-closed]="!menuOpen()"
-    [class.ws-mobile-open]="menuOpen()">
-    
-    <!-- Mobile Subpage Tabs -->
-    <ul class="ws-mobile-links-list">
-      @for (tab of tabs; track tab.id; let i = $index) {
-        <li>
-          <a
-            [routerLink]="tab.route"
-            routerLinkActive="active"
-            class="ws-mobile-tab-btn"
-            [style.animation-delay]="i * 60 + 'ms'"
-            (click)="toggleMenu()">
-            <i [class]="'fa-solid ' + tab.icon + ' ' + tab.color + ' w-5 text-center'"></i>
-            <span>{{ tab.label }}</span>
-          </a>
-        </li>
-      }
-    </ul>
   </div>
 </header>

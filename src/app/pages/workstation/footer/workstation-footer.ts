@@ -1,26 +1,23 @@
-import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 
-import { WorkstationService } from '@services/workstation.service';
+import { WORKSTATION_I18N, WorkstationI18n } from '../i18n/workstation.i18n';
+import { TranslateService } from '@services/translate.service';
 
 /**
- * Dedicated footer component for the Workstation module.
- * Provides active desktop node summary and engineering laboratory telemetry copyright.
+ * Dedicated footer for the Workstation module: lab name and sign-off.
+ * The active rig is already shown in the page header, so it is not repeated here.
  */
 @Component({
   selector: 'app-workstation-footer',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './workstation-footer.html',
   styleUrl: './workstation-footer.scss'
 })
 export class WorkstationFooterComponent {
-  /** Current calendar year for copyright notice. */
-  public readonly year: number = new Date().getFullYear();
+  /** i18n translation labels. */
+  public readonly labels: WorkstationI18n = WORKSTATION_I18N;
 
-  /** Workstation telemetry service. */
-  public readonly ws = inject(WorkstationService);
-
-  /** Active rig profile configuration. */
-  public readonly currentRig = this.ws.currentRigProfile;
+  /** Shared portfolio translations (sign-off line). */
+  public readonly t = inject(TranslateService);
 }

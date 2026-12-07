@@ -31,12 +31,16 @@ export interface WorkstationI18n {
   gpu_flow_legend: string;
   exhaust_legend: string;
 
-  /** Staged Actions */
-  apply_layout_btn: string;
-  apply_profile_btn: string;
-  apply_fans_btn: string;
-  apply_mods_btn: string;
+  /** Staged Actions (one global apply/discard bar) */
   staged_tag: string;
+  pending_title: string;
+  pending_desc: string;
+  apply_all_btn: string;
+  discard_btn: string;
+
+  /** Shell navigation */
+  sections_label: string;
+  theme_toggle: string;
 
   /** Hardware Customizer Deck */
   hardware_customizer_title: string;
@@ -97,11 +101,14 @@ export const WORKSTATION_I18N: WorkstationI18n = {
   gpu_flow_legend:            'GPU Upward Flow',
   exhaust_legend:             'Hot Exhaust',
 
-  apply_layout_btn:           'Apply Layout',
-  apply_profile_btn:          'Apply Profile',
-  apply_fans_btn:             'Apply Fan Setup',
-  apply_mods_btn:             'APPLY MODS',
   staged_tag:                 'Staged',
+  pending_title:              'Unapplied Changes Staged',
+  pending_desc:               'Apply to update the live airflow, aerodynamics and thermal readings.',
+  apply_all_btn:              'Apply Changes',
+  discard_btn:                'Discard',
+
+  sections_label:             'Workstation sections',
+  theme_toggle:               'Toggle theme',
 
   hardware_customizer_title:   'Hardware Component Customizer',
   hardware_customizer_subtitle: 'Real-time dynamic impact on airflow CFM, thermals & acoustics',

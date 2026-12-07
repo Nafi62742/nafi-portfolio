@@ -262,7 +262,14 @@ To run fully offline, blank `supabaseUrl` / `supabaseAnonKey`; the site keeps wo
 
 A self-contained interactive "PC build lab" for the author's desktop, unrelated to the main portfolio content.
 
-- **Shell:** `pages/workstation/workstation.ts` — workstation navbar, page header, tab bar, staged-change banner, `<router-outlet>`, workstation footer.
+- **Shell:** `pages/workstation/workstation.ts`, which renders, in order:
+  - the workstation navbar: a "Portfolio" link back to `/`, the module brand and the theme toggle. It has no tabs or apply buttons;
+  - the page header: the "Active Build" rig dropdown (the only rig picker), a spec strip and the four section tabs (the only section navigation, a 2×2 grid on mobile);
+  - one sticky staged-change bar with **Apply Changes / Discard**, the only place staged changes are applied;
+  - `<router-outlet>`;
+  - the workstation footer.
+
+  Subpages stage changes and show "Staged" tags, but have no apply buttons of their own. Don't add second copies of these controls.
 - **State:** `WorkstationService` holds signals for the active rig preset (`darkflash-leo`, `deepcool-matrexx40`, `maxcool-mc5`), selected CPU / cooler / GPU / fan model / RAM, and a **staged vs applied** pattern for airflow layout, fan speed profile and top-fan directions (`stage…()` → `apply…()` / `applyAllPendingChanges()` / `discardPendingChanges()`). Computed signals derive fan RPM, intake/exhaust CFM, net pressure, condition reports and trade-off analysis.
 - **Models:** `models/workstation.models.ts`.
 - **Strings:** `pages/workstation/i18n/workstation.i18n.ts` (`WorkstationI18n`, `WORKSTATION_I18N`), embedded into `EN.workstation`.

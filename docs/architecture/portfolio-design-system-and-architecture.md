@@ -284,6 +284,16 @@ A separate, full-page engineering showcase with its own navbar, footer and i18n 
 
 All state is held in `WorkstationService` signals with a **staged vs applied** pattern, so users can preview changes before committing them.
 
+Every control appears once:
+
+| Control | Where |
+| :--- | :--- |
+| Back to the portfolio | Navbar ("Portfolio" link) |
+| Rig preset | Header "Active Build" dropdown |
+| Section navigation | Header tabs (2×2 grid on mobile; no hamburger drawer) |
+| Apply / discard staged changes | One sticky bar under the navbar (`position: sticky; top: 84px`); subpages only show "Staged" tags |
+| Close the component modal (Specs) | The ✕ button |
+
 ---
 
 ### 5.11 Site Footer

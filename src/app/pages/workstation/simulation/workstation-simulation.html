@@ -72,7 +72,7 @@
                       (click)="stageLayout('standard-mesh')">
                       <span>darkFlash Leo (ATX)</span>
                       @if (stagedLayoutId() === 'standard-mesh' && hasPendingLayoutChange()) {
-                        <span class="pending-tag">Staged</span>
+                        <span class="pending-tag">{{ labels.staged_tag }}</span>
                       }
                     </button>
                     <button
@@ -82,7 +82,7 @@
                       (click)="stageLayout('matrexx-40')">
                       <span>DeepCool MATREXX 40</span>
                       @if (stagedLayoutId() === 'matrexx-40' && hasPendingLayoutChange()) {
-                        <span class="pending-tag">Staged</span>
+                        <span class="pending-tag">{{ labels.staged_tag }}</span>
                       }
                     </button>
                     <button
@@ -92,7 +92,7 @@
                       (click)="stageLayout('maxcool-mc5')">
                       <span>Maxcool Inferno MC5</span>
                       @if (stagedLayoutId() === 'maxcool-mc5' && hasPendingLayoutChange()) {
-                        <span class="pending-tag">Staged</span>
+                        <span class="pending-tag">{{ labels.staged_tag }}</span>
                       }
                     </button>
                     <button
@@ -102,16 +102,9 @@
                       (click)="stageLayout('dual-chamber')">
                       <span>Dual-Chamber</span>
                       @if (stagedLayoutId() === 'dual-chamber' && hasPendingLayoutChange()) {
-                        <span class="pending-tag">Staged</span>
+                        <span class="pending-tag">{{ labels.staged_tag }}</span>
                       }
                     </button>
-
-                    @if (hasPendingLayoutChange()) {
-                      <button type="button" class="apply-action-btn pulse-glow btn-sm" (click)="applyLayoutChange()">
-                        <i class="fa-solid fa-check mr-1"></i>
-                        <span>Apply</span>
-                      </button>
-                    }
                   </div>
                 </div>
 
@@ -129,13 +122,6 @@
                         (click)="stageSpeedProfile(profile.profile)">
                         <i class="fa-solid" [ngClass]="profile.icon"></i>
                         <span>{{ profile.label }}</span>
-                      </button>
-                    }
-
-                    @if (hasPendingSpeedChange()) {
-                      <button type="button" class="apply-action-btn pulse-glow btn-sm" (click)="applySpeedProfileChange()">
-                        <i class="fa-solid fa-check mr-1"></i>
-                        <span>Apply</span>
                       </button>
                     }
                   </div>
@@ -1837,10 +1823,7 @@
                       Top Fan Direction Mounts:
                     </span>
                     @if (hasPendingTopFansChange()) {
-                      <button type="button" class="apply-action-btn pulse-glow btn-sm" (click)="applyTopFansChange()">
-                        <i class="fa-solid fa-check mr-1"></i>
-                        <span>Apply Fan Setup</span>
-                      </button>
+                      <span class="pending-tag">{{ labels.staged_tag }}</span>
                     }
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1953,21 +1936,21 @@
                   class="comp-pill-chip"
                   [class.active]="selectedComponentId() === 'cpu'"
                   (click)="selectComponent('cpu')">
-                  <i class="fa-solid fa-microchip mr-1"></i> CPU AG400
+                  <i class="fa-solid fa-microchip mr-1"></i> CPU
                 </button>
                 <button
                   type="button"
                   class="comp-pill-chip"
                   [class.active]="selectedComponentId() === 'gpu'"
                   (click)="selectComponent('gpu')">
-                  <i class="fa-solid fa-gamepad mr-1"></i> RTX 3060
+                  <i class="fa-solid fa-gamepad mr-1"></i> GPU
                 </button>
                 <button
                   type="button"
                   class="comp-pill-chip"
                   [class.active]="selectedComponentId() === 'ram'"
                   (click)="selectComponent('ram')">
-                  <i class="fa-solid fa-memory mr-1"></i> 32GB RAM
+                  <i class="fa-solid fa-memory mr-1"></i> RAM
                 </button>
                 <button
                   type="button"
@@ -1981,7 +1964,7 @@
                   class="comp-pill-chip"
                   [class.active]="selectedComponentId() === 'psu'"
                   (click)="selectComponent('psu')">
-                  <i class="fa-solid fa-bolt mr-1"></i> 750W PSU
+                  <i class="fa-solid fa-bolt mr-1"></i> PSU
                 </button>
                 <button
                   type="button"
@@ -2129,16 +2112,17 @@
                 </li>
                 <li>
                   <span class="q-label">PSU:</span>
-                  <span class="q-val text-amber-400">750W 80+ Certified</span>
+                  <span class="q-val text-amber-400">{{ currentRig().psuName }}</span>
                 </li>
                 <li>
                   <span class="q-label">RAM:</span>
-                  <span class="q-val">32 GB Dual-Channel DDR4</span>
+                  <span class="q-val">{{ currentRamConfig().name }}</span>
                 </li>
                 <li>
                   <span class="q-label">Case:</span>
-                  <span class="q-val">darkFlash Leo (349 x 190 x 430 mm)</span>
+                  <span class="q-val">{{ currentRig().caseName }} ({{ currentRig().caseDimensions }})</span>
                 </li>
+                @if (appliedLayoutId() === 'standard-mesh') {
                 <li>
                   <span class="q-label">Fan Setup:</span>
                   <span class="q-val">
@@ -2149,6 +2133,7 @@
                   <span class="q-label">PSU Inflow:</span>
                   <span class="q-val text-cyan-400">Front Fan #3 &rarr; Lower Shroud</span>
                 </li>
+                }
               </ul>
             </div>
           </div>

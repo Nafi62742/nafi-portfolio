@@ -681,10 +681,19 @@ export class WorkstationService {
    * Applies all currently pending configuration modifications simultaneously.
    */
   public applyAllPendingChanges(): void {
+    const layoutChanged: boolean = this.stagedLayoutId() !== this.appliedLayoutId();
     this.appliedTopRearFan.set(this.stagedTopRearFan());
     this.appliedTopFrontFan.set(this.stagedTopFrontFan());
     this.appliedSpeedProfile.set(this.stagedSpeedProfile());
     this.appliedLayoutId.set(this.stagedLayoutId());
+
+    // Same as applyLayoutChange(): inspect a fan that exists in the new chassis.
+    if (layoutChanged) {
+      const layout = this.getAirflowLayouts().find((l) => l.id === this.stagedLayoutId());
+      if (layout && layout.fans.length > 0) {
+        this.selectedFan.set(layout.fans[0]);
+      }
+    }
     this.flashNotification('All Staged Configuration Changes Applied Successfully!');
   }
 

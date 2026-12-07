@@ -8,7 +8,6 @@ import {
   CpuOptionConfig,
   FanModelConfig,
   GpuOptionConfig,
-  PcRigPresetId,
   RamOptionConfig,
   SystemVitalsSummary,
   WorkstationComponentSpec
@@ -49,19 +48,11 @@ export class WorkstationSpecsComponent {
     return this.ws.getSystemVitals();
   });
 
-  /** Available PC Rig Presets. */
-  public readonly rigPresets = this.ws.getRigPresets();
-
   /** Currently active rig preset ID. */
   public readonly activeRigId = this.ws.activeRigId;
 
   /** Active rig profile configuration details. */
   public readonly currentRig = this.ws.currentRigProfile;
-
-  /** Switches the active PC rig preset. */
-  public selectRig(rigId: PcRigPresetId): void {
-    this.ws.selectRigPreset(rigId);
-  }
 
   /** Currently selected filter category. */
   public readonly activeFilter = signal<'all' | 'compute' | 'gpu' | 'cooling' | 'power' | 'storage'>('all');

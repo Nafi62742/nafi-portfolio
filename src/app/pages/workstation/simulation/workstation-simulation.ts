@@ -86,6 +86,7 @@ export class WorkstationSimulationComponent {
   public readonly currentGpuConfig = this.ws.currentGpuConfig;
   public readonly currentFanModelConfig = this.ws.currentFanModelConfig;
   public readonly currentRamConfig = this.ws.currentRamConfig;
+  public readonly currentRig = this.ws.currentRigProfile;
   public readonly dynamicCpuFanRpm = this.ws.dynamicCpuFanRpm;
   public readonly dynamicCaseFanRpm = this.ws.dynamicCaseFanRpm;
   public readonly activeCustomizationAnalysis = this.ws.activeCustomizationAnalysis;
@@ -153,26 +154,12 @@ export class WorkstationSimulationComponent {
   }
 
   /**
-   * Applies the staged layout.
-   */
-  public applyLayoutChange(): void {
-    this.ws.applyLayoutChange();
-  }
-
-  /**
    * Stages speed profile.
    *
    * @param profile - Speed profile.
    */
   public stageSpeedProfile(profile: FanSpeedProfile): void {
     this.ws.stageSpeedProfile(profile);
-  }
-
-  /**
-   * Applies the staged speed profile.
-   */
-  public applySpeedProfileChange(): void {
-    this.ws.applySpeedProfileChange();
   }
 
   /**
@@ -192,13 +179,6 @@ export class WorkstationSimulationComponent {
    */
   public stageTopPreset(preset: 'stock' | 'rear-exhaust' | 'hybrid' | 'dual-exhaust' | 'dual-intake'): void {
     this.ws.stageTopPreset(preset);
-  }
-
-  /**
-   * Applies top fan direction modifications.
-   */
-  public applyTopFansChange(): void {
-    this.ws.applyTopFansChange();
   }
 
   /**

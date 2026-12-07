@@ -6,15 +6,6 @@
 
   <div class="workstation-inner">
 
-    <!-- TOP BREADCRUMB BAR -->
-    <div class="top-nav-bar">
-      <div class="breadcrumb-trail">
-        <a routerLink="/workstation/simulation" class="crumb-mid hover:text-cyan-400 transition-colors font-mono">SYS::WORKSTATION</a>
-        <i class="fa-solid fa-chevron-right text-[10px] text-cyan-500/60"></i>
-        <span class="crumb-current font-mono">{{ breadcrumbSubpageLabel() | uppercase }}</span>
-      </div>
-    </div>
-
     <!-- PAGE HEADER CARD (CLEAN CAD WORKSTATION CONSOLE) -->
     <div class="page-header-card tech-card">
       <div class="header-top-accent"></div>
@@ -24,7 +15,7 @@
         <div class="rig-select-group">
           <label for="page-rig-select" class="rig-select-label">
             <i class="fa-solid fa-server text-cyan-400 mr-1.5"></i>
-            <span>Active Build:</span>
+            <span>{{ labels.active_build_label }}</span>
           </label>
           <div class="select-wrapper">
             <select
@@ -40,13 +31,6 @@
             </select>
             <i class="fa-solid fa-chevron-down select-caret"></i>
           </div>
-        </div>
-        <div class="rig-meta-pill">
-          <span>{{ currentRig().caseName }}</span>
-          <span class="sep">•</span>
-          <span>{{ currentRig().psuName }}</span>
-          <span class="sep">•</span>
-          <span class="text-emerald-400 font-semibold">Active Profile</span>
         </div>
       </div>
 
@@ -64,7 +48,7 @@
       <p class="page-subtitle">{{ labels.subtitle }}</p>
 
       <!-- SUBPAGE NAVIGATION TABS -->
-      <nav class="tabs-nav-bar tech-nav-bar" aria-label="Workstation sections">
+      <nav class="tabs-nav-bar tech-nav-bar" [attr.aria-label]="labels.sections_label">
         <a
           routerLink="simulation"
           routerLinkActive="active"
@@ -106,24 +90,22 @@
 
     <!-- GLOBAL PENDING CONFIGURATION BAR (When unapplied changes are staged) -->
     @if (ws.hasAnyPendingChange()) {
-      <div class="pending-banner animate-fade-in">
+      <div class="pending-banner animate-fade-in" role="status">
         <div class="pending-info">
           <i class="fa-solid fa-triangle-exclamation text-amber-400 text-lg"></i>
           <div>
-            <div class="text-xs font-bold text-amber-300 uppercase tracking-wider">Unapplied Modifications Staged</div>
-            <div class="text-xs text-text-secondary">
-              Modifications have been staged. Apply changes to update live simulation vectors, aerodynamics, and thermal conditions.
-            </div>
+            <div class="text-xs font-bold text-amber-300 uppercase tracking-wider">{{ labels.pending_title }}</div>
+            <div class="text-xs text-text-secondary">{{ labels.pending_desc }}</div>
           </div>
         </div>
         <div class="pending-actions">
           <button type="button" class="apply-action-btn pulse-glow" (click)="applyAllPendingChanges()">
             <i class="fa-solid fa-check mr-1.5"></i>
-            <span>Apply All Changes</span>
+            <span>{{ labels.apply_all_btn }}</span>
           </button>
           <button type="button" class="discard-btn" (click)="discardPendingChanges()">
             <i class="fa-solid fa-xmark mr-1"></i>
-            <span>Discard</span>
+            <span>{{ labels.discard_btn }}</span>
           </button>
         </div>
       </div>
