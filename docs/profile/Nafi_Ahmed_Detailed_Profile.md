@@ -98,13 +98,13 @@ _Software Development Intern_ | **June 2023 – July 2023**
 - **Role & Implementation:** Built local discovery features and simple business advertising profiles using a mobile frontend.
 - **Technologies:** Flutter, Dart, Firebase.
 
-### 6. **Flour to Pastry Web Application**
+### 7. **Flour to Pastry Web Application**
 
 - **Description:** A web application and online store built for a real-life bakery shop.
 - **Role & Implementation:** Developed responsive storefront pages and basic shopping cart capabilities.
 - **Technologies:** HTML, CSS, PHP, MySQL.
 
-### 7. **Get Fund Web Application**
+### 8. **Get Fund Web Application**
 
 - **Description:** A crowdfunding and presentation platform for entrepreneurs to pitch business plans and attract investment.
 - **Role & Implementation:** Designed and integrated dashboard elements to showcase pitches and funding targets.
@@ -140,7 +140,7 @@ _B.Sc. in Computer Science and Engineering_ | **2018 – 2023**
 
 _Higher Secondary Certificate (HSC), Science_ | **2017 – 2018**
 
-- **Academic Performance:** GPA: **4.88 / 5.00**
+- **Academic Performance:** GPA: **4.83 / 5.00**
 
 ### 🎓 **Monipur High School and College, Dhaka**
 
