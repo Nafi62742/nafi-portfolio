@@ -292,6 +292,7 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 | Task | Edit |
 |------|------|
 | Projects, experience, publications, education, leadership, skills, RunMate data | `src/app/services/portfolio.service.ts` |
+| Paper figures | Put images in `src/assets/images/publications/<paper>/`, then add `figures` (src, alt, caption, width, height), `figureCredit` and `figureLicense` to the paper in `getPublications()`. Only use figures whose licence allows reuse (the two journal papers are CC BY-NC 4.0; IEEE figures need the author-reuse citation) |
 | Project screenshots | Add images to `src/assets/images/projects/<key>/`, then `npm run sync:assets` (also runs automatically before dev/start/build). New folder names may need an alias in `ALIASES` inside `scripts/sync-project-assets.js` |
 | UI labels / copy | `src/app/i18n/en.ts` (update `TranslationSchema` first when adding keys). All visible UI text and `aria-label`/`title` attributes go through `t.t()`. There is one section per home section, plus `common` (shared slider and lightbox labels), `project_details` and `publication_details`. Brand names (GitHub, LinkedIn, Google Play…) may stay literal. Portfolio content (projects, roles, papers) lives in `portfolio.service.ts` and is not translated |
 | Workstation strings | `src/app/pages/workstation/i18n/workstation.i18n.ts` |

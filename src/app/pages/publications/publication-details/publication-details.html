@@ -45,7 +45,7 @@
                 [class.is-copied]="bibtexCopied()"
                 (click)="copyBibtex(p)">
                 <i class="fa-solid" [ngClass]="bibtexCopied() ? 'fa-check' : 'fa-quote-right'"></i>
-                <span>{{ bibtexCopied() ? 'BibTeX Copied' : 'Copy BibTeX' }}</span>
+                <span>{{ bibtexCopied() ? t.t('publication_details.bibtex_copied') : t.t('publication_details.copy_bibtex') }}</span>
               </button>
             }
 
@@ -78,10 +78,57 @@
           @if (p.longDescription) {
             <section class="editorial-block">
               <h2 class="section-eyebrow">
-                <span class="eyebrow-idx">02</span>
+                <span class="eyebrow-idx">{{ sectionNumber(p, 'overview') }}</span>
                 <span>{{ t.t('publication_details.overview') }}</span>
               </h2>
               <p class="overview-desc">{{ p.longDescription }}</p>
+            </section>
+          }
+
+          @if (p.figures && p.figures.length) {
+            <section class="editorial-block">
+              <h2 class="section-eyebrow">
+                <span class="eyebrow-idx">{{ sectionNumber(p, 'figures') }}</span>
+                <span>{{ t.t('publication_details.figures') }}</span>
+              </h2>
+
+              <div class="figures-grid">
+                @for (fig of p.figures; track fig.src; let i = $index) {
+                  <figure class="paper-figure">
+                    <button
+                      #figTrigger
+                      type="button"
+                      class="figure-frame"
+                      [class.is-tall]="fig.height > fig.width"
+                      (click)="openFigure(i, figTrigger)"
+                      [attr.aria-label]="t.t('publication_details.figure_enlarge') + ' ' + (i + 1)">
+                      <img
+                        [src]="fig.src"
+                        [alt]="fig.alt"
+                        [attr.width]="fig.width"
+                        [attr.height]="fig.height"
+                        loading="lazy"
+                        decoding="async" />
+                      <span class="figure-zoom" aria-hidden="true">
+                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                      </span>
+                    </button>
+                    <figcaption>
+                      <span class="figure-num">{{ t.t('publication_details.figure_label') }} {{ i + 1 }}</span>
+                      {{ fig.caption }}
+                    </figcaption>
+                  </figure>
+                }
+              </div>
+
+              @if (p.figureCredit) {
+                <p class="figures-credit">
+                  {{ t.t('publication_details.figures_credit') }} {{ p.figureCredit }}
+                  @if (p.figureLicense) {
+                    · <a [href]="p.figureLicense.url" target="_blank" rel="noopener noreferrer license">{{ p.figureLicense.label }}</a>
+                  }
+                </p>
+              }
             </section>
           }
 
@@ -89,7 +136,7 @@
             <section class="editorial-block">
               <div class="citation-header">
                 <h2 class="section-eyebrow mb-0">
-                  <span class="eyebrow-idx">{{ p.longDescription ? '03' : '02' }}</span>
+                  <span class="eyebrow-idx">{{ sectionNumber(p, 'bibtex') }}</span>
                   <span>{{ t.t('publication_details.bibtex') }}</span>
                 </h2>
                 <button
@@ -98,7 +145,7 @@
                   [class.is-copied]="bibtexCopied()"
                   (click)="copyBibtex(p)">
                   <i class="fa-solid" [ngClass]="bibtexCopied() ? 'fa-check' : 'fa-copy'"></i>
-                  <span>{{ bibtexCopied() ? 'Copied' : 'Copy' }}</span>
+                  <span>{{ bibtexCopied() ? t.t('publication_details.copied') : t.t('publication_details.copy') }}</span>
                 </button>
               </div>
               <pre class="bibtex-code"><code>{{ p.bibtex }}</code></pre>
@@ -154,5 +201,46 @@
         </aside>
       </div>
     </div>
+
+    @if (activeFigure() !== null && p.figures) {
+      @if (p.figures[activeFigure()!]; as fig) {
+        <div
+          class="figure-viewer"
+          role="dialog"
+          aria-modal="true"
+          [attr.aria-label]="t.t('publication_details.figure_viewer')"
+          tabindex="-1"
+          (click)="onFigureBackdrop($event)"
+          (keydown.escape)="closeFigure()">
+          <button
+            #figureCloseBtn
+            type="button"
+            class="viewer-close"
+            (click)="closeFigure()"
+            [attr.aria-label]="t.t('publication_details.figure_close')">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+          <figure class="viewer-figure">
+            <div class="viewer-image">
+              <img [src]="fig.src" [alt]="fig.alt" [attr.width]="fig.width" [attr.height]="fig.height" />
+            </div>
+            <figcaption>
+              <span class="figure-num">{{ t.t('publication_details.figure_label') }} {{ activeFigure()! + 1 }} / {{ p.figures.length }}</span>
+              {{ fig.caption }}
+            </figcaption>
+          </figure>
+
+          @if (p.figures.length > 1) {
+            <button type="button" class="viewer-nav viewer-prev" (click)="stepFigure(-1)" [attr.aria-label]="t.t('publication_details.figure_prev')">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="viewer-nav viewer-next" (click)="stepFigure(1)" [attr.aria-label]="t.t('publication_details.figure_next')">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          }
+        </div>
+      }
+    }
   </div>
 }

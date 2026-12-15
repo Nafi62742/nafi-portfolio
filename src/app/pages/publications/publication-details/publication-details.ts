@@ -1,16 +1,19 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { Publication } from '@models/portfolio.models';
+import { Publication, PublicationFigure } from '@models/portfolio.models';
 import { PortfolioService } from '@services/portfolio.service';
 import { SupabaseService } from '@services/supabase.service';
 import { TranslateService } from '@services/translate.service';
 import { AppRoutes } from '@utils/constants';
 
+/** Content blocks in the left column, numbered in reading order. */
+type DetailSection = 'overview' | 'figures' | 'bibtex';
+
 /**
  * Publication detail page component. Loads a publication by slug from route params
- * and displays its full abstract, BibTeX citation, keywords, and external links.
+ * and displays its full abstract, figures, BibTeX citation, keywords, and external links.
  */
 @Component({
   selector: 'app-publication-details',
@@ -19,12 +22,20 @@ import { AppRoutes } from '@utils/constants';
   templateUrl: './publication-details.html',
   styleUrl: './publication-details.scss'
 })
-export class PublicationDetailsComponent implements OnInit {
+export class PublicationDetailsComponent implements OnInit, OnDestroy {
   /** Signal holding the currently loaded publication, or null if not yet loaded. */
   public readonly publication = signal<Publication | null>(null);
 
   /** True briefly after the BibTeX citation has been copied to clipboard. */
   public readonly bibtexCopied = signal<boolean>(false);
+
+  /** Index of the figure open in the viewer, or null when the viewer is closed. */
+  public readonly activeFigure = signal<number | null>(null);
+
+  @ViewChild('figureCloseBtn') private figureCloseBtn?: ElementRef<HTMLButtonElement>;
+
+  /** Element that opened the viewer, so focus can return to it on close. */
+  private figureTrigger: HTMLElement | null = null;
 
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -44,6 +55,7 @@ export class PublicationDetailsComponent implements OnInit {
         if (found) {
           this.publication.set(found);
           this.bibtexCopied.set(false);
+          this.closeFigure(false);
           this.supabase.trackEvent('paper_view', found.title);
           window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
         } else {
@@ -51,6 +63,106 @@ export class PublicationDetailsComponent implements OnInit {
         }
       }
     });
+  }
+
+  /** Releases the scroll lock if the page is left with the viewer open. */
+  public ngOnDestroy(): void {
+    document.body.style.overflow = '';
+  }
+
+  /**
+   * Keyboard support for the figure viewer: Escape closes, arrows step through figures.
+   *
+   * @param event - The keyboard event
+   */
+  @HostListener('window:keydown', ['$event'])
+  public onKeydown(event: KeyboardEvent): void {
+    if (this.activeFigure() === null) {
+      return;
+    }
+    if (event.key === 'Escape') {
+      this.closeFigure();
+    } else if (event.key === 'ArrowRight') {
+      this.stepFigure(1);
+    } else if (event.key === 'ArrowLeft') {
+      this.stepFigure(-1);
+    }
+  }
+
+  /**
+   * Returns the two-digit number of a left-column section, skipping sections the paper lacks.
+   *
+   * @param p - The publication being shown
+   * @param section - The section to number
+   * @returns The section number, e.g. '03'
+   */
+  public sectionNumber(p: Publication, section: DetailSection): string {
+    const present: Array<DetailSection> = [];
+    if (p.longDescription) {
+      present.push('overview');
+    }
+    if (p.figures?.length) {
+      present.push('figures');
+    }
+    if (p.bibtex) {
+      present.push('bibtex');
+    }
+    return String(present.indexOf(section) + 2).padStart(2, '0');
+  }
+
+  /**
+   * Opens the figure viewer at the given figure.
+   *
+   * @param index - Index of the figure to show
+   * @param trigger - The element that was activated, for focus return
+   */
+  public openFigure(index: number, trigger: HTMLElement): void {
+    this.figureTrigger = trigger;
+    this.activeFigure.set(index);
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => this.figureCloseBtn?.nativeElement.focus());
+  }
+
+  /**
+   * Closes the figure viewer.
+   *
+   * @param restoreFocus - Whether to move focus back to the figure that opened it
+   */
+  public closeFigure(restoreFocus: boolean = true): void {
+    if (this.activeFigure() === null) {
+      return;
+    }
+    this.activeFigure.set(null);
+    document.body.style.overflow = '';
+    if (restoreFocus) {
+      this.figureTrigger?.focus();
+    }
+    this.figureTrigger = null;
+  }
+
+  /**
+   * Moves the viewer to the previous or next figure, wrapping around.
+   *
+   * @param direction - -1 for previous, 1 for next
+   */
+  public stepFigure(direction: number): void {
+    const figures: Array<PublicationFigure> = this.publication()?.figures ?? [];
+    const current: number | null = this.activeFigure();
+    if (current === null || figures.length < 2) {
+      return;
+    }
+    this.activeFigure.set((current + direction + figures.length) % figures.length);
+  }
+
+  /**
+   * Closes the viewer when the dark backdrop itself (not its content) is clicked.
+   *
+   * @param event - The click event
+   */
+  public onFigureBackdrop(event: MouseEvent): void {
+    if (event.target === event.currentTarget) {
+      this.closeFigure();
+    }
   }
 
   /**

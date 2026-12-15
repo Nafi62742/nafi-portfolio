@@ -406,7 +406,39 @@ export class PortfolioService {
         longDescription: 'This research addresses the challenge of automated nutritional analysis for traditional Bengali cuisine — a domain largely overlooked by existing food recognition datasets. The study applies machine learning techniques including object detection and image segmentation to classify traditional Bengali dishes from image inputs. Once classified, the system estimates caloric content using dietary reference data. The work evaluates multiple classification architectures and compares their performance on a custom Bengali food dataset. The resulting pipeline demonstrates strong potential for integration into mobile dietary tracking applications, supporting health-conscious users in culturally specific food environments. This contributes a reproducible, scalable framework for food classification in under-represented culinary traditions.',
         keywords:        ['Machine Learning', 'Bengali Cuisine Classification', 'Content Measurement', 'Object Detection', 'Image Segmentation', 'Dietary Assessment', 'Traditional Bengali Dishes'],
         link:            'https://doi.org/10.59738/jstr.v6i1.24(103-113).xatj1460',
-        bibtex:          '@article{biswas2024bengali,\n  author  = {Biswas, Swapneel and Ahmed, Nafi and Siam, Shykul Islam},\n  title   = {Traditional Bengali Food Classification and Calorie Measurement Using Machine Learning},\n  journal = {Journal of Scientific and Technological Research (JSTR)},\n  volume  = {6},\n  number  = {1},\n  pages   = {103--113},\n  year    = {2024},\n  doi     = {10.59738/jstr.v6i1.24(103-113).xatj1460}\n}'
+        bibtex:          '@article{biswas2024bengali,\n  author  = {Biswas, Swapneel and Ahmed, Nafi and Siam, Shykul Islam},\n  title   = {Traditional Bengali Food Classification and Calorie Measurement Using Machine Learning},\n  journal = {Journal of Scientific and Technological Research (JSTR)},\n  volume  = {6},\n  number  = {1},\n  pages   = {103--113},\n  year    = {2024},\n  doi     = {10.59738/jstr.v6i1.24(103-113).xatj1460}\n}',
+        figures: [
+          {
+            src:     'assets/images/publications/bengali-food/detection-example.jpg',
+            alt:     'A plate of rice and two vegetable dishes with coloured detection boxes labelled rice 0.90, veg 0.84 and veg 0.66',
+            caption: 'Detection and segmentation on a real plate: rice (0.90) and two vegetable dishes (0.84 and 0.66).',
+            width:   640,
+            height:  640
+          },
+          {
+            src:     'assets/images/publications/bengali-food/pipeline.png',
+            alt:     'Flowchart: image preprocessing, YOLOv7 and YOLOv8 training and segmentation, then area, volume, mass and calorie calculation',
+            caption: 'Method: preprocessing, YOLOv7 / YOLOv8 training and segmentation, then area → volume → mass → calories.',
+            width:   925,
+            height:  712
+          },
+          {
+            src:     'assets/images/publications/bengali-food/precision-recall.png',
+            alt:     'Precision-recall curves for biryani, fish, meat, rice and vegetables, with an overall mAP at 0.5 of 0.656',
+            caption: 'Precision-recall per class. Overall mAP@0.5 is 0.656; rice is detected best (0.923).',
+            width:   773,
+            height:  516
+          },
+          {
+            src:     'assets/images/publications/bengali-food/confusion-matrix.png',
+            alt:     'Confusion matrix of predicted against true classes for biryani, fish, meat, rice, vegetables and background',
+            caption: 'Confusion matrix across the five food classes and background.',
+            width:   1131,
+            height:  633
+          }
+        ],
+        figureCredit:    'Biswas, Ahmed & Siam (2024), JSTR 6(1)',
+        figureLicense:   { label: 'CC BY-NC 4.0', url: 'https://creativecommons.org/licenses/by-nc/4.0/' }
       },
       {
         title:           'A Deep Learning Approach to Analyze the Relationship Between Gender, Height, Weight, and Basal Metabolic Rate from Face Images',
@@ -432,7 +464,32 @@ export class PortfolioService {
         longDescription: 'Water scarcity and climate change are two of the biggest worldwide concerns. Drought is a complicated and often underappreciated phenomenon affecting many facets of human existence. Early drought forecasts are therefore essential for water resource management and strategic planning. This work presents a unique hybrid model combining the Autoregressive Moving Average (ARMA), Holt-Winters Exponential Smoothing, Autoregressive Integrated Moving Average (ARIMA), and Random Forest Regressor. A thorough analysis is performed on daily precipitation data from the Dhaka Division, Bangladesh, spanning January 1981 to March 2025. In contrast to other research that examines only standalone machine learning or conventional statistical models, this study combines both approaches and provides a comparative performance analysis of hybrid models for drought prediction using the Standardized Precipitation Index (SPI). The hybrid Holt-Winters with LSTM model outperforms all other hybrid approaches, with significant improvements in Mean Absolute Error (MAE) and Root Mean Squared Error (RMSE) for SPI daily predictions — underscoring the model\'s superior accuracy for forecasting drought in Bangladesh\'s Dhaka Division.',
         keywords:        ['Drought Forecasting', 'ARIMA', 'Holt-Winters', 'Random Forest', 'LSTM', 'SPI', 'Climate Change', 'Bangladesh', 'Hydrology', 'Precipitation'],
         link:            'https://doi.org/10.30564/re.v7i5.10103',
-        bibtex:          '@article{mridul2025drought,\n  author  = {Mridul, Aunik Hasan and Bose, Tanumoy and Biswas, Swapneel and Ahmed, Nafi and Kabir, S. M. Hasan and Tonney, Nebadeta Nath and Saha, Pooja},\n  title   = {Drought Forecast Using Traditional and Custom Models for Dhaka, Bangladesh},\n  journal = {Research in Ecology},\n  volume  = {7},\n  number  = {5},\n  year    = {2025},\n  month   = {Dec},\n  doi     = {10.30564/re.v7i5.10103}\n}'
+        bibtex:          '@article{mridul2025drought,\n  author  = {Mridul, Aunik Hasan and Bose, Tanumoy and Biswas, Swapneel and Ahmed, Nafi and Kabir, S. M. Hasan and Tonney, Nebadeta Nath and Saha, Pooja},\n  title   = {Drought Forecast Using Traditional and Custom Models for Dhaka, Bangladesh},\n  journal = {Research in Ecology},\n  volume  = {7},\n  number  = {5},\n  year    = {2025},\n  month   = {Dec},\n  doi     = {10.30564/re.v7i5.10103}\n}',
+        figures: [
+          {
+            src:     'assets/images/publications/drought/pipeline.png',
+            alt:     'Workflow: data collection from NASA, data cleaning, SPI calculation, datetime conversion, train-test split, model training, model evaluation and drought forecasting',
+            caption: 'Workflow: NASA precipitation data, cleaning, SPI calculation, train/test split, model training, evaluation and forecasting.',
+            width:   292,
+            height:  959
+          },
+          {
+            src:     'assets/images/publications/drought/model-scores.png',
+            alt:     'Bar chart of MSE and RMSE for ten models; Holt-Winters with LSTM is lowest at 0.88 and 0.93, Random Forest highest at 2.37 and 1.54',
+            caption: 'MSE and RMSE for all ten models. The Holt-Winters + LSTM hybrid has the lowest error (MSE 0.88, RMSE 0.93).',
+            width:   867,
+            height:  462
+          },
+          {
+            src:     'assets/images/publications/drought/forecast-vs-actual.png',
+            alt:     'Line chart of forecasted against actual monthly SPI from November 2024 to March 2025',
+            caption: 'Forecast vs actual monthly SPI, November 2024 to March 2025.',
+            width:   1608,
+            height:  701
+          }
+        ],
+        figureCredit:    'Mridul, Bose, Biswas, Ahmed et al. (2025), Research in Ecology 7(5)',
+        figureLicense:   { label: 'CC BY-NC 4.0', url: 'https://creativecommons.org/licenses/by-nc/4.0/' }
       }
     ];
   }

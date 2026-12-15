@@ -315,12 +315,27 @@ Tech: C++
 - **Currently working:** ticked
 
 ```
-My portfolio site, built with Angular 17 standalone components and signals.
+My portfolio site, designed and built from scratch in Angular 17 with standalone components and signals.
 
-• Interactive 3D tech sphere and starfield drawn with plain 2D canvas (no WebGL), tuned for smooth performance on phones
-• Light and dark themes with an animated theme switch
-• Project and publication detail pages, a contact form backed by Supabase and Web3Forms, and screen-reader labels throughout
-• A "Workstation Lab" that simulates the airflow and thermals of my PC builds
+What's on it
+• 16 projects with detail pages, screenshots and live store links: client work at XORGeek plus personal builds
+• 3 peer-reviewed ML papers with abstracts, figures and one-click BibTeX citations
+• A RunMate Club showcase with a phone mockup, autoplay feature slides and a fullscreen gallery
+• A Workstation Lab that simulates airflow, case pressure and thermals for my PC builds, with stage-and-apply controls
+
+How it's built
+• Interactive 3D tech sphere and starfield drawn on plain 2D canvas, with no WebGL library. Geometry is precomputed and sprites are cached, and the animation pauses offscreen or when reduced motion is on, so it stays smooth on phones
+• Light and dark themes with an animated circular theme switch
+• All interface text in one typed translation file, ready for more languages
+• Contact form that saves to Supabase and emails through Web3Forms in parallel
+• Mobile-first layouts, screen-reader labels, strict TypeScript and linting on every change
+• Deployed on Vercel
 
 Tech: Angular, TypeScript, SCSS, Tailwind CSS, Canvas 2D, Supabase, Vercel
+```
+
+**Featured card version** (short):
+
+```
+16 projects, from apps live on Google Play and the App Store to AWS serverless systems for Japanese clients, plus 3 peer-reviewed ML papers. Built in Angular with an interactive 3D sphere and a PC-build simulation lab.
 ```
