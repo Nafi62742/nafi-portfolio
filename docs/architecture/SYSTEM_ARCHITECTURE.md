@@ -214,7 +214,7 @@ WorkstationService (signals) ──► /workstation/* pages only
 
 ### PortfolioService
 Returns hard-coded arrays — this is the **source of truth for what is rendered**:
-`getSkillCategories()`, `getExperiences()`, `getProjects()` (16 projects, `office` | `personal`), `getProjectBySlug()`, `getPublications()`, `getPublicationBySlug()`, `getEducation()`, `getLeadership()`, `getRunMateData()`.
+`getSkillCategories()`, `getExperiences()`, `getProjects()` (17 projects, `office` | `personal`; an optional `logo` image replaces the FontAwesome `icon` on the card and detail header), `getProjectBySlug()`, `getPublications()`, `getPublicationBySlug()`, `getEducation()`, `getLeadership()`, `getRunMateData()`.
 
 Project screenshots are resolved with `getProjectScreenshots(key)` from the generated asset map, so dropping images into `src/assets/images/projects/<key>/` is enough (after the asset sync runs).
 
@@ -292,12 +292,14 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 | Task | Edit |
 |------|------|
 | Projects, experience, publications, education, leadership, skills, RunMate data | `src/app/services/portfolio.service.ts` |
+| Paper figures | Put images in `src/assets/images/publications/<paper>/`, then add `figures` (src, alt, caption, width, height), `figureCredit` and `figureLicense` to the paper in `getPublications()`. Only use figures whose licence allows reuse (the two journal papers are CC BY-NC 4.0; IEEE figures need the author-reuse citation) |
+| Project logo | Put a small square image (about 192 px) in `src/assets/images/project-logos/` and set `logo` on the project. Keep it out of `projects/<key>/`, or the asset sync will treat it as a screenshot |
 | Project screenshots | Add images to `src/assets/images/projects/<key>/`, then `npm run sync:assets` (also runs automatically before dev/start/build). New folder names may need an alias in `ALIASES` inside `scripts/sync-project-assets.js` |
 | UI labels / copy | `src/app/i18n/en.ts` (update `TranslationSchema` first when adding keys). All visible UI text and `aria-label`/`title` attributes go through `t.t()`. There is one section per home section, plus `common` (shared slider and lightbox labels), `project_details` and `publication_details`. Brand names (GitHub, LinkedIn, Google Play…) may stay literal. Portfolio content (projects, roles, papers) lives in `portfolio.service.ts` and is not translated |
 | Workstation strings | `src/app/pages/workstation/i18n/workstation.i18n.ts` |
 | Contact details / socials | `src/app/pages/contact/contact.ts` |
 | Hero pillars, CTAs, socials | `src/app/pages/hero/hero.ts` (copy lives under `hero.*` in `en.ts`). Keep hero and About content non-overlapping: role/location/availability/stats/skills belong to About only |
-| Résumé PDFs | Linked file: `src/assets/PDF/Nafi_Ahmed_Resume.pdf`; other variants in `src/assets/docs/` (`npm run compile:resume` writes there) |
+| Résumé PDFs | The download file is `src/assets/PDF/Nafi_Ahmed_Resume.pdf`: the one-page compact résumé from `latex/compact/Nafi_Ahmed_Latex.tex`, linked from the navbar, hero and footer. `npm run compile:resume` writes it there (and the 5y variant to `src/assets/docs/`). Other PDFs in `assets/PDF/` and `assets/docs/` are not linked |
 | SEO | `src/index.html` (meta + JSON-LD), `src/sitemap.xml`, `src/robots.txt` |
 | Link preview image (LinkedIn, WhatsApp, X) | `src/assets/images/og-cover.png`, 1200 × 630. It is referenced by `og:image`, `twitter:image` and the JSON-LD `image` in `src/index.html`. If you replace it, keep the size, then re-scrape the URL in LinkedIn Post Inspector |
 | Theme colours | `src/styles.scss` (CSS vars), `src/styles/_variables.scss` (SCSS tokens), `tailwind.config.js` |
@@ -327,7 +329,7 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 | `g:page` | `scripts/generate-page.js` | Scaffold a page under `src/app/pages/` |
 | `g:shared-component` | `scripts/generate-shared-component.js` | Scaffold under `src/app/shared-components/` |
 | `g:service` | `scripts/generate-service.js` | Scaffold `src/app/services/<name>.service.ts` |
-| `compile:resume` | `scripts/compile-resumes.js` | Compile `latex/*.tex` to PDFs in `src/assets/docs/` (local `xelatex` if available, otherwise online LaTeX services) |
+| `compile:resume` | `scripts/compile-resumes.js` | Compile `latex/compact/Nafi_Ahmed_Latex.tex` and `_5y.tex` to PDFs in `src/assets/docs/` (local `xelatex` if available, otherwise online LaTeX services). See `latex/README.md` for what each résumé version is for |
 | `md:pdf` | `scripts/md-to-pdf.js` | Markdown → styled PDF via headless Chrome/Edge (`npm run md:pdf -- path/to/file.md`) |
 | `md:doc` | `scripts/generate-biodata-docx.js` | Build `bio/biodata.docx` with the `docx` library |
 
@@ -346,7 +348,6 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 - **Supabase document is fetched but unused.** `PortfolioService.remoteDocument` is set by `hydrateFromSupabase()`, but no getter reads it — the page always renders the hard-coded data. In addition, `seed.sql` uses keys `skillCategories` / `experiences` / `profile`, while `RemotePortfolioDocument` expects `skills` / `experience`. Align the keys before wiring the getters to the remote document.
 - **Orphaned components:** `pages/skills/` and `shared-components/live-telemetry/` are not mounted anywhere. Either re-mount or delete them.
 - **Navigation lists drift:** navbar, `ScrollService.sections` and the scroll rail each keep their own section list (e.g. `runmate` and `education` are not in `ScrollService.sections`, so the navbar never highlights them).
-- **Two résumé locations:** the navbar and hero "Download CV" link to `src/assets/PDF/Nafi_Ahmed_Resume.pdf`, while `compile:resume` writes to `src/assets/docs/` (`Nafi_Ahmed_Resume.pdf`, `Nafi_Ahmed_Resume_5y.pdf`). Regenerating the résumé does not update the linked file unless it is copied to `assets/PDF/`.
 - **Hard-coded keys:** the Web3Forms access key and the Supabase publishable key are committed in source. Both are public-by-design, but rotate them if abuse appears.
 - **No unit tests** exist yet even though `npm test` is wired to `ng test`.
 - **`docs/googlec54f809aee227ae7.html`** is a stray copy of the Search Console token; only `src/googlec54f809aee227ae7.html` is served.

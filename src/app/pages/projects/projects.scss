@@ -212,6 +212,20 @@
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
   transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* App logo replaces the tinted icon tile. */
+  &.has-logo {
+    overflow: hidden;
+    background: none;
+    border-color: transparent;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
 }
 
 .pcard-origin {

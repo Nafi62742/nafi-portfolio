@@ -30,6 +30,8 @@ export interface Project {
   highlights:       string;
   tech:             string[];
   icon:             string;
+  /** Optional app logo image; shown instead of `icon` in the card and detail header. */
+  logo?:            string;
   color:            string;
   category:         'office' | 'personal';
   type:             string;
@@ -50,6 +52,21 @@ export interface Project {
   teamMembers?:     string[];
 }
 
+/** A figure reproduced from a paper, shown on the publication detail page. */
+export interface PublicationFigure {
+  src:     string;
+  alt:     string;
+  caption: string;
+  width:   number;
+  height:  number;
+}
+
+/** Licence under which a paper's figures are reused. */
+export interface FigureLicense {
+  label: string;
+  url:   string;
+}
+
 export interface Publication {
   title:           string;
   venue:           string;
@@ -63,6 +80,9 @@ export interface Publication {
   doi?:            string;
   link?:           string;
   bibtex?:         string;
+  figures?:        Array<PublicationFigure>;
+  figureCredit?:   string;
+  figureLicense?:  FigureLicense;
 }
 
 export interface Education {

@@ -25,7 +25,8 @@ const ALIASES = {
   nearestlocation: ['nearestlocation', 'nearestareafinder', 'nearestarea'],
   runmate: ['runmate', 'runmateclub'],
   remindly: ['remindly', 'reminderapp', 'reminder'],
-  melo: ['melo', 'melobd']
+  melo: ['melo', 'melobd'],
+  accountbook: ['accountbook']
 };
 
 /**
@@ -63,7 +64,7 @@ function syncProjectAssets() {
   const knownFolders = [
     'flourtopastry', 'getfund', 'gramstain', 'izumi', 'keiai',
     'koyama', 'nearestlocation', 'pabokothay', 'petapp',
-    'recklessseas', 'schoolmanagementsystem', 'voicerecord', 'ginsen', 'remindly', 'melo'
+    'recklessseas', 'schoolmanagementsystem', 'voicerecord', 'ginsen', 'remindly', 'melo', 'accountbook'
   ];
   for (const f of knownFolders) {
     const p = path.join(PROJECTS_ASSETS_DIR, f);

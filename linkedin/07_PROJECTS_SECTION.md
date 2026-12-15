@@ -1,6 +1,6 @@
 # LinkedIn Projects Section: Copy-Paste Entries
 
-All 16 portfolio projects, plus the portfolio site itself. Facts come from `src/app/services/portfolio.service.ts`.
+All 17 portfolio projects, plus the portfolio site itself. Facts come from `src/app/services/portfolio.service.ts`.
 
 **How to add one:** Profile → **Add profile section** → **Recommended** → **Add projects**. After the first one, use the **+** on the Projects section.
 
@@ -141,13 +141,32 @@ Form management system for a Japanese organization. Admins design their own form
 Tech: HTML5, Python, AWS DynamoDB
 ```
 
+### 8. Account Book (internship)
+
+- **Name:** `Account Book – Personal Finance App`
+- **Associated with:** Software Development Intern, XORGeek
+- **Skills:** Flutter · Dart · Firebase · Cloud Firestore · Mobile Application Development
+- **Media:** `https://github.com/Nafi62742/account_book` · banner in `account_book/.github/social-preview.png`
+
+```
+My first project as an intern at XORGeek, and the first app I designed end to end: a personal finance tracker in Flutter.
+
+• Email and password sign-up and sign-in with Firebase Authentication
+• Log income, spending and assets by category, amount and date
+• Home screen with the running balance, plus a pie chart of spending by category
+• User profiles stored in Cloud Firestore
+• English and Japanese interface that follows the device language
+
+Tech: Flutter, Dart, Firebase Auth, Cloud Firestore, GetX, Provider
+```
+
 ---
 
 ## Personal and academic projects
 
 If any of these were AUST course projects, set **Associated with** to your AUST education entry. If any were built at XORGeek, use the XORGeek role instead.
 
-### 8. MELO
+### 9. MELO
 
 - **Name:** `MELO – Jewelry Shop & Admin Dashboard`
 - **Skills:** TypeScript · Supabase · PostgreSQL · Tailwind CSS · E-Commerce
@@ -169,7 +188,7 @@ Admin dashboard (live on Supabase / PostgreSQL)
 Tech: TypeScript, Supabase, PostgreSQL, Tailwind CSS, Vercel
 ```
 
-### 9. RemindLy
+### 10. RemindLy
 
 - **Name:** `RemindLy – Offline Reminder & Routine App`
 - **Skills:** Flutter · Dart · SQLite · Mobile Application Development
@@ -187,7 +206,7 @@ Personal project: a reminder, daily routine and workout tracker that works fully
 Tech: Flutter, Dart, SQLite, local notifications
 ```
 
-### 10. Pabo Kothay
+### 11. Pabo Kothay
 
 - **Name:** `Pabo Kothay – Local Business Finder for Tourists`
 - **Skills:** Android Development · Java · Firebase · Mobile Application Development
@@ -204,7 +223,7 @@ Android app (the name is Bengali for "Where will I find it?") that helps tourist
 Tech: Java, Android SDK, Firebase Realtime Database
 ```
 
-### 11. Nearest Area Finder
+### 12. Nearest Area Finder
 
 - **Name:** `Nearest Area Finder – Location Proximity App`
 - **Skills:** Flutter · Dart · Algorithms · Geolocation
@@ -220,7 +239,7 @@ Flutter app that takes a location and ranks a set of known places from nearest t
 Tech: Flutter, Dart
 ```
 
-### 12. Voice Record & Play
+### 13. Voice Record & Play
 
 - **Name:** `Voice Record & Play – Android Audio Recorder`
 - **Skills:** Android Development · Java · Android SDK
@@ -236,7 +255,7 @@ Native Android app for recording, managing and playing back voice recordings, fu
 Tech: Java, Android SDK
 ```
 
-### 13. Get Fund
+### 14. Get Fund
 
 - **Name:** `Get Fund – Crowdfunding & Pitch Platform`
 - **Skills:** C# · ASP.NET MVC · Microsoft SQL Server · Web Development
@@ -253,7 +272,7 @@ Crowdfunding platform that connects early-stage founders with investors.
 Tech: C#, ASP.NET MVC, Microsoft SQL Server
 ```
 
-### 14. Flour to Pastry
+### 15. Flour to Pastry
 
 - **Name:** `Flour to Pastry – Online Bakery Shop`
 - **Skills:** PHP · MySQL · HTML · CSS
@@ -270,7 +289,7 @@ Online shop for a real bakery, covering the full flow from browsing to checkout.
 Tech: PHP, MySQL, HTML, CSS
 ```
 
-### 15. School Management System
+### 16. School Management System
 
 - **Name:** `School Management System – Desktop Admin App`
 - **Skills:** Java · Microsoft SQL Server · Database Design
@@ -287,7 +306,7 @@ Java desktop app for running a school, with separate views for admins, teachers 
 Tech: Java, Microsoft SQL Server
 ```
 
-### 16. Reckless Seas
+### 17. Reckless Seas
 
 - **Name:** `Reckless Seas – C++ Boat Game`
 - **Skills:** C++ · Game Development
@@ -307,7 +326,7 @@ Tech: C++
 
 ## Optional
 
-### 17. This portfolio
+### 18. This portfolio
 
 - **Name:** `Personal Portfolio – nafi-ahmed.vercel.app`
 - **Skills:** Angular · TypeScript · HTML5 Canvas · Supabase · Web Performance
@@ -315,12 +334,27 @@ Tech: C++
 - **Currently working:** ticked
 
 ```
-My portfolio site, built with Angular 17 standalone components and signals.
+My portfolio site, designed and built from scratch in Angular 17 with standalone components and signals.
 
-• Interactive 3D tech sphere and starfield drawn with plain 2D canvas (no WebGL), tuned for smooth performance on phones
-• Light and dark themes with an animated theme switch
-• Project and publication detail pages, a contact form backed by Supabase and Web3Forms, and screen-reader labels throughout
-• A "Workstation Lab" that simulates the airflow and thermals of my PC builds
+What's on it
+• 17 projects with detail pages, screenshots and live store links: client work at XORGeek plus personal builds
+• 3 peer-reviewed ML papers with abstracts, figures and one-click BibTeX citations
+• A RunMate Club showcase with a phone mockup, autoplay feature slides and a fullscreen gallery
+• A Workstation Lab that simulates airflow, case pressure and thermals for my PC builds, with stage-and-apply controls
+
+How it's built
+• Interactive 3D tech sphere and starfield drawn on plain 2D canvas, with no WebGL library. Geometry is precomputed and sprites are cached, and the animation pauses offscreen or when reduced motion is on, so it stays smooth on phones
+• Light and dark themes with an animated circular theme switch
+• All interface text in one typed translation file, ready for more languages
+• Contact form that saves to Supabase and emails through Web3Forms in parallel
+• Mobile-first layouts, screen-reader labels, strict TypeScript and linting on every change
+• Deployed on Vercel
 
 Tech: Angular, TypeScript, SCSS, Tailwind CSS, Canvas 2D, Supabase, Vercel
+```
+
+**Featured card version** (short):
+
+```
+I'm a Software Developer at XORGeek in Dhaka with 3+ years building Flutter apps, Angular web apps and AWS backends. My portfolio shows 17 projects, including apps live on Google Play and the App Store and systems built for Japanese clients, along with my 3 peer-reviewed ML papers, my work experience and how to reach me.
 ```
