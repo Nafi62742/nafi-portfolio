@@ -9,12 +9,12 @@ const { execSync } = require('child_process');
 
 const RESUMES = [
   {
-    src: path.join(__dirname, '..', 'latex', 'Nafi_Ahmed_Latex.tex'),
+    src: path.join(__dirname, '..', 'latex', 'compact', 'Nafi_Ahmed_Latex.tex'),
     dest: path.join(__dirname, '..', 'src', 'assets', 'docs', 'Nafi_Ahmed_Resume.pdf'),
     name: 'Nafi_Ahmed_Resume.pdf (Standard)'
   },
   {
-    src: path.join(__dirname, '..', 'latex', 'Nafi_Ahmed_Latex_5y.tex'),
+    src: path.join(__dirname, '..', 'latex', 'compact', 'Nafi_Ahmed_Latex_5y.tex'),
     dest: path.join(__dirname, '..', 'src', 'assets', 'docs', 'Nafi_Ahmed_Resume_5y.pdf'),
     name: 'Nafi_Ahmed_Resume_5y.pdf (5y Experience)'
   }

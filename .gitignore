@@ -2,3 +2,6 @@ node_modules/
 dist/
 .angular/
 *.tmp
+
+# Private résumé with full personal details (NID, addresses, references). Never commit.
+latex/private/

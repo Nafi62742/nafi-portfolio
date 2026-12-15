@@ -328,7 +328,7 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 | `g:page` | `scripts/generate-page.js` | Scaffold a page under `src/app/pages/` |
 | `g:shared-component` | `scripts/generate-shared-component.js` | Scaffold under `src/app/shared-components/` |
 | `g:service` | `scripts/generate-service.js` | Scaffold `src/app/services/<name>.service.ts` |
-| `compile:resume` | `scripts/compile-resumes.js` | Compile `latex/*.tex` to PDFs in `src/assets/docs/` (local `xelatex` if available, otherwise online LaTeX services) |
+| `compile:resume` | `scripts/compile-resumes.js` | Compile `latex/compact/Nafi_Ahmed_Latex.tex` and `_5y.tex` to PDFs in `src/assets/docs/` (local `xelatex` if available, otherwise online LaTeX services). See `latex/README.md` for what each résumé version is for |
 | `md:pdf` | `scripts/md-to-pdf.js` | Markdown → styled PDF via headless Chrome/Edge (`npm run md:pdf -- path/to/file.md`) |
 | `md:doc` | `scripts/generate-biodata-docx.js` | Build `bio/biodata.docx` with the `docx` library |
 
