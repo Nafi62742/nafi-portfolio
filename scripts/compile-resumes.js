@@ -1,6 +1,7 @@
 /**
  * Resume Compilation Script
- * Converts LaTeX resume source files to downloadable PDFs in src/assets/docs/
+ * Converts LaTeX resume source files to PDFs. The standard résumé goes to
+ * src/assets/PDF/Nafi_Ahmed_Resume.pdf, the file every "Download CV" button links to.
  */
 
 const fs = require('fs');
@@ -10,8 +11,8 @@ const { execSync } = require('child_process');
 const RESUMES = [
   {
     src: path.join(__dirname, '..', 'latex', 'compact', 'Nafi_Ahmed_Latex.tex'),
-    dest: path.join(__dirname, '..', 'src', 'assets', 'docs', 'Nafi_Ahmed_Resume.pdf'),
-    name: 'Nafi_Ahmed_Resume.pdf (Standard)'
+    dest: path.join(__dirname, '..', 'src', 'assets', 'PDF', 'Nafi_Ahmed_Resume.pdf'),
+    name: 'Nafi_Ahmed_Resume.pdf (Standard, linked from the site)'
   },
   {
     src: path.join(__dirname, '..', 'latex', 'compact', 'Nafi_Ahmed_Latex_5y.tex'),
@@ -62,6 +63,10 @@ async function compileOnlineWithRetry(texPath, destPath, retries = 3) {
 
           if (res.ok && res.headers.get('content-type')?.includes('pdf')) {
             const buffer = Buffer.from(await res.arrayBuffer());
+            // Never overwrite the résumé with an error page: a real PDF starts with "%PDF".
+            if (buffer.subarray(0, 4).toString('latin1') !== '%PDF') {
+              continue;
+            }
             fs.mkdirSync(path.dirname(destPath), { recursive: true });
             fs.writeFileSync(destPath, buffer);
             return { success: true, size: buffer.length };

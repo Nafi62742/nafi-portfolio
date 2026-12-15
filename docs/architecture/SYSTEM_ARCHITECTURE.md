@@ -299,7 +299,7 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 | Workstation strings | `src/app/pages/workstation/i18n/workstation.i18n.ts` |
 | Contact details / socials | `src/app/pages/contact/contact.ts` |
 | Hero pillars, CTAs, socials | `src/app/pages/hero/hero.ts` (copy lives under `hero.*` in `en.ts`). Keep hero and About content non-overlapping: role/location/availability/stats/skills belong to About only |
-| Résumé PDFs | Linked file: `src/assets/PDF/Nafi_Ahmed_Resume.pdf`; other variants in `src/assets/docs/` (`npm run compile:resume` writes there) |
+| Résumé PDFs | The download file is `src/assets/PDF/Nafi_Ahmed_Resume.pdf`: the one-page compact résumé from `latex/compact/Nafi_Ahmed_Latex.tex`, linked from the navbar, hero and footer. `npm run compile:resume` writes it there (and the 5y variant to `src/assets/docs/`). Other PDFs in `assets/PDF/` and `assets/docs/` are not linked |
 | SEO | `src/index.html` (meta + JSON-LD), `src/sitemap.xml`, `src/robots.txt` |
 | Link preview image (LinkedIn, WhatsApp, X) | `src/assets/images/og-cover.png`, 1200 × 630. It is referenced by `og:image`, `twitter:image` and the JSON-LD `image` in `src/index.html`. If you replace it, keep the size, then re-scrape the URL in LinkedIn Post Inspector |
 | Theme colours | `src/styles.scss` (CSS vars), `src/styles/_variables.scss` (SCSS tokens), `tailwind.config.js` |
@@ -348,7 +348,6 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 - **Supabase document is fetched but unused.** `PortfolioService.remoteDocument` is set by `hydrateFromSupabase()`, but no getter reads it — the page always renders the hard-coded data. In addition, `seed.sql` uses keys `skillCategories` / `experiences` / `profile`, while `RemotePortfolioDocument` expects `skills` / `experience`. Align the keys before wiring the getters to the remote document.
 - **Orphaned components:** `pages/skills/` and `shared-components/live-telemetry/` are not mounted anywhere. Either re-mount or delete them.
 - **Navigation lists drift:** navbar, `ScrollService.sections` and the scroll rail each keep their own section list (e.g. `runmate` and `education` are not in `ScrollService.sections`, so the navbar never highlights them).
-- **Two résumé locations:** the navbar and hero "Download CV" link to `src/assets/PDF/Nafi_Ahmed_Resume.pdf`, while `compile:resume` writes to `src/assets/docs/` (`Nafi_Ahmed_Resume.pdf`, `Nafi_Ahmed_Resume_5y.pdf`). Regenerating the résumé does not update the linked file unless it is copied to `assets/PDF/`.
 - **Hard-coded keys:** the Web3Forms access key and the Supabase publishable key are committed in source. Both are public-by-design, but rotate them if abuse appears.
 - **No unit tests** exist yet even though `npm test` is wired to `ng test`.
 - **`docs/googlec54f809aee227ae7.html`** is a stray copy of the Search Console token; only `src/googlec54f809aee227ae7.html` is served.

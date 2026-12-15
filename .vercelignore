@@ -1,0 +1,12 @@
+# Files Vercel should not upload when building the site.
+# The app build only needs src/, scripts/sync-project-assets.js and the config files.
+
+# Résumé sources and PDFs (some contain personal details)
+latex/
+
+# Biodata and personal documents
+bio/
+
+# Project docs, LinkedIn drafts
+docs/
+linkedin/
