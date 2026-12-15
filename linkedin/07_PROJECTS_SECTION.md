@@ -337,5 +337,5 @@ Tech: Angular, TypeScript, SCSS, Tailwind CSS, Canvas 2D, Supabase, Vercel
 **Featured card version** (short):
 
 ```
-16 projects, from apps live on Google Play and the App Store to AWS serverless systems for Japanese clients, plus 3 peer-reviewed ML papers. Built in Angular with an interactive 3D sphere and a PC-build simulation lab.
+I'm a Software Developer at XORGeek in Dhaka with 3+ years building Flutter apps, Angular web apps and AWS backends. My portfolio shows 16 projects, including apps live on Google Play and the App Store and systems built for Japanese clients, along with my 3 peer-reviewed ML papers, my work experience and how to reach me.
 ```
