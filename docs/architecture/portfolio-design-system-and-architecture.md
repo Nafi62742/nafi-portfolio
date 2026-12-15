@@ -228,6 +228,7 @@ The publications section (`src/app/pages/publications/`) provides an editorial r
 - **Venue & Indexing Box**: Displays publication citations, volume numbers, and publishing houses clearly.
 - **Research Keywords**: Quick-access tags for domains such as Machine Learning, Computer Vision, and Climate Modeling.
 - **Dual Action Bar**: Links to the internal deep-dive page and the official DOI/IEEE publication link.
+- **Figures on the detail page** (`/publication/:slug`): papers with a `figures` array get a numbered "Figures" section between the overview and the BibTeX block. It shows a 2-column grid of white-framed thumbnails (1 column on phones) with captions and a credit line with the licence link. Clicking a thumbnail opens a full-size viewer with previous/next, Escape to close, and focus returned to the thumbnail. Images are lazy-loaded with fixed width/height, and the viewer has no backdrop blur.
 
 ---
 

@@ -25,8 +25,12 @@
       @for (card of visibleCards(); track filter() + '|' + card.slug; let i = $index) {
         <article class="pcard" [style.--accent]="card.project.color" [style.--i]="i % initialCount">
           <div class="pcard-head">
-            <span class="pcard-icon" aria-hidden="true">
-              <i [class]="'fa-solid ' + card.project.icon"></i>
+            <span class="pcard-icon" [class.has-logo]="!!card.project.logo" aria-hidden="true">
+              @if (card.project.logo) {
+                <img [src]="card.project.logo" alt="" width="40" height="40" loading="lazy" decoding="async" />
+              } @else {
+                <i [class]="'fa-solid ' + card.project.icon"></i>
+              }
             </span>
             <span class="pcard-origin" [class.is-office]="card.project.category === 'office'">
               {{ card.project.category === 'office' ? t.t('projects.badge_office') : t.t('projects.badge_personal') }}

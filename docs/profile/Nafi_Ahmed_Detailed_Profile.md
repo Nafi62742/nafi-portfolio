@@ -138,7 +138,7 @@ _B.Sc. in Computer Science and Engineering_ | **2018 – 2023**
 
 ### 🎓 **Dhaka City College, Dhaka**
 
-_Higher Secondary Certificate (HSC), Science_ | **2017 – 2018**
+_Higher Secondary Certificate (HSC), Science_ | **2016 – 2018**
 
 - **Academic Performance:** GPA: **4.83 / 5.00**
 

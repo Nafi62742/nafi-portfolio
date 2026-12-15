@@ -270,6 +270,18 @@ export interface TranslationSchema {
     external:    string;
     open_paper:  string;
     keywords:    string;
+    figures:          string;
+    figures_credit:   string;
+    figure_label:     string;
+    figure_enlarge:   string;
+    figure_viewer:    string;
+    figure_close:     string;
+    figure_prev:      string;
+    figure_next:      string;
+    copy_bibtex:      string;
+    bibtex_copied:    string;
+    copy:             string;
+    copied:           string;
   };
   workstation: WorkstationI18n;
 }
@@ -543,7 +555,19 @@ export const EN: TranslationSchema = {
     venue:       'Venue / Journal',
     external:    'External Access',
     open_paper:  'Open Published Paper',
-    keywords:    'Research Keywords'
+    keywords:    'Research Keywords',
+    figures:          'Figures',
+    figures_credit:   'Figures reproduced from',
+    figure_label:     'Fig.',
+    figure_enlarge:   'Enlarge figure',
+    figure_viewer:    'Figure viewer',
+    figure_close:     'Close figure',
+    figure_prev:      'Previous figure',
+    figure_next:      'Next figure',
+    copy_bibtex:      'Copy BibTeX',
+    bibtex_copied:    'BibTeX Copied',
+    copy:             'Copy',
+    copied:           'Copied'
   },
   workstation: WORKSTATION_I18N
 };

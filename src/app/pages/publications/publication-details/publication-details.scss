@@ -439,3 +439,244 @@
   opacity: 0.75;
   flex-shrink: 0;
 }
+
+/* Figures reproduced from the paper */
+.figures-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+
+  @media (min-width: 560px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.paper-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0;
+  min-width: 0;
+
+  figcaption {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+}
+
+.figure-num {
+  margin-right: 0.35rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--hero-accent);
+}
+
+/* Charts are white, so the frame stays white in both themes. */
+.figure-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0.6rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Portrait figures (e.g. a vertical flowchart) get a taller frame so they stay legible. */
+  &.is-tall {
+    aspect-ratio: 3 / 4;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-outline, var(--hero-accent));
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: var(--hero-accent);
+      box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.45);
+
+      .figure-zoom {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+.figure-zoom {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  font-size: 0.72rem;
+  opacity: 0;
+  transition: opacity 180ms ease;
+
+  /* Touch screens have no hover, so always show the zoom hint there. */
+  @media (hover: none) {
+    opacity: 1;
+  }
+}
+
+.figures-credit {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  line-height: 1.6;
+
+  a {
+    color: var(--hero-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+/* Full-size figure viewer */
+.figure-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem 5rem;
+  background: rgba(2, 6, 23, 0.92);
+  animation: figureViewerIn 180ms ease-out;
+
+  @media (min-width: 768px) {
+    padding: 3.5rem 5.5rem;
+  }
+}
+
+.viewer-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: min(1100px, 100%);
+  margin: 0;
+
+  figcaption {
+    max-width: 70ch;
+    color: #cbd5e1;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    text-align: center;
+  }
+
+  .figure-num {
+    color: #34d399;
+  }
+}
+
+.viewer-image {
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: #ffffff;
+
+  img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 72vh;
+    object-fit: contain;
+  }
+}
+
+.viewer-close,
+.viewer-nav {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.8);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 160ms ease;
+
+  &:focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: rgba(51, 65, 85, 0.95);
+    }
+  }
+}
+
+.viewer-close {
+  top: 0.85rem;
+  right: 0.85rem;
+}
+
+/* Phones: arrows sit at the bottom so they never cover the figure. */
+.viewer-nav {
+  bottom: 1rem;
+
+  &.viewer-prev {
+    left: calc(50% - 3.25rem);
+  }
+
+  &.viewer-next {
+    right: calc(50% - 3.25rem);
+  }
+
+  @media (min-width: 768px) {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+
+    &.viewer-prev {
+      left: 1.25rem;
+    }
+
+    &.viewer-next {
+      right: 1.25rem;
+    }
+  }
+}
+
+@keyframes figureViewerIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure-viewer {
+    animation: none;
+  }
+
+  .figure-frame,
+  .figure-zoom {
+    transition: none;
+  }
+}
