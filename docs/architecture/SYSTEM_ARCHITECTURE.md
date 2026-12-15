@@ -299,6 +299,7 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 | Hero pillars, CTAs, socials | `src/app/pages/hero/hero.ts` (copy lives under `hero.*` in `en.ts`). Keep hero and About content non-overlapping: role/location/availability/stats/skills belong to About only |
 | Résumé PDFs | Linked file: `src/assets/PDF/Nafi_Ahmed_Resume.pdf`; other variants in `src/assets/docs/` (`npm run compile:resume` writes there) |
 | SEO | `src/index.html` (meta + JSON-LD), `src/sitemap.xml`, `src/robots.txt` |
+| Link preview image (LinkedIn, WhatsApp, X) | `src/assets/images/og-cover.png`, 1200 × 630. It is referenced by `og:image`, `twitter:image` and the JSON-LD `image` in `src/index.html`. If you replace it, keep the size, then re-scrape the URL in LinkedIn Post Inspector |
 | Theme colours | `src/styles.scss` (CSS vars), `src/styles/_variables.scss` (SCSS tokens), `tailwind.config.js` |
 | Animations | `src/styles/_animations.scss`, `src/app/utils/viewport.util.ts` |
 
