@@ -30,6 +30,8 @@ export interface Project {
   highlights:       string;
   tech:             string[];
   icon:             string;
+  /** Optional app logo image; shown instead of `icon` in the card and detail header. */
+  logo?:            string;
   color:            string;
   category:         'office' | 'personal';
   type:             string;

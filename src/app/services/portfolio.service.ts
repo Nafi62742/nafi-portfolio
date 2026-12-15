@@ -274,6 +274,24 @@ export class PortfolioService {
         shortRole:       'Dynamic Form Management'
       },
       {
+        name:            'Account Book',
+        description:     'A personal finance app for logging income, spending and assets, with a live balance, a category pie chart and an English / Japanese interface.',
+        longDescription: 'Account Book was my first project as a Software Development Intern at XORGeek, and the first app I designed end to end. It is a personal finance tracker built in Flutter: users sign up with email and password through Firebase Authentication, then log entries as Income, Spending or Assets with a category (food, transport, medicine, movies or travel), an amount and a date. The home screen shows the running balance and the list of entries, a details view breaks spending down by category in a pie chart, and each user profile is stored in Cloud Firestore. The interface is available in English and Japanese and follows the device language. State and navigation use GetX and Provider, with screens organised into views, controllers, models and repositories.',
+        highlights:      'Designed the screens and built Firebase sign-in, Cloud Firestore storage, a category pie chart and English / Japanese localization as my first Flutter app at XORGeek.',
+        tech:            ['Flutter', 'Dart', 'Firebase Auth', 'Cloud Firestore', 'GetX', 'Provider'],
+        icon:            'fa-calculator',
+        logo:            'assets/images/project-logos/account-book.png',
+        color:           '#3d63dd',
+        category:        'office',
+        type:            'Mobile App',
+        github:          'https://github.com/Nafi62742/account_book',
+        screenshots:     getProjectScreenshots('accountbook'),
+        additionalLinks: [
+          { label: 'GitHub Repository', url: 'https://github.com/Nafi62742/account_book', icon: 'fa-github' }
+        ],
+        shortRole:       'Personal Finance Tracker (Internship)'
+      },
+      {
         name:            'Voice Record & Play',
         description:     'An offline native Android mobile application designed to record, store, and play back high-quality voice recordings.',
         longDescription: "Voice Record & Play is a native Android application built in Java that provides a clean, minimal interface for capturing audio recordings and replaying them on demand. The app integrates with Android's MediaRecorder and MediaPlayer APIs to deliver high-quality audio capture with configurable encoding formats. All recordings are saved directly to the device's local filesystem, ensuring the app works entirely offline without relying on any cloud service. Users can manage their recordings through a simple list view, rename entries, delete unwanted recordings, and share clips via standard Android intents. This project served as a practical exploration of Android's media and storage APIs.",

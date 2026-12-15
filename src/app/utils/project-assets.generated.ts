@@ -6,6 +6,9 @@
  * Mapping of normalized project keys to their dynamically discovered screenshot assets.
  */
 export const PROJECT_GALLERY_ASSETS: Record<string, string[]> = {
+  "accountbook": [
+    "assets/images/projects/accountbook/slide_1_overview.jpg"
+  ],
   "flourtopastry": [
     "assets/images/projects/flourtopastry/banner.png",
     "assets/images/projects/flourtopastry/cake_showcase.png",

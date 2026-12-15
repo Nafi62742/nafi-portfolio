@@ -214,7 +214,7 @@ WorkstationService (signals) ──► /workstation/* pages only
 
 ### PortfolioService
 Returns hard-coded arrays — this is the **source of truth for what is rendered**:
-`getSkillCategories()`, `getExperiences()`, `getProjects()` (16 projects, `office` | `personal`), `getProjectBySlug()`, `getPublications()`, `getPublicationBySlug()`, `getEducation()`, `getLeadership()`, `getRunMateData()`.
+`getSkillCategories()`, `getExperiences()`, `getProjects()` (17 projects, `office` | `personal`; an optional `logo` image replaces the FontAwesome `icon` on the card and detail header), `getProjectBySlug()`, `getPublications()`, `getPublicationBySlug()`, `getEducation()`, `getLeadership()`, `getRunMateData()`.
 
 Project screenshots are resolved with `getProjectScreenshots(key)` from the generated asset map, so dropping images into `src/assets/images/projects/<key>/` is enough (after the asset sync runs).
 
@@ -293,6 +293,7 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 |------|------|
 | Projects, experience, publications, education, leadership, skills, RunMate data | `src/app/services/portfolio.service.ts` |
 | Paper figures | Put images in `src/assets/images/publications/<paper>/`, then add `figures` (src, alt, caption, width, height), `figureCredit` and `figureLicense` to the paper in `getPublications()`. Only use figures whose licence allows reuse (the two journal papers are CC BY-NC 4.0; IEEE figures need the author-reuse citation) |
+| Project logo | Put a small square image (about 192 px) in `src/assets/images/project-logos/` and set `logo` on the project. Keep it out of `projects/<key>/`, or the asset sync will treat it as a screenshot |
 | Project screenshots | Add images to `src/assets/images/projects/<key>/`, then `npm run sync:assets` (also runs automatically before dev/start/build). New folder names may need an alias in `ALIASES` inside `scripts/sync-project-assets.js` |
 | UI labels / copy | `src/app/i18n/en.ts` (update `TranslationSchema` first when adding keys). All visible UI text and `aria-label`/`title` attributes go through `t.t()`. There is one section per home section, plus `common` (shared slider and lightbox labels), `project_details` and `publication_details`. Brand names (GitHub, LinkedIn, Google Play…) may stay literal. Portfolio content (projects, roles, papers) lives in `portfolio.service.ts` and is not translated |
 | Workstation strings | `src/app/pages/workstation/i18n/workstation.i18n.ts` |

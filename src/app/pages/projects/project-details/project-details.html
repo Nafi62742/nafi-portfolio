@@ -26,8 +26,12 @@
 
         <div class="header-main-content">
           <div class="header-identity">
-            <div class="icon-wrapper" [style.background]="'rgba(' + hexToRgb(p.color) + ', 0.12)'" [style.boxShadow]="'0 8px 24px rgba(' + hexToRgb(p.color) + ', 0.2)'">
-              <i class="fa-solid" [ngClass]="p.icon" [style.color]="p.color"></i>
+            <div class="icon-wrapper" [class.has-logo]="!!p.logo" [style.background]="'rgba(' + hexToRgb(p.color) + ', 0.12)'" [style.boxShadow]="'0 8px 24px rgba(' + hexToRgb(p.color) + ', 0.2)'">
+              @if (p.logo) {
+                <img [src]="p.logo" [alt]="p.name + ' logo'" width="80" height="80" />
+              } @else {
+                <i class="fa-solid" [ngClass]="p.icon" [style.color]="p.color"></i>
+              }
             </div>
             <div class="header-titles">
               <div class="badge-row">
