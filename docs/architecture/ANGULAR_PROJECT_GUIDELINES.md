@@ -34,7 +34,7 @@ ng add @angular-eslint/schematics
 - Import order: Angular → RxJS → path aliases, alphabetized, blank line between groups.
 - Built-in control flow (`@if`, `@for`) in templates.
 
-> **Note:** `.eslintrc.json` currently enforces only `eslint:recommended`, `@typescript-eslint/recommended`, `@angular-eslint` recommended + template accessibility rules and the `app` selector prefix. The JSDoc, typedef, import-order and no-relative-import rules described in `.agents/workflows/fix-lint.md` are conventions, not yet configured lint rules (`eslint-plugin-jsdoc` and `eslint-plugin-import` are installed but not enabled).
+> **Note:** `eslint.config.mjs` currently enforces only `eslint:recommended`, typescript-eslint `recommended`, `angular-eslint` recommended (including OnPush) + template accessibility rules and the `app` selector prefix. The JSDoc, typedef, import-order and no-relative-import rules described in `.agents/workflows/fix-lint.md` are conventions, not yet configured lint rules (`eslint-plugin-jsdoc` is installed but not enabled).
 
 ---
 

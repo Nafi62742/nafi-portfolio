@@ -1,5 +1,5 @@
 # SYSTEM_ARCHITECTURE.md — Nafi Ahmed Portfolio
-> Angular 21 standalone portfolio (single-scroll home page + detail routes + Workstation lab). Read this before touching anything.
+> Angular 22 standalone portfolio (single-scroll home page + detail routes + Workstation lab). Read this before touching anything.
 >
 > **Last verified against code:** December 2026 (branch `dev`)
 
@@ -18,7 +18,7 @@
 npm install
 npm run dev        # sync assets → ng serve --open  (http://localhost:4200)
 npm start          # sync assets → ng lint → ng serve
-npm run lint       # eslint "src/**/*.ts" --max-warnings=0
+npm run lint       # eslint "src/**/*.{ts,html}" --max-warnings=0
 npm run build      # sync assets → production build → dist/portfolio/browser/
 ```
 
@@ -30,9 +30,9 @@ npm run build      # sync assets → production build → dist/portfolio/browser
 
 | Layer          | Choice                                                                 |
 |----------------|------------------------------------------------------------------------|
-| Framework      | Angular 21.2 — standalone components (the default), no NgModules, `@if`/`@for` control flow, Zone.js change detection via `provideZoneChangeDetection()` |
-| Builder        | `@angular/build:application` (esbuild); tests use `@angular/build:karma` |
-| Language       | TypeScript 5.9, `strict: true`, `strictTemplates: true`                |
+| Framework      | Angular 22.3 — standalone components (the default), no NgModules, `@if`/`@for` control flow, zoneless change detection (`provideZonelessChangeDetection()`), OnPush in every component (the v22 default) |
+| Builder        | `@angular/build:application` (esbuild); tests use `@angular/build:unit-test` (Vitest + jsdom) |
+| Language       | TypeScript 6.0, `strict: true`, `strictTemplates: true`                |
 | State          | Angular Signals (`signal()`, `computed()`)                             |
 | Styling        | SCSS design system + CSS custom properties for theming; Tailwind 3 configured via PostCSS (tokens mapped to CSS vars) |
 | Graphics       | Native 2D Canvas (hero sphere, starfield) — no Three.js / WebGL        |
@@ -42,7 +42,7 @@ npm run build      # sync assets → production build → dist/portfolio/browser
 | Contact        | Web3Forms API + Supabase insert (in parallel)                          |
 | Icons / Fonts  | FontAwesome 6.6 (cdnjs) · Inter, Host Grotesk, Fira Code, Azeret Mono (Google Fonts) |
 | Hosting        | Vercel (SPA rewrite, builds only from the `live` branch) + `@vercel/speed-insights` |
-| Linting        | ESLint 8 (`.eslintrc.json`) + `@angular-eslint` 21 + typescript-eslint 8 (TS + template accessibility rules) |
+| Linting        | ESLint 10 flat config (`eslint.config.mjs`) + `angular-eslint` 22 + typescript-eslint 8 (TS + template accessibility rules, run on `.ts` and `.html`) |
 
 ---
 
@@ -74,7 +74,7 @@ portfolio/
 ├── tailwind.config.js        ← Tailwind theme mapped to CSS custom properties
 ├── vercel.json               ← output dir + SPA rewrite to /index.html
 ├── vercel-ignore-build.sh    ← Vercel "Ignored Build Step": builds only branch `live`
-├── .eslintrc.json            ← app- prefix selectors, template a11y rules
+├── eslint.config.mjs         ← app- prefix selectors, OnPush rule, template a11y rules
 ├── .agents/workflows/        ← step-by-step agent recipes (create-page, create-service, fix-lint, pre-merge…)
 ├── scripts/                  ← Node helper scripts (asset sync, generators, resume/PDF/DOCX tooling)
 ├── supabase/                 ← schema.sql + seed.sql for the optional backend
@@ -155,7 +155,7 @@ Defined in `src/app/routing/app.routes.ts`; path strings come from `AppRoutes` i
 **Slug rule** (used by `getProjectBySlug` / `getPublicationBySlug`):
 `name.toLowerCase().replace(/[^a-z0-9]+/g, '-')` — e.g. `"KEIAI Order App"` → `keiai-order-app`. Renaming a project changes its URL.
 
-All routes are eagerly loaded (no `loadComponent`).
+Only `MainPortfolioComponent` is eager. The project and publication detail pages use `loadComponent`, and `/workstation` uses `loadChildren` to pull in `pages/workstation/workstation.routes.ts` (`WORKSTATION_ROUTES`), so the Workstation lab is a separate chunk. The initial bundle is about 713 kB (about 167 kB over the wire).
 
 ### Workstation isolation
 `AppComponent.isWorkstation` is true when the URL contains `/workstation` or `/pc_config`. In that case the portfolio navbar, footer and reading-progress bar are hidden and the Workstation shell renders its own navbar/footer. The starfield and noise overlay stay.
@@ -283,7 +283,7 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 
 | Component | Where used | Notes |
 |-----------|-----------|-------|
-| `StarfieldComponent` | `AppComponent` (global) | One fixed 2D canvas, ~65–130 stars + shooting stars, ~30–40 fps throttle, DPR 1.0, pauses when tab hidden or reduced motion, theme-aware colours, runs outside the Angular zone |
+| `StarfieldComponent` | `AppComponent` (global) | One fixed 2D canvas, ~65–130 stars + shooting stars, ~30–40 fps throttle, DPR 1.0, pauses when tab hidden or reduced motion, theme-aware colours |
 | `HeroSphereComponent` | `hero.html` | Canvas sphere with gold + cyan rings and 6 satellites (Angular, TypeScript, Node.js, AWS, Flutter, Docker); pointer parallax + drag-to-rotate; pauses offscreen via IntersectionObserver |
 | `ScrollRailComponent` | `main-portfolio.html` | Right-edge scroll depth + clickable waypoints |
 
@@ -350,6 +350,5 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 - **Supabase document is fetched but unused.** `PortfolioService.remoteDocument` is set by `hydrateFromSupabase()`, but no getter reads it — the page always renders the hard-coded data. In addition, `seed.sql` uses keys `skillCategories` / `experiences` / `profile`, while `RemotePortfolioDocument` expects `skills` / `experience`. Align the keys before wiring the getters to the remote document.
 - **Navigation lists drift:** navbar, `ScrollService.sections` and the scroll rail each keep their own section list (e.g. `runmate` and `education` are not in `ScrollService.sections`, so the navbar never highlights them).
 - **Hard-coded keys:** the Web3Forms access key and the Supabase publishable key are committed in source. Both are public-by-design, but rotate them if abuse appears.
-- **Bundle budget warning.** Since the Angular 20/21 upgrade the initial bundle is about 1.26 MB, over the 1.2 MB warning budget in `angular.json` (the 2 MB error budget still passes). All routes load eagerly; lazy-loading `/workstation` with `loadComponent` is the obvious fix.
-- **Test coverage is thin.** Karma + Jasmine is set up (`npm test`, `npm run test:ci`, config in `tsconfig.spec.json` and the `test` target in `angular.json`). Specs cover `PortfolioService` slugs, the `WorkstationService` stage/apply flow and the contact form's success and error states. Pages and canvas components have none.
+- **Test coverage is thin.** Vitest runs through `@angular/build:unit-test` in jsdom (`npm test`, `npm run test:ci`, config in `tsconfig.spec.json` and the `test` target in `angular.json`). Specs cover `PortfolioService` slugs, the `WorkstationService` stage/apply flow and the contact form's success and error states. Pages and canvas components have none.
 - **`docs/googlec54f809aee227ae7.html`** is a stray copy of the Search Console token; only `src/googlec54f809aee227ae7.html` is served.

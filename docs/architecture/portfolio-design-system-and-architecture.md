@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary & Design Philosophy
 
-The portfolio of **Nafi Ahmed** is engineered as a high-performance, immersive single-page web application (SPA) built with **Angular 21 (Standalone Architecture)**, **SCSS + CSS custom properties** (with Tailwind available via PostCSS), and **native 2D Canvas** graphics — no Three.js or WebGL dependency. 
+The portfolio of **Nafi Ahmed** is engineered as a high-performance, immersive single-page web application (SPA) built with **Angular 22 (Standalone, zoneless, OnPush)**, **SCSS + CSS custom properties** (with Tailwind available via PostCSS), and **native 2D Canvas** graphics — no Three.js or WebGL dependency. 
 
 The visual design is grounded in an **editorial luxury tech aesthetic** inspired by modern design studios, characterized by:
 - **Light Mode by Default** (crisp white & slate with emerald highlights), with a deep-space **Dark Mode** one click away via an animated circular "eclipse" ripple.

@@ -53,7 +53,7 @@ npm run build
 12. **Loading & error states** — every async or reactive operation must handle:
     - A loading indicator while data resolves
     - An error/empty state if data is unavailable
-    - `cd.detectChanges()` after async operations if using `OnPush` or signals
+    - Async results written to signals: the app is zoneless and OnPush, so a plain field set in a callback never renders
 
 13. **Orphaned files** — ensure no dead components exist that are:
     - Not imported in `main-portfolio.component.ts`, AND
