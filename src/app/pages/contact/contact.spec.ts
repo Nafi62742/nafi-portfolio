@@ -1,4 +1,5 @@
-import { ComponentFixture, TestBed, fakeAsync, flush, flushMicrotasks, tick } from '@angular/core/testing';
+import type { Mock } from 'vitest';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ContactComponent } from '@pages/contact/contact';
 import { SupabaseService } from '@services/supabase.service';
@@ -6,8 +7,8 @@ import { SupabaseService } from '@services/supabase.service';
 describe('ContactComponent', () => {
   let fixture: ComponentFixture<ContactComponent>;
   let component: ContactComponent;
-  let submitInquiry: jasmine.Spy;
-  let fetchSpy: jasmine.Spy;
+  let submitInquiry: Mock;
+  let fetchSpy: Mock;
 
   /**
    * Makes the Web3Forms request resolve with the given success flag.
@@ -15,8 +16,7 @@ describe('ContactComponent', () => {
    * @param success - Value of `success` in the Web3Forms JSON response
    */
   function web3FormsReturns(success: boolean): void {
-    // A real Response parses its body outside the fakeAsync zone, so stub json() directly.
-    fetchSpy.and.resolveTo({ json: () => Promise.resolve({ success }) } as unknown as Response);
+    fetchSpy.mockResolvedValue({ json: () => Promise.resolve({ success }) } as unknown as Response);
   }
 
   /** Fills every required field of the form. */
@@ -26,18 +26,37 @@ describe('ContactComponent', () => {
     component.message = 'Hello';
   }
 
+  /**
+   * Submits the form, lets the Supabase and Web3Forms promises settle, then
+   * renders. Fake timers keep the 5-second banner timeout from firing.
+   */
+  async function submitAndSettle(): Promise<void> {
+    component.onSubmit();
+    await vi.advanceTimersByTimeAsync(0);
+    fixture.detectChanges();
+    // ngModel writes the new value to the input in a microtask.
+    await vi.advanceTimersByTimeAsync(0);
+  }
+
   beforeEach(async () => {
-    submitInquiry = jasmine.createSpy('submitInquiry');
+    submitInquiry = vi.fn();
     await TestBed.configureTestingModule({
       imports: [ContactComponent],
       providers: [{ provide: SupabaseService, useValue: { submitInquiry } }]
     }).compileComponents();
 
-    fetchSpy = spyOn(window, 'fetch');
-    spyOn(console, 'error');
+    fetchSpy = vi.spyOn(window, 'fetch') as unknown as Mock;
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
     fixture = TestBed.createComponent(ContactComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
+    await fixture.whenStable();
+    // Fake timers only after setup: zoneless change detection schedules with real timers.
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   it('does not send anything while a field is empty', () => {
@@ -49,61 +68,58 @@ describe('ContactComponent', () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it('shows success and clears the form when one of the two services accepts it', fakeAsync(() => {
-    submitInquiry.and.resolveTo(false);
+  it('shows success, clears the inputs, and hides the banner after 5 s', async () => {
+    submitInquiry.mockResolvedValue(false);
     web3FormsReturns(true);
     fillForm();
 
-    component.onSubmit();
-    flushMicrotasks();
+    await submitAndSettle();
 
-    expect(component.success()).toBeTrue();
-    expect(component.failed()).toBeFalse();
+    expect(component.success()).toBe(true);
+    expect(component.failed()).toBe(false);
+    expect(component.sending()).toBe(false);
     expect(component.name).toBeNull();
-    expect(component.sending()).toBeFalse();
+    const nameInput: HTMLInputElement = fixture.nativeElement.querySelector('#contact-name, input[name="name"]');
+    expect(nameInput.value, 'the name field is cleared on screen').toBe('');
 
-    tick(5000);
-    expect(component.success()).withContext('success banner hides after 5 s').toBeFalse();
-  }));
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(component.success(), 'success banner hides after 5 s').toBe(false);
+  });
 
-  it('shows an error and keeps the text when both services fail', fakeAsync(() => {
-    submitInquiry.and.resolveTo(false);
+  it('shows an error alert and keeps the text when both services fail', async () => {
+    submitInquiry.mockResolvedValue(false);
     web3FormsReturns(false);
     fillForm();
 
-    component.onSubmit();
-    flush();
-    fixture.detectChanges();
+    await submitAndSettle();
 
-    expect(component.failed()).toBeTrue();
-    expect(component.success()).toBeFalse();
+    expect(component.failed()).toBe(true);
+    expect(component.success()).toBe(false);
     expect(component.message).toBe('Hello');
     const alert: HTMLElement | null = fixture.nativeElement.querySelector('.error-message[role="alert"]');
     expect(alert).not.toBeNull();
-  }));
+  });
 
-  it('treats a network error from Web3Forms as a failure', fakeAsync(() => {
-    submitInquiry.and.resolveTo(false);
-    fetchSpy.and.rejectWith(new TypeError('Failed to fetch'));
+  it('treats a network error from Web3Forms as a failure', async () => {
+    submitInquiry.mockResolvedValue(false);
+    fetchSpy.mockRejectedValue(new TypeError('Failed to fetch'));
     fillForm();
 
-    component.onSubmit();
-    flush();
+    await submitAndSettle();
 
-    expect(component.failed()).toBeTrue();
-  }));
+    expect(component.failed()).toBe(true);
+  });
 
-  it('clears the previous error when the visitor tries again', fakeAsync(() => {
-    submitInquiry.and.resolveTo(false);
+  it('clears the previous error when the visitor tries again', async () => {
+    submitInquiry.mockResolvedValue(false);
     web3FormsReturns(false);
     fillForm();
-    component.onSubmit();
-    flush();
+    await submitAndSettle();
 
     web3FormsReturns(true);
     component.onSubmit();
 
-    expect(component.failed()).toBeFalse();
-    flush();
-  }));
+    expect(component.failed()).toBe(false);
+    await vi.advanceTimersByTimeAsync(0);
+  });
 });

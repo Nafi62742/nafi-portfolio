@@ -25,7 +25,7 @@ describe('PortfolioService', () => {
 
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const slug of slugs) {
-      expect(service.getProjectBySlug(slug)).withContext(slug).toBeDefined();
+      expect(service.getProjectBySlug(slug), slug).toBeDefined();
     }
   });
 
@@ -34,7 +34,7 @@ describe('PortfolioService', () => {
 
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const slug of slugs) {
-      expect(service.getPublicationBySlug(slug)).withContext(slug).toBeDefined();
+      expect(service.getPublicationBySlug(slug), slug).toBeDefined();
     }
   });
 
@@ -45,7 +45,7 @@ describe('PortfolioService', () => {
 
   it('marks every project as office or personal work', () => {
     for (const project of service.getProjects()) {
-      expect(['office', 'personal']).withContext(project.name).toContain(project.category);
+      expect(['office', 'personal'], project.name).toContain(project.category);
     }
   });
 });

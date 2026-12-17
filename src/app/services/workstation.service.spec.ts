@@ -12,19 +12,19 @@ describe('WorkstationService', () => {
   });
 
   it('starts with nothing staged', () => {
-    expect(service.hasAnyPendingChange()).toBeFalse();
+    expect(service.hasAnyPendingChange()).toBe(false);
   });
 
   it('stages a change without touching the live simulation until it is applied', () => {
     service.stageSpeedProfile('turbo');
 
-    expect(service.hasPendingSpeedChange()).toBeTrue();
+    expect(service.hasPendingSpeedChange()).toBe(true);
     expect(service.appliedSpeedProfile()).toBe('balanced');
 
     service.applyAllPendingChanges();
 
     expect(service.appliedSpeedProfile()).toBe('turbo');
-    expect(service.hasAnyPendingChange()).toBeFalse();
+    expect(service.hasAnyPendingChange()).toBe(false);
   });
 
   it('discards staged changes back to the applied state', () => {
@@ -35,7 +35,7 @@ describe('WorkstationService', () => {
 
     expect(service.stagedLayoutId()).toBe(service.appliedLayoutId());
     expect(service.stagedTopRearFan()).toBe(service.appliedTopRearFan());
-    expect(service.hasAnyPendingChange()).toBeFalse();
+    expect(service.hasAnyPendingChange()).toBe(false);
   });
 
   it('selects a fan that exists in the new chassis when a layout is applied', () => {
@@ -64,7 +64,7 @@ describe('WorkstationService', () => {
     for (const layout of service.getAirflowLayouts()) {
       for (const profile of service.getSpeedProfiles()) {
         const report: AirflowConditionReport = service.getConditionReport('off', 'off', profile.profile, layout.id);
-        expect(report).withContext(`${layout.id} / ${profile.profile}`).toBeTruthy();
+        expect(report, `${layout.id} / ${profile.profile}`).toBeTruthy();
       }
     }
   });
