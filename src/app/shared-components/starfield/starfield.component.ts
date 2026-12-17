@@ -44,18 +44,17 @@ interface ShootingStar {
  * Provides a cosmic star effect fixed across all portfolio sections with minimal CPU/GPU load.
  *
  * Performance features:
- * - Single viewport-wide 2D canvas running outside Angular zone
+ * - Single viewport-wide 2D canvas drawn by requestAnimationFrame, outside change detection
  * - Throttled ~30-40fps loop to eliminate CPU wakeups on low-end devices
  * - Automatically pauses when window is hidden or on reduced motion
  * - DPR clamped to 1.0 to eliminate multi-megapixel buffer allocations
  * - Dark & light theme responsive color transitions
  */
 @Component({
-  selector: 'app-starfield',
-  standalone: true,
-  imports: [],
-  templateUrl: './starfield.component.html',
-  styleUrl: './starfield.component.scss'
+    selector: 'app-starfield',
+    imports: [],
+    templateUrl: './starfield.component.html',
+    styleUrl: './starfield.component.scss'
 })
 export class StarfieldComponent implements AfterViewInit, OnDestroy {
   @ViewChild('starfieldCanvas', { static: true })

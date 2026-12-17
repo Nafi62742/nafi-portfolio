@@ -11,11 +11,10 @@ import { WorkstationService } from '@services/workstation.service';
  * and comprehensive fluid dynamics physics explanations.
  */
 @Component({
-  selector: 'app-workstation-pressure',
-  standalone: true,
-  imports: [CommonModule, RouterModule],
-  templateUrl: './workstation-pressure.html',
-  styleUrl: './workstation-pressure.scss'
+    selector: 'app-workstation-pressure',
+    imports: [CommonModule, RouterModule],
+    templateUrl: './workstation-pressure.html',
+    styleUrl: './workstation-pressure.scss'
 })
 export class WorkstationPressureComponent {
   /** Global Math reference. */

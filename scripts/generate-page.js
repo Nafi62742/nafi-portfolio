@@ -36,7 +36,6 @@ import { TranslateService } from '@services/translate.service';
  */
 @Component({
   selector: 'app-${kebabName}',
-  standalone: true,
   imports: [CommonModule],
   templateUrl: './${kebabName}.html',
   styleUrl: './${kebabName}.scss'

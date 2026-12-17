@@ -72,11 +72,10 @@ const KEY_SPEC_COUNT: number = 4;
  * (compact, expandable in place) and the trade-off comparison matrices.
  */
 @Component({
-  selector: 'app-workstation-specs',
-  standalone: true,
-  imports: [CommonModule, RouterModule],
-  templateUrl: './workstation-specs.html',
-  styleUrl: './workstation-specs.scss'
+    selector: 'app-workstation-specs',
+    imports: [CommonModule, RouterModule],
+    templateUrl: './workstation-specs.html',
+    styleUrl: './workstation-specs.scss'
 })
 export class WorkstationSpecsComponent {
   /** Translation labels. */

@@ -16,21 +16,20 @@ import { initRevealObserver, initScrollSpotlight, initSectionStageObserver } fro
  * Root shell component that hosts all portfolio sections on the main page.
  */
 @Component({
-  selector: 'app-main-portfolio',
-  standalone: true,
-  imports: [
-    CommonModule,
-    ScrollRailComponent,
-    HeroComponent,
-    AboutComponent,
-    ExperienceComponent,
-    ProjectsComponent,
-    RunmateComponent,
-    PublicationsComponent,
-    EducationComponent,
-    ContactComponent
-  ],
-  templateUrl: './main-portfolio.html'
+    selector: 'app-main-portfolio',
+    imports: [
+        CommonModule,
+        ScrollRailComponent,
+        HeroComponent,
+        AboutComponent,
+        ExperienceComponent,
+        ProjectsComponent,
+        RunmateComponent,
+        PublicationsComponent,
+        EducationComponent,
+        ContactComponent
+    ],
+    templateUrl: './main-portfolio.html'
 })
 export class MainPortfolioComponent implements OnInit, OnDestroy {
   private cleanupSpotlight: (() => void) | null = null;

@@ -19,11 +19,10 @@ const SLIDE_MS: number = 5500;
  * - No blur filters or backdrop-filter outside the fullscreen lightbox.
  */
 @Component({
-  selector: 'app-runmate',
-  standalone: true,
-  imports: [RouterLink],
-  templateUrl: './runmate.html',
-  styleUrl: './runmate.scss'
+    selector: 'app-runmate',
+    imports: [RouterLink],
+    templateUrl: './runmate.html',
+    styleUrl: './runmate.scss'
 })
 export class RunmateComponent implements AfterViewInit, OnDestroy {
   @ViewChild('section', { static: true })

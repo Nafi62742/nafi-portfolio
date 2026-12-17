@@ -22,11 +22,10 @@ interface HeroPillar {
  * (no bio, stats, current role, location, availability or skill stacks).
  */
 @Component({
-  selector: 'app-hero',
-  standalone: true,
-  imports: [HeroSphereComponent],
-  templateUrl: './hero.html',
-  styleUrl: './hero.scss'
+    selector: 'app-hero',
+    imports: [HeroSphereComponent],
+    templateUrl: './hero.html',
+    styleUrl: './hero.scss'
 })
 export class HeroComponent {
   public readonly t: TranslateService = inject(TranslateService);

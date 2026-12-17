@@ -1,5 +1,3 @@
-/* eslint-disable no-restricted-syntax */
-
 export interface IAppRoutes {
   HOME: string;
   HERO: string;

@@ -36,7 +36,6 @@ import { MyModel } from '@shared/models/portfolio.models';
  */
 @Component({
   selector: 'app-testimonials',
-  standalone: true,
   imports: [CommonModule],
   templateUrl: './testimonials.component.html',
   styleUrl: './testimonials.component.scss'

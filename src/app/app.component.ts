@@ -15,16 +15,15 @@ import { StarfieldComponent } from '@shared-components/starfield/starfield.compo
  * Initialises global services like theme and scroll tracking.
  */
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [
-    RouterOutlet,
-    NavbarComponent,
-    FooterComponent,
-    StarfieldComponent
-  ],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+    selector: 'app-root',
+    imports: [
+        RouterOutlet,
+        NavbarComponent,
+        FooterComponent,
+        StarfieldComponent
+    ],
+    templateUrl: './app.component.html',
+    styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);

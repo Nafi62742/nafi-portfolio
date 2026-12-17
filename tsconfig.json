@@ -3,18 +3,17 @@
   "compilerOptions": {
     "outDir": "./dist/out-tsc",
     "strict": true,
-    "baseUrl": "./",
     "paths": {
-      "@env/*": ["src/environments/*"],
-      "@interceptors/*": ["src/app/interceptors/*"],
-      "@models/*": ["src/app/models/*"],
-      "@pages/*": ["src/app/pages/*"],
-      "@routing/*": ["src/app/routing/*"],
-      "@services/*": ["src/app/services/*"],
-      "@shared-components/*": ["src/app/shared-components/*"],
-      "@utils/*": ["src/app/utils/*"],
-      "@i18n/*":      ["src/app/i18n/*"],
-      "@app/*":       ["src/app/*"]
+      "@env/*": ["./src/environments/*"],
+      "@interceptors/*": ["./src/app/interceptors/*"],
+      "@models/*": ["./src/app/models/*"],
+      "@pages/*": ["./src/app/pages/*"],
+      "@routing/*": ["./src/app/routing/*"],
+      "@services/*": ["./src/app/services/*"],
+      "@shared-components/*": ["./src/app/shared-components/*"],
+      "@utils/*": ["./src/app/utils/*"],
+      "@i18n/*":      ["./src/app/i18n/*"],
+      "@app/*":       ["./src/app/*"]
     },
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
@@ -30,8 +29,7 @@
     "importHelpers": true,
     "target": "ES2022",
     "module": "ES2022",
-    "useDefineForClassFields": false,
-    "lib": ["ES2022", "dom"]
+    "useDefineForClassFields": false
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

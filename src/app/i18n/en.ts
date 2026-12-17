@@ -210,6 +210,8 @@ export interface TranslationSchema {
     send_btn:            string;
     sending:             string;
     success_msg:         string;
+    error_msg:           string;
+    error_fallback:      string;
     or_reach:            string;
     location:            string;
     channels_title:  string;
@@ -502,6 +504,8 @@ export const EN: TranslationSchema = {
     send_btn:            'Send Message',
     sending:             'Sending...',
     success_msg:         'Message sent! I\'ll get back to you soon.',
+    error_msg:           'Your message couldn\'t be sent. Please try again, or',
+    error_fallback:      'message me on WhatsApp.',
     or_reach:            'Or reach me directly',
     location:            '305-306, Pirerbag, Jhillpar, Mirpur, Dhaka',
     channels_title:  'Direct Channels',

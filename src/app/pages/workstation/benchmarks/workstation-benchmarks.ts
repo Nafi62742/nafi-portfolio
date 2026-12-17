@@ -16,11 +16,10 @@ import { WorkstationService } from '@services/workstation.service';
  * and electrical load distribution across workstation rails.
  */
 @Component({
-  selector: 'app-workstation-benchmarks',
-  standalone: true,
-  imports: [CommonModule, RouterModule],
-  templateUrl: './workstation-benchmarks.html',
-  styleUrl: './workstation-benchmarks.scss'
+    selector: 'app-workstation-benchmarks',
+    imports: [CommonModule, RouterModule],
+    templateUrl: './workstation-benchmarks.html',
+    styleUrl: './workstation-benchmarks.scss'
 })
 export class WorkstationBenchmarksComponent implements OnInit {
   /** Translation labels. */

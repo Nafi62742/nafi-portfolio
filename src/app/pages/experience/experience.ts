@@ -24,11 +24,10 @@ export interface ExperienceGroup {
  * grouping roles at the same company with an animated borderless career timeline and dynamic tenure.
  */
 @Component({
-  selector: 'app-experience',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './experience.html',
-  styleUrl: './experience.scss'
+    selector: 'app-experience',
+    imports: [CommonModule],
+    templateUrl: './experience.html',
+    styleUrl: './experience.scss'
 })
 export class ExperienceComponent implements AfterViewInit, OnDestroy {
   @ViewChild('experienceRoot', { static: false })

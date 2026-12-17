@@ -34,7 +34,7 @@ ng add @angular-eslint/schematics
 - Import order: Angular → RxJS → path aliases, alphabetized, blank line between groups.
 - Built-in control flow (`@if`, `@for`) in templates.
 
-> **Note:** `.eslintrc.json` currently enforces only `eslint:recommended`, `@typescript-eslint/recommended`, `@angular-eslint` recommended + template accessibility rules and the `app` selector prefix. The JSDoc, typedef, import-order and no-relative-import rules described in `.agents/workflows/fix-lint.md` are conventions, not yet configured lint rules (`eslint-plugin-jsdoc` and `eslint-plugin-import` are installed but not enabled).
+> **Note:** `eslint.config.mjs` currently enforces only `eslint:recommended`, typescript-eslint `recommended`, `angular-eslint` recommended (including OnPush) + template accessibility rules and the `app` selector prefix. The JSDoc, typedef, import-order and no-relative-import rules described in `.agents/workflows/fix-lint.md` are conventions, not yet configured lint rules (`eslint-plugin-jsdoc` is installed but not enabled).
 
 ---
 
@@ -79,7 +79,7 @@ src/
             └── project-details/  # Detail route nested beside its list section
 ```
 
-File naming: pages, `navbar` and `footer` use `<name>.ts` / `.html` / `.scss` with no `.component` suffix, and that is what the generators produce. The canvas and scroll components (`starfield`, `hero-sphere`, `scroll-rail`, `live-telemetry`) still use `<name>.component.*`. Services are `<name>.service.ts`. Scaffold them with `npm run g:page`, `npm run g:shared-component` and `npm run g:service`.
+File naming: pages, `navbar` and `footer` use `<name>.ts` / `.html` / `.scss` with no `.component` suffix, and that is what the generators produce. The canvas and scroll components (`starfield`, `hero-sphere`, `scroll-rail`) still use `<name>.component.*`. Services are `<name>.service.ts`. Scaffold them with `npm run g:page`, `npm run g:shared-component` and `npm run g:service`.
 
 ---
 
@@ -391,7 +391,6 @@ import { initRevealObserver } from '@utils/viewport.util';
 
 @Component({
   selector: 'app-main-page',
-  standalone: true,
   templateUrl: './main-page.component.html',
   styleUrls: ['./main-page.component.scss']
 })
@@ -427,8 +426,7 @@ Follow these steps when creating a new page section or feature:
    import { MyNewSectionComponent } from '@pages/my-new-section/my-new-section';
 
    @Component({
-     imports: [MyNewSectionComponent],
-     standalone: true
+     imports: [MyNewSectionComponent]
      // ...
    })
    ```

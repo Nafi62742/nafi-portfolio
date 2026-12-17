@@ -1,0 +1,184 @@
+/* Inspector Column Cards */
+.inspector-card, .pressure-card, .quick-rig-card {
+  @apply p-5 rounded-2xl;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.inspector-header {
+  @apply flex items-center justify-between mb-4;
+
+  .live-pulse {
+    @apply inline-flex items-center text-xs font-semibold text-emerald-400 gap-1.5;
+
+    .pulse-dot {
+      @apply w-2 h-2 rounded-full bg-emerald-400;
+      box-shadow: 0 0 8px #34d399;
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+  }
+}
+
+/* Pressure Card Elements */
+.gauge-bar-wrapper {
+  @apply mb-4;
+
+  .gauge-labels {
+    @apply flex items-center justify-between text-xs font-semibold mb-2;
+
+    .g-intake {
+      @apply text-cyan-400;
+    }
+
+    .g-exhaust {
+      @apply text-amber-400;
+    }
+  }
+
+  .gauge-track {
+    @apply w-full h-3 rounded-full flex overflow-hidden;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .gauge-fill-intake {
+    @apply h-full bg-cyan-400 transition-all duration-300;
+  }
+
+  .gauge-fill-exhaust {
+    @apply h-full bg-amber-400 transition-all duration-300;
+  }
+}
+
+/* Quick Rig Card List */
+.quick-rig-list {
+  @apply flex flex-col gap-2 text-xs;
+
+  li {
+    @apply flex items-center justify-between pb-1.5 border-b;
+    border-color: rgba(255, 255, 255, 0.04);
+
+    &:last-child {
+      @apply border-b-0 pb-0;
+    }
+
+    .q-label {
+      @apply text-text-muted font-medium;
+    }
+
+    .q-val {
+      @apply text-text-primary font-semibold;
+    }
+  }
+}
+
+/* Component Condition Inspector Styles */
+.component-condition-card {
+  .component-quick-pills {
+    @apply flex flex-wrap gap-1.5;
+
+    .comp-pill-chip {
+      @apply px-2.5 py-1 rounded-lg text-[11px] font-semibold text-text-muted transition-all cursor-pointer;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #f8fafc;
+        border-color: rgba(6, 182, 212, 0.35);
+      }
+
+      &.active {
+        background: rgba(6, 182, 212, 0.16);
+        color: #38bdf8;
+        border-color: rgba(6, 182, 212, 0.55);
+        box-shadow: 0 0 10px rgba(6, 182, 212, 0.25);
+      }
+    }
+  }
+
+  .comp-title-row {
+    @apply flex items-center gap-3 mb-3;
+
+    .comp-icon-box {
+      @apply w-11 h-11 rounded-xl flex items-center justify-center text-cyan-400 text-base flex-shrink-0;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.15);
+    }
+
+    .comp-name {
+      @apply text-sm sm:text-base font-bold text-text-primary truncate;
+    }
+
+    .comp-temp-badge {
+      @apply inline-flex items-center text-xs font-bold px-2 py-0.5 rounded-lg text-emerald-400 border;
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .comp-category {
+      @apply text-[10px] uppercase font-bold text-text-muted tracking-wider block mt-0.5;
+    }
+  }
+
+  .comp-status-banner {
+    @apply flex items-center gap-2.5 p-2.5 px-3 rounded-xl mb-3 border;
+    background: rgba(6, 182, 212, 0.06);
+    border-color: rgba(6, 182, 212, 0.2);
+
+    .status-indicator-dot {
+      @apply w-2 h-2 rounded-full bg-cyan-400 flex-shrink-0;
+      box-shadow: 0 0 8px #06b6d4;
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+  }
+
+  .comp-narrative-box {
+    @apply flex flex-col gap-2.5 mb-3.5;
+
+    .narrative-item {
+      @apply p-3 rounded-xl border;
+      background: rgba(0, 0, 0, 0.25);
+      border-color: rgba(255, 255, 255, 0.05);
+
+      .narrative-heading {
+        @apply text-[11px] font-bold text-text-primary block mb-1 flex items-center;
+      }
+
+      .narrative-text {
+        @apply text-xs text-text-secondary leading-relaxed;
+      }
+
+      &.callout-impact {
+        background: rgba(245, 158, 11, 0.08) !important;
+        border-color: rgba(245, 158, 11, 0.25) !important;
+      }
+    }
+  }
+
+  .comp-metrics-grid {
+    @apply grid grid-cols-2 gap-2;
+
+    .comp-metric-box {
+      @apply p-2.5 rounded-xl flex flex-col;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+
+      .cm-label {
+        @apply text-[10px] text-text-muted font-medium mb-0.5;
+      }
+
+      .cm-val {
+        @apply text-xs font-bold text-text-primary;
+      }
+
+      .cm-hint {
+        @apply text-[9px] text-cyan-400/80 mt-0.5;
+      }
+    }
+  }
+}
+
+.card-tag {
+  @apply text-xs font-bold uppercase tracking-wider text-text-muted flex items-center;
+}

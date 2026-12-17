@@ -1,0 +1,110 @@
+<div class="condition-report-card">
+  <div class="condition-top-glow"></div>
+
+  <!-- Condition Header & Applied Status Badges -->
+  <div class="condition-header">
+    <div>
+      <span class="card-tag mb-1">
+        <i class="fa-solid fa-chart-line text-cyan-400 mr-1.5"></i>
+        Active Aerodynamic &amp; Thermal Condition Report
+      </span>
+      <h3 class="condition-title">{{ currentConditionReport().title }}</h3>
+      <p class="condition-tagline">{{ currentConditionReport().tagline }}</p>
+    </div>
+
+    <div class="condition-badges-row">
+      <span class="cond-badge" [class.badge-positive]="currentConditionReport().netPressureCfm >= 40" [class.badge-balanced]="currentConditionReport().netPressureCfm > 0 && currentConditionReport().netPressureCfm < 40">
+        <i class="fa-solid fa-gauge mr-1"></i>
+        {{ currentConditionReport().pressureType }} ({{ currentConditionReport().netPressureCfm > 0 ? '+' : '' }}{{ currentConditionReport().netPressureCfm }} CFM)
+      </span>
+      <span class="cond-badge">
+        <i class="fa-solid fa-volume-low text-indigo-400 mr-1"></i>
+        {{ currentConditionReport().acousticDba }} dB(A) • {{ currentConditionReport().acousticCategory }}
+      </span>
+      <span class="cond-badge">
+        <i class="fa-solid fa-fan text-rose-400 mr-1"></i>
+        {{ currentConditionReport().fanSetupLabel }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Real-Time Estimated Operating Temperatures Grid -->
+  <div class="condition-metrics-grid">
+    <div class="metric-card">
+      <span class="m-label">
+        <i class="fa-solid fa-microchip text-indigo-400 mr-1.5"></i>
+        CPU Core ({{ currentCoolerConfig().name }})
+      </span>
+      <span class="m-value text-indigo-300">{{ currentConditionReport().temperatures.cpuLoad }}</span>
+      <span class="m-sub">{{ currentCpuConfig().name }} • Sustained Load</span>
+    </div>
+
+    <div class="metric-card">
+      <span class="m-label">
+        <i class="fa-solid fa-gamepad text-emerald-400 mr-1.5"></i>
+        GPU Core ({{ currentGpuConfig().name }})
+      </span>
+      <span class="m-value text-emerald-300">{{ currentConditionReport().temperatures.gpuLoad }}</span>
+      <span class="m-sub">{{ currentGpuConfig().tdpWatts }}W TDP • {{ currentGpuConfig().fanCount }} Axial Fans</span>
+    </div>
+
+    <div class="metric-card">
+      <span class="m-label">
+        <i class="fa-solid fa-temperature-arrow-up text-amber-400 mr-1.5"></i>
+        Motherboard VRM
+      </span>
+      <span class="m-value text-amber-300">{{ currentConditionReport().temperatures.vrmTemp }}</span>
+      <span class="m-sub">Power Delivery Phases</span>
+    </div>
+
+    <div class="metric-card">
+      <span class="m-label">
+        <i class="fa-solid fa-bolt text-cyan-400 mr-1.5"></i>
+        750W PSU Shroud
+      </span>
+      <span class="m-value text-cyan-300">{{ currentConditionReport().temperatures.psuChamber }}</span>
+      <span class="m-sub">Independent Lower Chamber</span>
+    </div>
+  </div>
+
+  <!-- In-Depth Condition Body Description -->
+  <div class="condition-body-text">
+    <strong class="text-text-primary block mb-1">Operational State Analysis:</strong>
+    {{ currentConditionReport().conditionDescription }}
+  </div>
+
+  <!-- GPU Airflow Dynamic Callout -->
+  <div class="gpu-upward-callout">
+    <span class="callout-header">
+      <i class="fa-solid fa-wind mr-1.5"></i>
+      {{ currentGpuConfig().name }} Thermal Airflow Dynamic in this Configuration:
+    </span>
+    <p class="callout-content">{{ currentConditionReport().gpuUpwardFlowBehavior }}</p>
+  </div>
+
+  <!-- Real-Time Airflow Aerodynamic Takeaway Strip -->
+  <div class="airflow-aerodynamic-summary-strip">
+    <div class="flex items-center gap-3 p-3.5 rounded-xl bg-cyan-950/20 border border-cyan-500/20">
+      <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 flex-shrink-0">
+        <i class="fa-solid fa-circle-info text-sm"></i>
+      </div>
+      <div>
+        <span class="text-xs font-bold text-text-primary block">Hardware Architectural Trade-off Study</span>
+        <p class="text-[11px] text-text-muted mt-0.5">Component architectural trade-offs (Ryzen 5 5600 vs i5-12400, RTX 3060 vs GTX 1650 Super, AK400 thermals) are studied in the Hardware Specs section.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer: Thermal Tip -->
+  <div class="condition-footer mt-4">
+
+    <div class="pro-tip-box">
+      <i class="fa-solid fa-lightbulb text-amber-400 mt-0.5 flex-shrink-0"></i>
+      <div>
+        <strong class="text-text-primary">Pro Thermal Tip: </strong>
+        <span>{{ currentConditionReport().thermalTip }}</span>
+      </div>
+    </div>
+  </div>
+
+</div>

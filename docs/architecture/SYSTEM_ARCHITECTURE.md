@@ -1,5 +1,5 @@
 # SYSTEM_ARCHITECTURE.md — Nafi Ahmed Portfolio
-> Angular 17 standalone portfolio (single-scroll home page + detail routes + Workstation lab). Read this before touching anything.
+> Angular 22 standalone portfolio (single-scroll home page + detail routes + Workstation lab). Read this before touching anything.
 >
 > **Last verified against code:** December 2026 (branch `dev`)
 
@@ -18,7 +18,7 @@
 npm install
 npm run dev        # sync assets → ng serve --open  (http://localhost:4200)
 npm start          # sync assets → ng lint → ng serve
-npm run lint       # eslint "src/**/*.ts" --max-warnings=0
+npm run lint       # eslint "src/**/*.{ts,html}" --max-warnings=0
 npm run build      # sync assets → production build → dist/portfolio/browser/
 ```
 
@@ -30,9 +30,9 @@ npm run build      # sync assets → production build → dist/portfolio/browser
 
 | Layer          | Choice                                                                 |
 |----------------|------------------------------------------------------------------------|
-| Framework      | Angular 17.3 — standalone components, no NgModules, `@if`/`@for` control flow |
-| Builder        | `@angular-devkit/build-angular:application` (esbuild)                  |
-| Language       | TypeScript 5.4, `strict: true`, `strictTemplates: true`                |
+| Framework      | Angular 22.3 — standalone components (the default), no NgModules, `@if`/`@for` control flow, zoneless change detection (`provideZonelessChangeDetection()`), OnPush in every component (the v22 default) |
+| Builder        | `@angular/build:application` (esbuild); tests use `@angular/build:unit-test` (Vitest + jsdom) |
+| Language       | TypeScript 6.0, `strict: true`, `strictTemplates: true`                |
 | State          | Angular Signals (`signal()`, `computed()`)                             |
 | Styling        | SCSS design system + CSS custom properties for theming; Tailwind 3 configured via PostCSS (tokens mapped to CSS vars) |
 | Graphics       | Native 2D Canvas (hero sphere, starfield) — no Three.js / WebGL        |
@@ -42,7 +42,7 @@ npm run build      # sync assets → production build → dist/portfolio/browser
 | Contact        | Web3Forms API + Supabase insert (in parallel)                          |
 | Icons / Fonts  | FontAwesome 6.6 (cdnjs) · Inter, Host Grotesk, Fira Code, Azeret Mono (Google Fonts) |
 | Hosting        | Vercel (SPA rewrite, builds only from the `live` branch) + `@vercel/speed-insights` |
-| Linting        | ESLint 8 + `@angular-eslint` (TS + template accessibility rules)       |
+| Linting        | ESLint 10 flat config (`eslint.config.mjs`) + `angular-eslint` 22 + typescript-eslint 8 (TS + template accessibility rules, run on `.ts` and `.html`) |
 
 ---
 
@@ -74,7 +74,7 @@ portfolio/
 ├── tailwind.config.js        ← Tailwind theme mapped to CSS custom properties
 ├── vercel.json               ← output dir + SPA rewrite to /index.html
 ├── vercel-ignore-build.sh    ← Vercel "Ignored Build Step": builds only branch `live`
-├── .eslintrc.json            ← app- prefix selectors, template a11y rules
+├── eslint.config.mjs         ← app- prefix selectors, OnPush rule, template a11y rules
 ├── .agents/workflows/        ← step-by-step agent recipes (create-page, create-service, fix-lint, pre-merge…)
 ├── scripts/                  ← Node helper scripts (asset sync, generators, resume/PDF/DOCX tooling)
 ├── supabase/                 ← schema.sql + seed.sql for the optional backend
@@ -88,7 +88,8 @@ portfolio/
     ├── styles/
     │   ├── _variables.scss   ← SCSS tokens (palette, type scale, spacing, breakpoints, layout)
     │   ├── _mixins.scss      ← breakpoints, glass, glass-card, buttons, tech-badge, container…
-    │   └── _animations.scss  ← keyframes + .reveal / .revealed / .delay-N
+    │   ├── _animations.scss  ← keyframes + .reveal / .revealed / .delay-N
+    │   └── workstation-chassis.scss ← global styles for the Workstation chassis SVGs (scoped under .chassis-svg; listed in angular.json "styles")
     ├── environments/environment.ts ← Supabase URL + publishable key + table names
     ├── robots.txt, sitemap.xml, googlec54f809aee227ae7.html (Search Console)
     ├── assets/
@@ -112,7 +113,7 @@ portfolio/
         │   ├── theme.service.ts       ← light/dark signal, localStorage, View Transitions ripple
         │   ├── scroll.service.ts      ← activeSection / isScrolled signals, scrollTo(), return-to-section
         │   ├── translate.service.ts   ← t(), tArray(), section()
-        │   └── workstation.service.ts ← Workstation lab state (staged vs applied config, computed thermals)
+        │   └── workstation.service.ts ← Workstation lab state (staged vs applied config, computed thermals); static data lives in pages/workstation/data/
         ├── utils/
         │   ├── constants.ts           ← AppRoutes path map
         │   ├── viewport.util.ts       ← initRevealObserver, observeNewElements, initSectionStageObserver, initScrollSpotlight
@@ -123,14 +124,12 @@ portfolio/
         │   ├── footer/        ← copyright, back-to-top
         │   ├── starfield/     ← global 2D-canvas star background (fixed, behind everything)
         │   ├── hero-sphere/   ← 2D-canvas "3D" tech sphere with orbiting satellites
-        │   ├── scroll-rail/   ← right-edge vertical scroll journey with section waypoints
-        │   └── live-telemetry/← 3-mode canvas visualiser (AWS / time-series / ML) — currently NOT mounted
+        │   └── scroll-rail/   ← right-edge vertical scroll journey with section waypoints
         └── pages/
             ├── main-portfolio/ ← shell that stacks every home-page section
             ├── hero/ about/ experience/ projects/ runmate/ publications/ education/ contact/
             ├── projects/project-details/         ← /project/:slug
             ├── publications/publication-details/ ← /publication/:slug
-            ├── skills/        ← standalone skills grid — currently NOT mounted (skills live in About)
             └── workstation/   ← isolated PC-build lab (own navbar, footer, i18n, 4 child routes)
 ```
 
@@ -156,7 +155,7 @@ Defined in `src/app/routing/app.routes.ts`; path strings come from `AppRoutes` i
 **Slug rule** (used by `getProjectBySlug` / `getPublicationBySlug`):
 `name.toLowerCase().replace(/[^a-z0-9]+/g, '-')` — e.g. `"KEIAI Order App"` → `keiai-order-app`. Renaming a project changes its URL.
 
-All routes are eagerly loaded (no `loadComponent`).
+Only `MainPortfolioComponent` is eager. The project and publication detail pages use `loadComponent`, and `/workstation` uses `loadChildren` to pull in `pages/workstation/workstation.routes.ts` (`WORKSTATION_ROUTES`), so the Workstation lab is a separate chunk. The initial bundle is about 713 kB (about 167 kB over the wire).
 
 ### Workstation isolation
 `AppComponent.isWorkstation` is true when the URL contains `/workstation` or `/pc_config`. In that case the portfolio navbar, footer and reading-progress bar are hidden and the Workstation shell renders its own navbar/footer. The starfield and noise overlay stay.
@@ -204,7 +203,7 @@ There is no separate Skills section on the page — skills are rendered as tabs 
 SupabaseService ── GET portfolio_documents?id=eq.main ──► remoteDocument signal (not yet consumed)
        │
        ├── POST research_inquiries   ◄── ContactComponent.onSubmit()
-       └── POST portfolio_views      ◄── Publications, PublicationDetails, LiveTelemetry (trackEvent)
+       └── POST portfolio_views      ◄── Publications, PublicationDetails (trackEvent)
 
 en.ts (EN) ──► TranslateService.t('a.b') / tArray() / section() ──► templates
 ThemeService (signal) ──► <html data-theme="light|dark"> + localStorage 'portfolio-theme'
@@ -225,7 +224,7 @@ Project screenshots are resolved with `getProjectScreenshots(key)` from the gene
 - `fetchPortfolioDocument<T>(rowId = 'main')` — reads the `data` JSONB column; sets `connected` on success.
 - `submitInquiry(payload)` — inserts into `research_inquiries` (topic defaults to `Portfolio Contact`).
 - `trackEvent(eventType, target)` — fire-and-forget insert into `portfolio_views`; appends the visitor's IANA time zone to `target`.
-- Tracked event types: `research_section_view`, `paper_link_click`, `bibtex_copy`, `paper_view`, `viz_mode`.
+- Tracked event types: `research_section_view`, `paper_link_click`, `bibtex_copy`, `paper_view`.
 
 ### Contact form
 `ContactComponent.onSubmit()` sends to Supabase **and** Web3Forms (`api.web3forms.com/submit`) in parallel. It reports success if either succeeds; the form clears and a success state shows for 5 s. The email row copies the address to the clipboard and opens Gmail compose.
@@ -274,6 +273,8 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
   Subpages stage changes and show "Staged" tags, but have no apply buttons of their own. Don't add second copies of these controls.
 - **State:** `WorkstationService` holds signals for the active rig preset (`darkflash-leo`, `deepcool-matrexx40`, `maxcool-mc5`), selected CPU / cooler / GPU / fan model / RAM, and a **staged vs applied** pattern for airflow layout, fan speed profile and top-fan directions (`stage…()` → `apply…()` / `applyAllPendingChanges()` / `discardPendingChanges()`). Computed signals derive fan RPM, intake/exhaust CFM, net pressure, condition reports and trade-off analysis.
 - **Models:** `models/workstation.models.ts`.
+- **Data and calculations:** `WorkstationService` only holds signals and the stage/apply actions. Its `get…()` methods delegate to plain functions: hardware tables in `pages/workstation/data/*.data.ts` (rig presets, specs and vitals, airflow layouts and speed profiles, hardware options, benchmarks) and the condition-report maths in `pages/workstation/utils/workstation-thermals.util.ts`. Edit hardware data there, not in the service.
+- **Simulation page:** `simulation/workstation-simulation.*` keeps the toolbar, the `<svg class="chassis-svg">` with its gradient `<defs>`, and the hardware dropdowns. Child components render the rest: one per chassis layout in `simulation/chassis/` (attribute selectors on SVG `<g>`, such as `g[appWsChassisStandardMesh]`), `simulation-inspector/` and `condition-report/`. All of them extend `WorkstationSimulationBase` (`workstation-simulation.base.ts`), so templates share the same bindings. Chassis styles are global, in `src/styles/workstation-chassis.scss`, because emulated encapsulation cannot reach across the four components.
 - **Strings:** `pages/workstation/i18n/workstation.i18n.ts` (`WorkstationI18n`, `WORKSTATION_I18N`), embedded into `EN.workstation`.
 
 ---
@@ -282,10 +283,9 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 
 | Component | Where used | Notes |
 |-----------|-----------|-------|
-| `StarfieldComponent` | `AppComponent` (global) | One fixed 2D canvas, ~65–130 stars + shooting stars, ~30–40 fps throttle, DPR 1.0, pauses when tab hidden or reduced motion, theme-aware colours, runs outside the Angular zone |
+| `StarfieldComponent` | `AppComponent` (global) | One fixed 2D canvas, ~65–130 stars + shooting stars, ~30–40 fps throttle, DPR 1.0, pauses when tab hidden or reduced motion, theme-aware colours |
 | `HeroSphereComponent` | `hero.html` | Canvas sphere with gold + cyan rings and 6 satellites (Angular, TypeScript, Node.js, AWS, Flutter, Docker); pointer parallax + drag-to-rotate; pauses offscreen via IntersectionObserver |
 | `ScrollRailComponent` | `main-portfolio.html` | Right-edge scroll depth + clickable waypoints |
-| `LiveTelemetryComponent` | — | Not mounted anywhere; emits `viz_mode` analytics if re-enabled |
 
 ---
 
@@ -348,8 +348,7 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 ## Known Limitations / TODOs
 
 - **Supabase document is fetched but unused.** `PortfolioService.remoteDocument` is set by `hydrateFromSupabase()`, but no getter reads it — the page always renders the hard-coded data. In addition, `seed.sql` uses keys `skillCategories` / `experiences` / `profile`, while `RemotePortfolioDocument` expects `skills` / `experience`. Align the keys before wiring the getters to the remote document.
-- **Orphaned components:** `pages/skills/` and `shared-components/live-telemetry/` are not mounted anywhere. Either re-mount or delete them.
 - **Navigation lists drift:** navbar, `ScrollService.sections` and the scroll rail each keep their own section list (e.g. `runmate` and `education` are not in `ScrollService.sections`, so the navbar never highlights them).
 - **Hard-coded keys:** the Web3Forms access key and the Supabase publishable key are committed in source. Both are public-by-design, but rotate them if abuse appears.
-- **No unit tests** exist yet even though `npm test` is wired to `ng test`.
+- **Test coverage is thin.** Vitest runs through `@angular/build:unit-test` in jsdom (`npm test`, `npm run test:ci`, config in `tsconfig.spec.json` and the `test` target in `angular.json`). Specs cover `PortfolioService` slugs, the `WorkstationService` stage/apply flow and the contact form's success and error states. Pages and canvas components have none.
 - **`docs/googlec54f809aee227ae7.html`** is a stray copy of the Search Console token; only `src/googlec54f809aee227ae7.html` is served.
