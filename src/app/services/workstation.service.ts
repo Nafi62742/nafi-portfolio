@@ -201,7 +201,7 @@ export class WorkstationService {
     if (speedProfile === 'silent') dba = Math.max(18.5, dba - 7.5);
     if (speedProfile === 'turbo') dba = dba + 8.5;
     const acousticRating = Math.round(dba * 10) / 10;
-    let acousticCategory = 'Studio Quiet';
+    let acousticCategory: string;
     if (acousticRating <= 22) acousticCategory = 'Whisper Silent';
     else if (acousticRating <= 30) acousticCategory = 'Studio Quiet';
     else if (acousticRating <= 37) acousticCategory = 'Moderate Flow';

@@ -124,7 +124,7 @@ export class SupabaseService {
     const base: string = environment.supabaseUrl.replace(/\/+$/, '');
     const url: string = `${base}/rest/v1/${encodeURIComponent(environment.analyticsTable)}`;
 
-    let tz = '';
+    let tz: string;
     try {
       tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
     } catch {

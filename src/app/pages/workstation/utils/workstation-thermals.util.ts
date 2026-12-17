@@ -108,10 +108,10 @@ export function getConditionReport(
   const cpuLoadFormatted = `${Math.round(cpuLoadTemp)}°C${cpuLoadTemp >= 88 ? ' (Throttle Warning)' : ''}`;
 
   // GPU Load Calculations:
-  let gpuLoadFormatted = '';
-  let gpuBehavior = '';
-  let gpuAdvantage = '';
-  let gpuTradeoff = '';
+  let gpuLoadFormatted: string;
+  let gpuBehavior: string;
+  let gpuAdvantage: string;
+  let gpuTradeoff: string;
 
   if (gpuId === 'r7-360') {
     const r7T = speedProfile === 'silent' ? 66 : speedProfile === 'turbo' ? 56 : 61;
@@ -277,7 +277,7 @@ export function getConditionReport(
   const addedDba: number = activeTopFansCount === 0 ? 0 : activeTopFansCount === 1 ? 1.6 : 3.1;
   const finalDba: number = Math.max(16, Number((baseDba + coolerNoiseDelta + addedDba).toFixed(1)));
 
-  let acousticCategory: 'Whisper Silent' | 'Studio Quiet' | 'Moderate Flow' | 'High Performance Audible' = 'Studio Quiet';
+  let acousticCategory: 'Whisper Silent' | 'Studio Quiet' | 'Moderate Flow' | 'High Performance Audible';
   if (finalDba < 21) {
     acousticCategory = 'Whisper Silent';
   } else if (finalDba <= 27) {
@@ -288,7 +288,7 @@ export function getConditionReport(
     acousticCategory = 'High Performance Audible';
   }
 
-  let pressureType: 'Strong Positive' | 'Balanced Positive' | 'Neutral Airflow' | 'Negative Airflow' = 'Balanced Positive';
+  let pressureType: 'Strong Positive' | 'Balanced Positive' | 'Neutral Airflow' | 'Negative Airflow';
   if (netPressureCfm >= 40) {
     pressureType = 'Strong Positive';
   } else if (netPressureCfm > 0) {
