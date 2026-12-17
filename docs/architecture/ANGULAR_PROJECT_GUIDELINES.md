@@ -391,7 +391,6 @@ import { initRevealObserver } from '@utils/viewport.util';
 
 @Component({
   selector: 'app-main-page',
-  standalone: true,
   templateUrl: './main-page.component.html',
   styleUrls: ['./main-page.component.scss']
 })
@@ -427,8 +426,7 @@ Follow these steps when creating a new page section or feature:
    import { MyNewSectionComponent } from '@pages/my-new-section/my-new-section';
 
    @Component({
-     imports: [MyNewSectionComponent],
-     standalone: true
+     imports: [MyNewSectionComponent]
      // ...
    })
    ```

@@ -1,5 +1,5 @@
 # SYSTEM_ARCHITECTURE.md — Nafi Ahmed Portfolio
-> Angular 17 standalone portfolio (single-scroll home page + detail routes + Workstation lab). Read this before touching anything.
+> Angular 21 standalone portfolio (single-scroll home page + detail routes + Workstation lab). Read this before touching anything.
 >
 > **Last verified against code:** December 2026 (branch `dev`)
 
@@ -30,9 +30,9 @@ npm run build      # sync assets → production build → dist/portfolio/browser
 
 | Layer          | Choice                                                                 |
 |----------------|------------------------------------------------------------------------|
-| Framework      | Angular 17.3 — standalone components, no NgModules, `@if`/`@for` control flow |
-| Builder        | `@angular-devkit/build-angular:application` (esbuild)                  |
-| Language       | TypeScript 5.4, `strict: true`, `strictTemplates: true`                |
+| Framework      | Angular 21.2 — standalone components (the default), no NgModules, `@if`/`@for` control flow, Zone.js change detection via `provideZoneChangeDetection()` |
+| Builder        | `@angular/build:application` (esbuild); tests use `@angular/build:karma` |
+| Language       | TypeScript 5.9, `strict: true`, `strictTemplates: true`                |
 | State          | Angular Signals (`signal()`, `computed()`)                             |
 | Styling        | SCSS design system + CSS custom properties for theming; Tailwind 3 configured via PostCSS (tokens mapped to CSS vars) |
 | Graphics       | Native 2D Canvas (hero sphere, starfield) — no Three.js / WebGL        |
@@ -42,7 +42,7 @@ npm run build      # sync assets → production build → dist/portfolio/browser
 | Contact        | Web3Forms API + Supabase insert (in parallel)                          |
 | Icons / Fonts  | FontAwesome 6.6 (cdnjs) · Inter, Host Grotesk, Fira Code, Azeret Mono (Google Fonts) |
 | Hosting        | Vercel (SPA rewrite, builds only from the `live` branch) + `@vercel/speed-insights` |
-| Linting        | ESLint 8 + `@angular-eslint` (TS + template accessibility rules)       |
+| Linting        | ESLint 8 (`.eslintrc.json`) + `@angular-eslint` 21 + typescript-eslint 8 (TS + template accessibility rules) |
 
 ---
 
@@ -350,5 +350,6 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 - **Supabase document is fetched but unused.** `PortfolioService.remoteDocument` is set by `hydrateFromSupabase()`, but no getter reads it — the page always renders the hard-coded data. In addition, `seed.sql` uses keys `skillCategories` / `experiences` / `profile`, while `RemotePortfolioDocument` expects `skills` / `experience`. Align the keys before wiring the getters to the remote document.
 - **Navigation lists drift:** navbar, `ScrollService.sections` and the scroll rail each keep their own section list (e.g. `runmate` and `education` are not in `ScrollService.sections`, so the navbar never highlights them).
 - **Hard-coded keys:** the Web3Forms access key and the Supabase publishable key are committed in source. Both are public-by-design, but rotate them if abuse appears.
+- **Bundle budget warning.** Since the Angular 20/21 upgrade the initial bundle is about 1.26 MB, over the 1.2 MB warning budget in `angular.json` (the 2 MB error budget still passes). All routes load eagerly; lazy-loading `/workstation` with `loadComponent` is the obvious fix.
 - **Test coverage is thin.** Karma + Jasmine is set up (`npm test`, `npm run test:ci`, config in `tsconfig.spec.json` and the `test` target in `angular.json`). Specs cover `PortfolioService` slugs, the `WorkstationService` stage/apply flow and the contact form's success and error states. Pages and canvas components have none.
 - **`docs/googlec54f809aee227ae7.html`** is a stray copy of the Search Console token; only `src/googlec54f809aee227ae7.html` is served.

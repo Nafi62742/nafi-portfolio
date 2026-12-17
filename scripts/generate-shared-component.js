@@ -34,7 +34,6 @@ import { Component } from '@angular/core';
  */
 @Component({
   selector: 'app-${kebabName}',
-  standalone: true,
   imports: [CommonModule],
   templateUrl: './${kebabName}.html',
   styleUrl: './${kebabName}.scss'
