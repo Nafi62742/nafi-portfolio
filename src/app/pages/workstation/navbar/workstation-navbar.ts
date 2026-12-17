@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { WORKSTATION_I18N, WorkstationI18n } from '../i18n/workstation.i18n';
@@ -13,6 +13,7 @@ import { ThemeService } from '@services/theme.service';
     selector: 'app-workstation-navbar',
     imports: [RouterModule],
     templateUrl: './workstation-navbar.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './workstation-navbar.scss'
 })
 export class WorkstationNavbarComponent {

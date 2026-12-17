@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { SupabaseService } from '@services/supabase.service';
@@ -32,6 +32,7 @@ interface Web3FormsResponse {
     selector: 'app-contact',
     imports: [CommonModule, FormsModule],
     templateUrl: './contact.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './contact.scss'
 })
 export class ContactComponent {

@@ -21,6 +21,8 @@ export default tseslint.config(
     ],
     processor: angular.processInlineTemplates,
     rules: {
+      // Temporarily off: the Angular 22 migration pins components to Eager change detection.
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
       '@angular-eslint/directive-selector': [
         'error',
         { type: 'attribute', prefix: 'app', style: 'camelCase' }

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { WorkstationSimulationBase } from '@pages/workstation/simulation/workstation-simulation.base';
 
@@ -10,6 +10,7 @@ import { WorkstationSimulationBase } from '@pages/workstation/simulation/worksta
     selector: 'app-ws-condition-report',
     imports: [CommonModule],
     templateUrl: './condition-report.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './condition-report.scss'
 })
 export class ConditionReportComponent extends WorkstationSimulationBase {}

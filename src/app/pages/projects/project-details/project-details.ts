@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -17,6 +17,7 @@ import { AppRoutes } from '@utils/constants';
     selector: 'app-project-details',
     imports: [CommonModule],
     templateUrl: './project-details.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './project-details.scss'
 })
 export class ProjectDetailsComponent implements OnInit, OnDestroy {

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { WORKSTATION_I18N, WorkstationI18n } from '../i18n/workstation.i18n';
@@ -19,6 +19,7 @@ import { WorkstationService } from '@services/workstation.service';
     selector: 'app-workstation-benchmarks',
     imports: [CommonModule, RouterModule],
     templateUrl: './workstation-benchmarks.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './workstation-benchmarks.scss'
 })
 export class WorkstationBenchmarksComponent implements OnInit {

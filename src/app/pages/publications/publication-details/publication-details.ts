@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { Publication, PublicationFigure } from '@models/portfolio.models';
@@ -19,6 +19,7 @@ type DetailSection = 'overview' | 'figures' | 'bibtex';
     selector: 'app-publication-details',
     imports: [CommonModule],
     templateUrl: './publication-details.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './publication-details.scss'
 })
 export class PublicationDetailsComponent implements OnInit, OnDestroy {

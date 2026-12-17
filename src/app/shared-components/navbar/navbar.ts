@@ -1,5 +1,5 @@
 
-import { AfterViewInit, Component, effect, ElementRef, inject, OnDestroy, QueryList, signal, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, effect, ElementRef, inject, OnDestroy, QueryList, signal, ViewChild, ViewChildren, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { ScrollService } from '@services/scroll.service';
@@ -14,6 +14,7 @@ import { TranslateService } from '@services/translate.service';
     selector: 'app-navbar',
     imports: [],
     templateUrl: './navbar.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './navbar.scss'
 })
 export class NavbarComponent implements AfterViewInit, OnDestroy {

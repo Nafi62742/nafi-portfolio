@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, inject, OnDestroy, signal, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, inject, OnDestroy, signal, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { Publication } from '@models/portfolio.models';
@@ -15,6 +15,7 @@ import { TranslateService } from '@services/translate.service';
     selector: 'app-publications',
     imports: [CommonModule, RouterLink],
     templateUrl: './publications.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './publications.scss'
 })
 export class PublicationsComponent implements AfterViewInit, OnDestroy {

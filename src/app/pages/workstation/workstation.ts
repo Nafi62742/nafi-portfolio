@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { WORKSTATION_I18N, WorkstationI18n } from './i18n/workstation.i18n';
@@ -24,6 +24,7 @@ import { WorkstationNavbarComponent } from './navbar/workstation-navbar';
         WorkstationFooterComponent
     ],
     templateUrl: './workstation.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './workstation.scss'
 })
 export class WorkstationComponent {

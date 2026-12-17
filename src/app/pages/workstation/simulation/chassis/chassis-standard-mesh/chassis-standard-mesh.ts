@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { WorkstationSimulationBase } from '@pages/workstation/simulation/workstation-simulation.base';
 
@@ -12,6 +12,7 @@ import { WorkstationSimulationBase } from '@pages/workstation/simulation/worksta
     // eslint-disable-next-line @angular-eslint/component-selector -- SVG children need an attribute selector on <g>
     selector: 'g[appWsChassisStandardMesh]',
     imports: [CommonModule],
+    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './chassis-standard-mesh.html'
 })
 export class ChassisStandardMeshComponent extends WorkstationSimulationBase {}

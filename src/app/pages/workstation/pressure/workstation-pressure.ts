@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { WORKSTATION_I18N, WorkstationI18n } from '../i18n/workstation.i18n';
@@ -14,6 +14,7 @@ import { WorkstationService } from '@services/workstation.service';
     selector: 'app-workstation-pressure',
     imports: [CommonModule, RouterModule],
     templateUrl: './workstation-pressure.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './workstation-pressure.scss'
 })
 export class WorkstationPressureComponent {
