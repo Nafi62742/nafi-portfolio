@@ -9,6 +9,27 @@ export const PROJECT_GALLERY_ASSETS: Record<string, string[]> = {
   "accountbook": [
     "assets/images/projects/accountbook/slide_1_overview.jpg"
   ],
+  "digimet": [
+    "assets/images/projects/digimet/slide_1_home.jpg",
+    "assets/images/projects/digimet/slide_2_xray_list.jpg",
+    "assets/images/projects/digimet/slide_3_xray_viewer.jpg",
+    "assets/images/projects/digimet/slide_4_emergency_info.jpg",
+    "assets/images/projects/digimet/slide_5_login.jpg"
+  ],
+  "digimed": [
+    "assets/images/projects/digimet/slide_1_home.jpg",
+    "assets/images/projects/digimet/slide_2_xray_list.jpg",
+    "assets/images/projects/digimet/slide_3_xray_viewer.jpg",
+    "assets/images/projects/digimet/slide_4_emergency_info.jpg",
+    "assets/images/projects/digimet/slide_5_login.jpg"
+  ],
+  "mamorun99": [
+    "assets/images/projects/digimet/slide_1_home.jpg",
+    "assets/images/projects/digimet/slide_2_xray_list.jpg",
+    "assets/images/projects/digimet/slide_3_xray_viewer.jpg",
+    "assets/images/projects/digimet/slide_4_emergency_info.jpg",
+    "assets/images/projects/digimet/slide_5_login.jpg"
+  ],
   "flourtopastry": [
     "assets/images/projects/flourtopastry/banner.png",
     "assets/images/projects/flourtopastry/cake_showcase.png",
@@ -122,6 +143,24 @@ export const PROJECT_GALLERY_ASSETS: Record<string, string[]> = {
   "voicerecordandplayer": [],
   "voicerecordplay": [],
   "voicerecordplayer": [],
+  "xorone": [
+    "assets/images/projects/xorone/slide_1_home_check_in.jpg",
+    "assets/images/projects/xorone/slide_2_management_hub.jpg",
+    "assets/images/projects/xorone/slide_3_attendance_log.jpg",
+    "assets/images/projects/xorone/slide_4_weekly_roster.jpg",
+    "assets/images/projects/xorone/slide_5_client_visit.jpg",
+    "assets/images/projects/xorone/slide_6_settings.jpg",
+    "assets/images/projects/xorone/slide_7_login.jpg"
+  ],
+  "baliyari": [
+    "assets/images/projects/xorone/slide_1_home_check_in.jpg",
+    "assets/images/projects/xorone/slide_2_management_hub.jpg",
+    "assets/images/projects/xorone/slide_3_attendance_log.jpg",
+    "assets/images/projects/xorone/slide_4_weekly_roster.jpg",
+    "assets/images/projects/xorone/slide_5_client_visit.jpg",
+    "assets/images/projects/xorone/slide_6_settings.jpg",
+    "assets/images/projects/xorone/slide_7_login.jpg"
+  ],
   "runmate": [
     "assets/images/runmate/slide_1_live_gps.jpg",
     "assets/images/runmate/slide_2_leaderboard.jpg",

@@ -4,6 +4,20 @@ Form: https://www.ismll.uni-hildesheim.de/apply/app/new/112
 Fields marked * are required. Uploads must be **one PDF each, at most 20 MB**. Documents sent by email are not considered.
 Values come from your full LaTeX CV, your profile docs and your professor emails. Items marked **[CHECK]** need a source document.
 
+## Target intake: Winter term 2027/28 (classes start 1 October 2027)
+
+| When | What |
+|---|---|
+| Now to Mar 2027 | Finish the CV PDF, the IELTS certificate (check its date: IELTS is valid 2 years), the Medium of Instruction letter, the XORGeek letter and the merged Additional documents PDF |
+| **1 Apr 2027** | Application portal opens for the winter term (the current form link may be for the summer term; use the one shown from 1 April) |
+| Early Apr 2027 | Submit. Decisions are rolling, so applying early means you can also apply for the visa early |
+| **30 Jun 2027** | Non-EU application deadline |
+| As soon as you're admitted | Accept the place, open and fund the blocked account (EUR 11,904), get insurance, apply for a student room |
+| Right after that | Apply for the visa via the Consular Services Portal (digital.diplo.de). Allow about 3 months |
+| Before the enrolment deadline (on your admission letter) | Post the enrolment documents, have the insurer send the M10 notice (university ID H0000707), pay EUR 439.85 |
+| Mid/late Sep 2027 | Fly to Germany. Register your address (Anmeldung) within 14 days, then see the foreigners' office (Ausländerbehörde) |
+| 1 Oct 2027 | Semester starts (lectures from about the 2nd week of October) |
+
 ## 1. Personal Information *
 
 | Field | Value |
@@ -50,7 +64,9 @@ From the certificate: Board of Intermediate and Secondary Education, Dhaka. HSC 
 
 ## 4. DA Advanced Track *
 
-Requires at least 30 credits of core ML courses **and** an ML-related BSc thesis. Your thesis qualifies, but count your ML credits on the transcript first. If they are under 30, answer **No**.
+Requires at least 30 credits of core ML courses **and** an ML-related BSc thesis.
+
+**Answer: No.** Core ML on the transcript = AI 3 + AI Lab 0.75 + Pattern Recognition 3 + PR Lab 0.75 + Digital Image Processing 3 + DIP Lab 0.75 + Soft Computing 3 + SC Lab 0.75 = **15 credits** (21 even counting both thesis courses). Under 30.
 
 ## 5. Prior Studies #1 * (B.Sc. at AUST)
 
@@ -63,24 +79,24 @@ Requires at least 30 credits of core ML courses **and** an ML-related BSc thesis
 | Degree * | Bachelor of Science |
 | Subject * | Computer Science and Engineering |
 | Status * | passed |
-| Start date * | Fall semester 2018 (registration no. 180204017) **[CHECK exact start month]** |
+| Start date * | 02 January 2019 (enrolment semester Fall 2018, per transcript) |
 | End date | 13 June 2023 (degree awarded; academic requirements fulfilled in the Spring Semester 2022 session) |
-| Credit points obtained so far | total credit hours on the transcript (AUST CSE is about 160) **[CHECK]** |
-| Total credit points required | same as above |
+| Credit points obtained so far | 161.25 |
+| Total credit points required | 161.25 |
 | Grading scheme * | gpa 4-1 |
 | Best possible mark * | 4.00 |
-| Minimum mark to pass * | 2.20 **[CHECK the overall pass CGPA on the transcript; per course it is 2.00 (D)]** |
+| Minimum mark to pass * | 2.20 ("Minimum CGPA required for the Degree" on transcript p.1) |
 | Mark achieved * | 3.208 |
-| Mark comment | Second Class Upper Division |
+| Mark comment | Merit position 61 of 102 graduates |
 | Number of vacation terms * | 0 |
 | Number of internship terms * | 0 (the XORGeek internship was after graduation) |
 | Completely English Program | Yes |
 | Thesis title | Traditional Bengali Food Classification and Calorie Measurement Using Machine Learning |
 | Abstract | see below |
-| Thesis mark | grade from the transcript **[CHECK]** |
-| Thesis credit points | from the transcript **[CHECK]** |
+| Thesis mark | 3.875 (CSE 4100 Project and Thesis-I: A / 3.75; CSE 4250 Project & Thesis-II: A+ / 4.00) |
+| Thesis credit points | 6.0 (3.0 + 3.0) |
 | Link to full document | JSTR article URL, if it is public |
-| Degree Certificate / Transcript (pdf) * | **Degree-Certificate-Nafi-Ahmed.pdf** (ready) **+ your full transcript**, merged into one PDF |
+| Degree Certificate / Transcript (pdf) * | **Degree-and-Transcript-Nafi-Ahmed.pdf** (ready: degree certificate + watermark-free transcript, 4 pages) |
 
 From the degree certificate: Ahsanullah University of Science and Technology, Bachelor of Science in Computer Science and Engineering, registration no. 180204017. Awarded 13 June 2023, CGPA 3.208 on a scale of 4. Certificate no. 21331, signed under seal on 14 May 2025.
 
@@ -98,10 +114,67 @@ The form says admission rests mostly on your bachelor's degree and on how broad 
 - Minimum mark to pass *: 2.00
 - Unit: credits (each course lists credit hours on the AUST transcript)
 
-Find these on your transcript:
-- **Data Analytics:** Artificial Intelligence (+ lab), Machine Learning / Pattern Recognition, Data Mining, Digital Image Processing / Computer Vision, Neural Networks, Thesis / Project
-- **Math:** Differential and Integral Calculus, Linear Algebra / Matrices, Vector Analysis, Complex Variables, Probability and Statistics, Discrete Mathematics, Numerical Methods
-- **Programming:** Structured Programming (C), Object-Oriented Programming (Java/C++), Data Structures, Algorithms, Database Systems, Software Engineering, Operating Systems, Computer Networks, Compiler Design, Web/Software Development labs
+Exact names, marks and credits from the transcript (unit: **Credits**; enter the grade point, which is what the 4.00 scale means):
+
+**Data Analytics courses**
+
+| Course name | Mark | Credits |
+|---|---|---|
+| Artificial Intelligence | 2.0 (D) | 3.0 |
+| Artifical Intelligence Lab *(sic, as printed)* | 3.75 (A) | 0.75 |
+| Pattern Recognition | 2.0 (D) | 3.0 |
+| Pattern Recognition Lab | 3.5 (A-) | 0.75 |
+| Digital Image Processing | 3.25 (B+) | 3.0 |
+| Digital Image Processing Lab | 3.5 (A-) | 0.75 |
+| Soft Computing | 2.25 (C) | 3.0 |
+| Soft Computing Lab | 3.75 (A) | 0.75 |
+| Database | 4.0 (A+) | 3.0 |
+| Distributed Database Systems | 3.0 (B) | 3.0 |
+| Project and Thesis-I | 3.75 (A) | 3.0 |
+| Project & Thesis-II | 4.0 (A+) | 3.0 |
+
+**Math courses**
+
+| Course name | Mark | Credits |
+|---|---|---|
+| Mathematics-I | 2.0 (D) | 3.0 |
+| Mathematics-II | 2.25 (C) — passed as backlog Fall 2020 (first attempt F) | 3.0 |
+| Mathematics-III | 3.25 (B+) | 3.0 |
+| Mathematics-IV | 3.5 (A-) | 3.0 |
+| Discrete Mathematics | 2.75 (B-) | 3.0 |
+| Numerical Methods | 3.75 (A) | 3.0 |
+| Numerical Methods Lab | 4.0 (A+) | 0.75 |
+| Mathematical Analysis for Computer Science | 4.0 (A+) | 3.0 |
+
+**Programming courses**
+
+| Course name | Mark | Credits |
+|---|---|---|
+| Elementary Structured Programming | 3.75 (A) | 3.0 |
+| Elementary Structured Programming Lab | 4.0 (A+) | 1.5 |
+| Object Oriented Programming | 2.0 (D) | 3.0 |
+| Object Oriented Programming Lab | 3.5 (A-) | 1.5 |
+| Data Structures | 4.0 (A+) | 3.0 |
+| Data Structures Lab | 4.0 (A+) | 1.5 |
+| Algorithms | 3.0 (B) | 3.0 |
+| Algorithms Lab | 3.25 (B+) | 1.5 |
+| Software Development-I | 4.0 (A+) | 1.5 |
+| Software Development-II | 3.5 (A-) | 0.75 |
+| Software Development-III | 4.0 (A+) | 0.75 |
+| Software Development-IV | 4.0 (A+) | 0.75 |
+| Software Development-V | 4.0 (A+) | 0.75 |
+| Database Lab | 3.75 (A) | 1.5 |
+| Operating System | 2.75 (B-) | 3.0 |
+| Operating System Lab | 4.0 (A+) | 1.5 |
+| Information System Design and Software Engineering | 2.5 (C+) | 3.0 |
+| Information System Design and Software Engineering Lab | 3.75 (A) | 0.75 |
+| Formal Languages and Compilers | 2.25 (C) | 3.0 |
+| Formal Languages and Compilers Lab | 4.0 (A+) | 0.75 |
+| Assembly Language Programming | 3.25 (B+) | 1.5 |
+| Computer Networks | 2.25 (C) | 3.0 |
+| Computer Networks Lab | 3.5 (A-) | 1.5 |
+
+The form shows 5 rows per section; it likely adds rows as you fill them. If it caps at 5, prioritise the theory courses and list the rest in your CV.
 
 ## 7. English Proficiency #1 *
 
@@ -121,7 +194,7 @@ Suggested order:
 3. Employment / experience letter from XORGeek (Software Developer, Aug 2023 to present; intern, Jun to Jul 2023)
 4. Recommendation letters, if you have any (for example Prof. Dr. Mamunur Rashid, BOU)
 5. Medium of Instruction letter from AUST
-6. APS certificate, if you already have one (often required for Bangladeshi applicants; check the program page)
+6. (No APS certificate needed: Hildesheim requires it only for degrees from China, Vietnam, Mongolia and India)
 7. Passport ID page
 
 ## 9. Account

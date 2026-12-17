@@ -43,6 +43,91 @@
   line-height: 1.6;
 }
 
+/* ── Search ───────────────────────────────────────────────────────── */
+.projects-search {
+  position: relative;
+  max-width: 380px;
+  margin: 0 auto 1.1rem;
+
+  .search-icon {
+    position: absolute;
+    left: 0.95rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.6rem 2.4rem 0.6rem 2.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--pc-border);
+  background: var(--pc-surface);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+  -webkit-appearance: none;
+  appearance: none;
+
+  &::placeholder { color: var(--text-muted); }
+
+  /* The custom clear button replaces the browser's own */
+  &::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+
+  &:focus {
+    outline: none;
+    border-color: var(--hero-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--hero-accent) 18%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-outline);
+    outline-offset: 2px;
+  }
+
+  /* 16px on phones so iOS does not zoom in on focus */
+  @media (max-width: 767px) { font-size: 1rem; }
+}
+
+.search-clear {
+  position: absolute;
+  right: 0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 200ms ease;
+
+  &:hover { color: var(--text-primary); }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-outline);
+    outline-offset: 1px;
+  }
+}
+
+.projects-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2.5rem 1rem 1rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
 /* ── Origin filter (text tabs) ────────────────────────────────────── */
 .projects-filter {
   display: flex;
@@ -103,15 +188,26 @@
   @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5;
 }
 
-.projects-grid:not(.is-inview) .pcard {
+/*
+ * Scroll reveal: each card animates whenever it enters the viewport, in either
+ * scroll direction. `.reveal-ready` is added by the component once its observer
+ * is running, so without JS or IntersectionObserver every card stays visible.
+ * `.is-shown` is toggled per card; `.from-top` marks cards entering while
+ * scrolling up. `--d` is the stagger index within one batch of entering cards.
+ */
+.projects-grid.reveal-ready .pcard {
   opacity: 0;
-  transform: translateY(16px);
-}
 
-.projects-grid.is-inview .pcard {
-  /* `backwards` so the finished animation never overrides other transforms */
-  animation: pcardIn 560ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  animation-delay: calc(var(--i, 0) * 70ms);
+  &.is-shown {
+    opacity: 1;
+    /* `backwards` so the finished animation never overrides the hover transform */
+    animation: pcardIn 560ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--d, 0) * 70ms);
+  }
+
+  &.is-shown.from-top {
+    animation-name: pcardInDown;
+  }
 }
 
 @keyframes pcardIn {
@@ -119,19 +215,36 @@
   to   { opacity: 1; transform: none; }
 }
 
+@keyframes pcardInDown {
+  from { opacity: 0; transform: translateY(-16px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Phones: one column, so a shorter move, duration and stagger keep it snappy */
+@keyframes pcardInSm {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes pcardInDownSm {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: none; }
+}
+
 @media (max-width: 767px) {
-  .projects-grid.is-inview .pcard {
+  .projects-grid.reveal-ready .pcard.is-shown {
+    animation-name: pcardInSm;
     animation-duration: 380ms;
-    animation-delay: calc(var(--i, 0) * 35ms);
+    animation-delay: calc(var(--d, 0) * 45ms);
+
+    &.from-top { animation-name: pcardInDownSm; }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .projects-grid .pcard,
-  .projects-grid:not(.is-inview) .pcard,
-  .projects-grid.is-inview .pcard {
+  .projects-grid.reveal-ready .pcard,
+  .projects-grid.reveal-ready .pcard.is-shown {
     opacity: 1;
-    transform: none;
     animation: none;
   }
 }

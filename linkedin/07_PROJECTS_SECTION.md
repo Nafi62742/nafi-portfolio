@@ -34,7 +34,26 @@ Marathon tracking and race management platform for iOS, Android and a web admin,
 Tech: Flutter, Dart, GetX, Firebase Realtime Database, Cloud Functions, SSLCommerz
 ```
 
-### 2. Koyama Shokai
+### 2. XorOne
+
+- **Name:** `XorOne – Employee HR & Attendance App`
+- **Associated with:** Software Developer, XORGeek
+- **Skills:** Flutter · Dart · Riverpod · REST APIs · Firebase Cloud Messaging · Mobile Application Development
+- **Media:** the Play Store link from the portfolio project page · screenshots in `xorone/` (7)
+
+```
+Employee self-service HR app for companies on the XorOne HRM platform, live on Google Play. I built the Flutter app almost entirely on my own, from architecture to Play Store release.
+
+• GPS-verified check-in and check-out with optional Face ID / fingerprint, a live shift timer, attendance calendar, weekly roster and holidays
+• Leave requests with attachments, client-site visits with location and site photos, payslips as PDF and salary advances
+• Admin and HR approvals for attendance, leave, corrections, overtime and visits, plus company notices with push notifications
+• Multi-company sign-in, on-device shift and break reminders, and 5 languages including Arabic right-to-left
+• 38 test files, including contract tests against the API specification
+
+Tech: Flutter, Dart, Riverpod, REST API, Firebase Cloud Messaging, Geolocator
+```
+
+### 3. Koyama Shokai
 
 - **Name:** `Koyama Shokai – Hospital Delivery Management System`
 - **Associated with:** Software Developer, XORGeek
@@ -53,7 +72,7 @@ Delivery request system for a Japanese company that supplies linen and patient i
 Tech: Angular, TypeScript, RxJS, Tailwind CSS, AWS (Lambda, API Gateway, S3, CloudFront)
 ```
 
-### 3. Pet Auction Platform
+### 4. Pet Auction Platform
 
 - **Name:** `Pet Auction Platform – Web & Mobile Live Bidding`
 - **Associated with:** Software Developer, XORGeek
@@ -71,7 +90,7 @@ Pet auction and adoption platform for a Japanese client, with a web app and a mo
 Tech: Angular, Flutter, Dart, Python, AWS DynamoDB
 ```
 
-### 4. Gram Stain Atlas
+### 5. Gram Stain Atlas
 
 - **Name:** `Gram Stain Atlas – Medical Microbiology App`
 - **Associated with:** Software Developer, XORGeek
@@ -89,7 +108,7 @@ Mobile reference app for Gram staining, built for a Japanese medical institution
 Tech: Flutter, Dart, SQLite
 ```
 
-### 5. KEIAI Order App
+### 6. KEIAI Order App
 
 - **Name:** `KEIAI Order App – Product Ordering for Web & Mobile`
 - **Associated with:** Software Developer, XORGeek
@@ -106,7 +125,7 @@ Ordering app for KEIAI, a Japanese prosthetics and medical products company, bui
 Tech: Flutter, Dart, REST APIs
 ```
 
-### 6. Izumi
+### 7. Izumi
 
 - **Name:** `Izumi – Car Repair & Delivery Management`
 - **Associated with:** Software Developer, XORGeek
@@ -123,7 +142,7 @@ Internal operations platform for a Japanese car repair company, covering each re
 Tech: Angular, Python, AWS DynamoDB
 ```
 
-### 7. Ginsen
+### 8. Ginsen
 
 - **Name:** `Ginsen – Dynamic Form Management System`
 - **Associated with:** Software Developer, XORGeek
@@ -141,7 +160,25 @@ Form management system for a Japanese organization. Admins design their own form
 Tech: HTML5, Python, AWS DynamoDB
 ```
 
-### 8. Account Book (internship)
+### 9. Mamorun 99 (守るん99)
+
+- **Name:** `Mamorun 99 – Family Health & X-ray Records App`
+- **Associated with:** Software Developer, XORGeek
+- **Skills:** Flutter · Dart · Mobile Application Development · iOS Development
+- **Media:** the Play Store and App Store links from the portfolio project page · screenshots in `digimet/` (5)
+- Your role was a smaller front-end contribution, so the bullets describe the app first and keep your part specific.
+
+```
+Medical app for DIGIMED, K.K. in Japan, live on Google Play and the App Store. Families keep health details, medication history and emergency contacts in one place, and patients can request and view their own X-ray (DICOM) images on their phone.
+
+• Contributed to the Flutter front end as part of the XORGeek team
+• Built the sign-out and automatic sign-out flow
+• Fixed splash screen, iOS start-up and network issues, and upgraded the app to Flutter 3.44 with its iOS build fixes
+
+Tech: Flutter, Dart, AWS Cognito, Firebase Cloud Messaging, GetX, Provider
+```
+
+### 10. Account Book (internship)
 
 - **Name:** `Account Book – Personal Finance App`
 - **Associated with:** Software Development Intern, XORGeek
@@ -166,7 +203,7 @@ Tech: Flutter, Dart, Firebase Auth, Cloud Firestore, GetX, Provider
 
 If any of these were AUST course projects, set **Associated with** to your AUST education entry. If any were built at XORGeek, use the XORGeek role instead.
 
-### 9. MELO
+### 11. MELO
 
 - **Name:** `MELO – Jewelry Shop & Admin Dashboard`
 - **Skills:** TypeScript · Supabase · PostgreSQL · Tailwind CSS · E-Commerce
@@ -188,7 +225,7 @@ Admin dashboard (live on Supabase / PostgreSQL)
 Tech: TypeScript, Supabase, PostgreSQL, Tailwind CSS, Vercel
 ```
 
-### 10. RemindLy
+### 12. RemindLy
 
 - **Name:** `RemindLy – Offline Reminder & Routine App`
 - **Skills:** Flutter · Dart · SQLite · Mobile Application Development
@@ -206,7 +243,7 @@ Personal project: a reminder, daily routine and workout tracker that works fully
 Tech: Flutter, Dart, SQLite, local notifications
 ```
 
-### 11. Pabo Kothay
+### 13. Pabo Kothay
 
 - **Name:** `Pabo Kothay – Local Business Finder for Tourists`
 - **Skills:** Android Development · Java · Firebase · Mobile Application Development
@@ -223,7 +260,7 @@ Android app (the name is Bengali for "Where will I find it?") that helps tourist
 Tech: Java, Android SDK, Firebase Realtime Database
 ```
 
-### 12. Nearest Area Finder
+### 14. Nearest Area Finder
 
 - **Name:** `Nearest Area Finder – Location Proximity App`
 - **Skills:** Flutter · Dart · Algorithms · Geolocation
@@ -239,7 +276,7 @@ Flutter app that takes a location and ranks a set of known places from nearest t
 Tech: Flutter, Dart
 ```
 
-### 13. Voice Record & Play
+### 15. Voice Record & Play
 
 - **Name:** `Voice Record & Play – Android Audio Recorder`
 - **Skills:** Android Development · Java · Android SDK
@@ -255,7 +292,7 @@ Native Android app for recording, managing and playing back voice recordings, fu
 Tech: Java, Android SDK
 ```
 
-### 14. Get Fund
+### 16. Get Fund
 
 - **Name:** `Get Fund – Crowdfunding & Pitch Platform`
 - **Skills:** C# · ASP.NET MVC · Microsoft SQL Server · Web Development
@@ -272,7 +309,7 @@ Crowdfunding platform that connects early-stage founders with investors.
 Tech: C#, ASP.NET MVC, Microsoft SQL Server
 ```
 
-### 15. Flour to Pastry
+### 17. Flour to Pastry
 
 - **Name:** `Flour to Pastry – Online Bakery Shop`
 - **Skills:** PHP · MySQL · HTML · CSS
@@ -289,7 +326,7 @@ Online shop for a real bakery, covering the full flow from browsing to checkout.
 Tech: PHP, MySQL, HTML, CSS
 ```
 
-### 16. School Management System
+### 18. School Management System
 
 - **Name:** `School Management System – Desktop Admin App`
 - **Skills:** Java · Microsoft SQL Server · Database Design
@@ -306,7 +343,7 @@ Java desktop app for running a school, with separate views for admins, teachers 
 Tech: Java, Microsoft SQL Server
 ```
 
-### 17. Reckless Seas
+### 19. Reckless Seas
 
 - **Name:** `Reckless Seas – C++ Boat Game`
 - **Skills:** C++ · Game Development
@@ -326,7 +363,7 @@ Tech: C++
 
 ## Optional
 
-### 18. This portfolio
+### 20. This portfolio
 
 - **Name:** `Personal Portfolio – nafi-ahmed.vercel.app`
 - **Skills:** Angular · TypeScript · HTML5 Canvas · Supabase · Web Performance
@@ -337,7 +374,7 @@ Tech: C++
 My portfolio site, designed and built from scratch in Angular 17 with standalone components and signals.
 
 What's on it
-• 17 projects with detail pages, screenshots and live store links: client work at XORGeek plus personal builds
+• 19 projects with detail pages, screenshots and live store links: client work at XORGeek plus personal builds
 • 3 peer-reviewed ML papers with abstracts, figures and one-click BibTeX citations
 • A RunMate Club showcase with a phone mockup, autoplay feature slides and a fullscreen gallery
 • A Workstation Lab that simulates airflow, case pressure and thermals for my PC builds, with stage-and-apply controls
@@ -356,5 +393,5 @@ Tech: Angular, TypeScript, SCSS, Tailwind CSS, Canvas 2D, Supabase, Vercel
 **Featured card version** (short):
 
 ```
-I'm a Software Developer at XORGeek in Dhaka with 3+ years building Flutter apps, Angular web apps and AWS backends. My portfolio shows 17 projects, including apps live on Google Play and the App Store and systems built for Japanese clients, along with my 3 peer-reviewed ML papers, my work experience and how to reach me.
+I'm a Software Developer at XORGeek in Dhaka with 3+ years building Flutter apps, Angular web apps and AWS backends. My portfolio shows 19 projects, including apps live on Google Play and the App Store and systems built for Japanese clients, along with my 3 peer-reviewed ML papers, my work experience and how to reach me.
 ```

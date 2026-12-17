@@ -214,7 +214,9 @@ WorkstationService (signals) ──► /workstation/* pages only
 
 ### PortfolioService
 Returns hard-coded arrays — this is the **source of truth for what is rendered**:
-`getSkillCategories()`, `getExperiences()`, `getProjects()` (17 projects, `office` | `personal`; an optional `logo` image replaces the FontAwesome `icon` on the card and detail header), `getProjectBySlug()`, `getPublications()`, `getPublicationBySlug()`, `getEducation()`, `getLeadership()`, `getRunMateData()`.
+`getSkillCategories()`, `getExperiences()`, `getProjects()` (19 projects, `office` | `personal`; an optional `logo` image replaces the FontAwesome `icon` on the card and detail header; logos come from the app stores, the live sites' web manifests or the project repos), `getProjectBySlug()`, `getPublications()`, `getPublicationBySlug()`, `getEducation()`, `getLeadership()`, `getRunMateData()`.
+
+The Projects section (`pages/projects/`) has a search box (every typed word must match the name, type, description, tech or platforms; tab counts follow the search and all matches are shown) and the origin filter. Cards use a per-card scroll reveal: an `IntersectionObserver`, created outside Angular, adds `.is-shown` when a card enters the viewport and removes it when the card fully leaves, so the entrance replays in both directions (`.from-top` when the page scrolled up within the last 250 ms). Cards entering together are staggered through `--d`. Each card carries `data-key` (filter + slug) because Angular's `@for` can reuse a card element for another project; a mismatch with the stored `shownKey` resets the card so it animates again.
 
 Project screenshots are resolved with `getProjectScreenshots(key)` from the generated asset map, so dropping images into `src/assets/images/projects/<key>/` is enough (after the asset sync runs).
 

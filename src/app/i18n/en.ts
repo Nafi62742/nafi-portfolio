@@ -137,6 +137,12 @@ export interface TranslationSchema {
     reach_web:     string;
     reach_cloud:   string;
     reach_game:    string;
+    search_label:       string;
+    search_placeholder: string;
+    search_clear:       string;
+    no_results:         string;
+    results_one:        string;
+    results_tpl:        string;
   };
   runmate: {
     section_label:   string;
@@ -422,7 +428,13 @@ export const EN: TranslationSchema = {
     reach_mobile:  'Mobile',
     reach_web:     'Web',
     reach_cloud:   'Cloud',
-    reach_game:    'Game'
+    reach_game:    'Game',
+    search_label:       'Search projects',
+    search_placeholder: 'Search by name, tech or platform',
+    search_clear:       'Clear search',
+    no_results:         'No projects match “{query}”.',
+    results_one:        '1 project found',
+    results_tpl:        '{count} projects found'
   },
   runmate: {
     section_label:   'Featured Mobile Application',
