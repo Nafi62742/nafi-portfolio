@@ -6,9 +6,37 @@
       <p class="projects-subtitle">{{ subtitle }}</p>
     </div>
 
+    <!-- Search -->
+    <div class="projects-search" role="search">
+      <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+      <input
+        #searchInput
+        type="search"
+        class="search-input"
+        autocomplete="off"
+        spellcheck="false"
+        enterkeyhint="search"
+        [value]="query()"
+        [placeholder]="t.t('projects.search_placeholder')"
+        [attr.aria-label]="t.t('projects.search_label')"
+        (input)="onSearch($event)"
+        (keydown.escape)="clearSearch(searchInput)" />
+      @if (query()) {
+        <button
+          type="button"
+          class="search-clear"
+          [attr.aria-label]="t.t('projects.search_clear')"
+          [title]="t.t('projects.search_clear')"
+          (click)="clearSearch(searchInput)">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      }
+    </div>
+    <p class="sr-only" aria-live="polite">{{ resultsText() }}</p>
+
     <!-- Origin filter -->
     <div class="projects-filter" role="group" [attr.aria-label]="t.t('projects.filter_label')">
-      @for (f of filters; track f.key) {
+      @for (f of filters(); track f.key) {
         <button
           type="button"
           class="filter-tab"
@@ -21,9 +49,9 @@
       }
     </div>
 
-    <div #grid class="projects-grid" [class.is-inview]="inView()">
-      @for (card of visibleCards(); track filter() + '|' + card.slug; let i = $index) {
-        <article class="pcard" [style.--accent]="card.project.color" [style.--i]="i % initialCount">
+    <div #grid class="projects-grid">
+      @for (card of visibleCards(); track filter() + '|' + card.slug) {
+        <article #card class="pcard" [attr.data-key]="filter() + '|' + card.slug" [style.--accent]="card.project.color">
           <div class="pcard-head">
             <span class="pcard-icon" [class.has-logo]="!!card.project.logo" aria-hidden="true">
               @if (card.project.logo) {
@@ -57,7 +85,17 @@
       }
     </div>
 
-    @if (filteredCards().length > initialCount) {
+    @if (searching() && filteredCards().length === 0) {
+      <div class="projects-empty">
+        <p>{{ noResultsText() }}</p>
+        <button type="button" class="btn-toggle-projects" (click)="clearSearch(searchInput)">
+          <i class="fa-solid fa-xmark toggle-icon" aria-hidden="true"></i>
+          <span>{{ t.t('projects.search_clear') }}</span>
+        </button>
+      </div>
+    }
+
+    @if (!searching() && filteredCards().length > initialCount) {
       <div class="projects-toggle-row">
         <button type="button" (click)="toggleShowAll()" class="btn-toggle-projects">
           @if (!showAll()) {
