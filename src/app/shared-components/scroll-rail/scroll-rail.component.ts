@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, OnDestroy, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, inject, signal } from '@angular/core';
 
 import { ScrollService } from '@services/scroll.service';
 import { TranslateService } from '@services/translate.service';
@@ -18,7 +18,6 @@ interface ScrollWaypoint {
     selector: 'app-scroll-rail',
     imports: [CommonModule],
     templateUrl: './scroll-rail.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './scroll-rail.component.scss'
 })
 export class ScrollRailComponent implements AfterViewInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 
 import { ScrollService } from '@services/scroll.service';
 import { TranslateService } from '@services/translate.service';
@@ -25,7 +25,6 @@ interface HeroPillar {
     selector: 'app-hero',
     imports: [HeroSphereComponent],
     templateUrl: './hero.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './hero.scss'
 })
 export class HeroComponent {

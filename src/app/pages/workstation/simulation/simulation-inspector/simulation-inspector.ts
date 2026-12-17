@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component } from '@angular/core';
 
 import { WorkstationSimulationBase } from '@pages/workstation/simulation/workstation-simulation.base';
 
@@ -10,7 +10,6 @@ import { WorkstationSimulationBase } from '@pages/workstation/simulation/worksta
     selector: 'app-ws-simulation-inspector',
     imports: [CommonModule],
     templateUrl: './simulation-inspector.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './simulation-inspector.scss'
 })
 export class SimulationInspectorComponent extends WorkstationSimulationBase {}

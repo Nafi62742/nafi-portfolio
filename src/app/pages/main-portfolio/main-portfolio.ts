@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 
 import { AboutComponent } from '@pages/about/about';
 import { ContactComponent } from '@pages/contact/contact';
@@ -29,7 +29,6 @@ import { initRevealObserver, initScrollSpotlight, initSectionStageObserver } fro
         EducationComponent,
         ContactComponent
     ],
-    changeDetection: ChangeDetectionStrategy.Eager,
     templateUrl: './main-portfolio.html'
 })
 export class MainPortfolioComponent implements OnInit, OnDestroy {

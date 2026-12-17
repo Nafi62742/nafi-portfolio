@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, OnDestroy, QueryList, ViewChild, ViewChildren, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, ElementRef, NgZone, OnDestroy, QueryList, ViewChild, ViewChildren, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 
@@ -48,7 +48,6 @@ interface EnteringCard {
     selector: 'app-projects',
     imports: [RouterLink],
     templateUrl: './projects.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './projects.scss'
 })
 export class ProjectsComponent implements AfterViewInit, OnDestroy {

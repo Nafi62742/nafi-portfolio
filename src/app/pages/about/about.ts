@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { AfterViewInit, Component, ElementRef, inject, OnDestroy, QueryList, signal, ViewChild, ViewChildren, ChangeDetectionStrategy } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, inject, OnDestroy, QueryList, signal, ViewChild, ViewChildren } from "@angular/core";
 
 import { SkillCategory } from "@models/portfolio.models";
 import { PortfolioService } from "@services/portfolio.service";
@@ -29,7 +29,6 @@ export interface QuickFact {
     selector: "app-about",
     imports: [CommonModule],
     templateUrl: "./about.html",
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: "./about.scss"
 })
 export class AboutComponent implements AfterViewInit, OnDestroy {

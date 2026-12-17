@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, HostListener, NgZone, OnDestroy, ViewChild, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, NgZone, OnDestroy, ViewChild, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { RunMateData, RunMateSlide } from '@models/portfolio.models';
@@ -22,7 +22,6 @@ const SLIDE_MS: number = 5500;
     selector: 'app-runmate',
     imports: [RouterLink],
     templateUrl: './runmate.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './runmate.scss'
 })
 export class RunmateComponent implements AfterViewInit, OnDestroy {

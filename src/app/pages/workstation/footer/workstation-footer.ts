@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 
 import { WORKSTATION_I18N, WorkstationI18n } from '../i18n/workstation.i18n';
 import { TranslateService } from '@services/translate.service';
@@ -11,7 +11,6 @@ import { TranslateService } from '@services/translate.service';
     selector: 'app-workstation-footer',
     imports: [],
     templateUrl: './workstation-footer.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './workstation-footer.scss'
 })
 export class WorkstationFooterComponent {

@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { TranslateService } from '@services/translate.service';
@@ -11,7 +11,6 @@ import { TranslateService } from '@services/translate.service';
     selector: 'app-footer',
     imports: [RouterLink],
     templateUrl: './footer.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './footer.scss'
 })
 export class FooterComponent {

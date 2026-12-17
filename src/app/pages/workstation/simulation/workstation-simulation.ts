@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { ChassisDualChamberComponent } from '@pages/workstation/simulation/chassis/chassis-dual-chamber/chassis-dual-chamber';
@@ -29,7 +29,6 @@ import { WorkstationSimulationBase } from '@pages/workstation/simulation/worksta
         ConditionReportComponent
     ],
     templateUrl: './workstation-simulation.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './workstation-simulation.scss'
 })
 export class WorkstationSimulationComponent extends WorkstationSimulationBase {}

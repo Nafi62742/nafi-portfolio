@@ -8,8 +8,7 @@ import {
   PLATFORM_ID,
   ViewChild,
   effect,
-  inject,
-  ChangeDetectionStrategy
+  inject
 } from '@angular/core';
 
 import { ThemeService } from '@services/theme.service';
@@ -103,7 +102,6 @@ const RINGS: ReadonlyArray<RingSpec> = [
     selector: 'app-hero-sphere',
     imports: [],
     templateUrl: './hero-sphere.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './hero-sphere.component.scss'
 })
 export class HeroSphereComponent implements AfterViewInit, OnDestroy {

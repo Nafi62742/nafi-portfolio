@@ -8,8 +8,7 @@ import {
   PLATFORM_ID,
   ViewChild,
   effect,
-  inject,
-  ChangeDetectionStrategy
+  inject
 } from '@angular/core';
 
 import { ThemeService } from '@services/theme.service';
@@ -55,7 +54,6 @@ interface ShootingStar {
     selector: 'app-starfield',
     imports: [],
     templateUrl: './starfield.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './starfield.component.scss'
 })
 export class StarfieldComponent implements AfterViewInit, OnDestroy {

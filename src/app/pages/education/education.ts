@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, inject, OnDestroy, signal, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, inject, OnDestroy, signal, ViewChild } from '@angular/core';
 
 import { Education, Leadership } from '@models/portfolio.models';
 import { PortfolioService } from '@services/portfolio.service';
@@ -13,7 +13,6 @@ import { TranslateService } from '@services/translate.service';
     selector: 'app-education',
     imports: [CommonModule],
     templateUrl: './education.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './education.scss'
 })
 export class EducationComponent implements AfterViewInit, OnDestroy {

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, inject, OnDestroy, signal, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, inject, OnDestroy, signal, ViewChild } from '@angular/core';
 
 import { Experience } from '@models/portfolio.models';
 import { PortfolioService } from '@services/portfolio.service';
@@ -27,7 +27,6 @@ export interface ExperienceGroup {
     selector: 'app-experience',
     imports: [CommonModule],
     templateUrl: './experience.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './experience.scss'
 })
 export class ExperienceComponent implements AfterViewInit, OnDestroy {

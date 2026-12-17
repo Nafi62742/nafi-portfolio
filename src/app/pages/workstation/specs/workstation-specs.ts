@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 
 import { WORKSTATION_I18N, WorkstationI18n } from '../i18n/workstation.i18n';
@@ -75,7 +75,6 @@ const KEY_SPEC_COUNT: number = 4;
     selector: 'app-workstation-specs',
     imports: [CommonModule, RouterModule],
     templateUrl: './workstation-specs.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './workstation-specs.scss'
 })
 export class WorkstationSpecsComponent {
