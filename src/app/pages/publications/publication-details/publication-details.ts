@@ -16,11 +16,10 @@ type DetailSection = 'overview' | 'figures' | 'bibtex';
  * and displays its full abstract, figures, BibTeX citation, keywords, and external links.
  */
 @Component({
-  selector: 'app-publication-details',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './publication-details.html',
-  styleUrl: './publication-details.scss'
+    selector: 'app-publication-details',
+    imports: [CommonModule],
+    templateUrl: './publication-details.html',
+    styleUrl: './publication-details.scss'
 })
 export class PublicationDetailsComponent implements OnInit, OnDestroy {
   /** Signal holding the currently loaded publication, or null if not yet loaded. */

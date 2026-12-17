@@ -9,10 +9,9 @@ import { WorkstationSimulationBase } from '@pages/workstation/simulation/worksta
  * attribute selector; its styles live in src/styles/workstation-chassis.scss.
  */
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector -- SVG children need an attribute selector on <g>
-  selector: 'g[appWsChassisStandardMesh]',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './chassis-standard-mesh.html'
+    // eslint-disable-next-line @angular-eslint/component-selector -- SVG children need an attribute selector on <g>
+    selector: 'g[appWsChassisStandardMesh]',
+    imports: [CommonModule],
+    templateUrl: './chassis-standard-mesh.html'
 })
 export class ChassisStandardMeshComponent extends WorkstationSimulationBase {}

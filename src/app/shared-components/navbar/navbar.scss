@@ -9,11 +9,11 @@
     background: var(--navbar-bg) !important;
     backdrop-filter: none !important;
 
+    border-bottom: 1px solid var(--border-color) !important;
+    box-shadow: var(--navbar-shadow) !important;
     @media (min-width: 1024px) {
       backdrop-filter: blur(24px) !important;
     }
-    border-bottom: 1px solid var(--border-color) !important;
-    box-shadow: var(--navbar-shadow) !important;
   }
 }
 

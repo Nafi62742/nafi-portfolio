@@ -45,11 +45,10 @@ interface EnteringCard {
  *   change detection.
  */
 @Component({
-  selector: 'app-projects',
-  standalone: true,
-  imports: [RouterLink],
-  templateUrl: './projects.html',
-  styleUrl: './projects.scss'
+    selector: 'app-projects',
+    imports: [RouterLink],
+    templateUrl: './projects.html',
+    styleUrl: './projects.scss'
 })
 export class ProjectsComponent implements AfterViewInit, OnDestroy {
   @ViewChild('grid', { static: true })

@@ -11,11 +11,10 @@ import { TranslateService } from '@services/translate.service';
  * sliding active underline indicator, and scroll-based navigation.
  */
 @Component({
-  selector: 'app-navbar',
-  standalone: true,
-  imports: [],
-  templateUrl: './navbar.html',
-  styleUrl: './navbar.scss'
+    selector: 'app-navbar',
+    imports: [],
+    templateUrl: './navbar.html',
+    styleUrl: './navbar.scss'
 })
 export class NavbarComponent implements AfterViewInit, OnDestroy {
   @ViewChild('navLinksList', { static: false })

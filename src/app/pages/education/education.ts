@@ -10,11 +10,10 @@ import { TranslateService } from '@services/translate.service';
  * with scroll-triggered academic timeline and syllabus highlight animations.
  */
 @Component({
-  selector: 'app-education',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './education.html',
-  styleUrl: './education.scss'
+    selector: 'app-education',
+    imports: [CommonModule],
+    templateUrl: './education.html',
+    styleUrl: './education.scss'
 })
 export class EducationComponent implements AfterViewInit, OnDestroy {
   @ViewChild('educationRoot', { static: false })

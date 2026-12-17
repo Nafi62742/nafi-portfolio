@@ -8,11 +8,10 @@ import { TranslateService } from '@services/translate.service';
  * The active rig is already shown in the page header, so it is not repeated here.
  */
 @Component({
-  selector: 'app-workstation-footer',
-  standalone: true,
-  imports: [],
-  templateUrl: './workstation-footer.html',
-  styleUrl: './workstation-footer.scss'
+    selector: 'app-workstation-footer',
+    imports: [],
+    templateUrl: './workstation-footer.html',
+    styleUrl: './workstation-footer.scss'
 })
 export class WorkstationFooterComponent {
   /** i18n translation labels. */

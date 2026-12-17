@@ -29,11 +29,10 @@ interface Web3FormsResponse {
  * Contact section component with a working form submission and copy-to-clipboard email.
  */
 @Component({
-  selector: 'app-contact',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  templateUrl: './contact.html',
-  styleUrl: './contact.scss'
+    selector: 'app-contact',
+    imports: [CommonModule, FormsModule],
+    templateUrl: './contact.html',
+    styleUrl: './contact.scss'
 })
 export class ContactComponent {
   /** Bound to the name input field. */

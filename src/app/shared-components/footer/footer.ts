@@ -8,11 +8,10 @@ import { TranslateService } from '@services/translate.service';
  * (GitHub, LinkedIn, résumé, Workstation Lab, back to top).
  */
 @Component({
-  selector: 'app-footer',
-  standalone: true,
-  imports: [RouterLink],
-  templateUrl: './footer.html',
-  styleUrl: './footer.scss'
+    selector: 'app-footer',
+    imports: [RouterLink],
+    templateUrl: './footer.html',
+    styleUrl: './footer.scss'
 })
 export class FooterComponent {
   public readonly t = inject(TranslateService);

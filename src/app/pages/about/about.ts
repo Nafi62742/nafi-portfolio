@@ -26,11 +26,10 @@ export interface QuickFact {
  * About section component displaying bio text, key statistics, and categorized technical skills.
  */
 @Component({
-  selector: "app-about",
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: "./about.html",
-  styleUrl: "./about.scss",
+    selector: "app-about",
+    imports: [CommonModule],
+    templateUrl: "./about.html",
+    styleUrl: "./about.scss"
 })
 export class AboutComponent implements AfterViewInit, OnDestroy {
   @ViewChild("skillTabRail", { static: false })

@@ -99,11 +99,10 @@ const RINGS: ReadonlyArray<RingSpec> = [
  *   loop sleeps once the sphere is still
  */
 @Component({
-  selector: 'app-hero-sphere',
-  standalone: true,
-  imports: [],
-  templateUrl: './hero-sphere.component.html',
-  styleUrl: './hero-sphere.component.scss'
+    selector: 'app-hero-sphere',
+    imports: [],
+    templateUrl: './hero-sphere.component.html',
+    styleUrl: './hero-sphere.component.scss'
 })
 export class HeroSphereComponent implements AfterViewInit, OnDestroy {
   @ViewChild('canvasRef', { static: true })

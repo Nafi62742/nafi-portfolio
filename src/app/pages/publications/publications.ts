@@ -12,11 +12,10 @@ import { TranslateService } from '@services/translate.service';
  * with Supabase research-interest analytics (section view, DOI click, BibTeX copy).
  */
 @Component({
-  selector: 'app-publications',
-  standalone: true,
-  imports: [CommonModule, RouterLink],
-  templateUrl: './publications.html',
-  styleUrl: './publications.scss'
+    selector: 'app-publications',
+    imports: [CommonModule, RouterLink],
+    templateUrl: './publications.html',
+    styleUrl: './publications.scss'
 })
 export class PublicationsComponent implements AfterViewInit, OnDestroy {
   @ViewChild('publicationsRoot', { static: false })

@@ -9,10 +9,9 @@ import { WorkstationSimulationBase } from '@pages/workstation/simulation/worksta
  * attribute selector; its styles live in src/styles/workstation-chassis.scss.
  */
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector -- SVG children need an attribute selector on <g>
-  selector: 'g[appWsChassisDualChamber]',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './chassis-dual-chamber.html'
+    // eslint-disable-next-line @angular-eslint/component-selector -- SVG children need an attribute selector on <g>
+    selector: 'g[appWsChassisDualChamber]',
+    imports: [CommonModule],
+    templateUrl: './chassis-dual-chamber.html'
 })
 export class ChassisDualChamberComponent extends WorkstationSimulationBase {}

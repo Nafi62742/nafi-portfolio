@@ -7,10 +7,9 @@ import { WorkstationSimulationBase } from '@pages/workstation/simulation/worksta
  * Full thermal and airflow condition report for the applied configuration.
  */
 @Component({
-  selector: 'app-ws-condition-report',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './condition-report.html',
-  styleUrl: './condition-report.scss'
+    selector: 'app-ws-condition-report',
+    imports: [CommonModule],
+    templateUrl: './condition-report.html',
+    styleUrl: './condition-report.scss'
 })
 export class ConditionReportComponent extends WorkstationSimulationBase {}

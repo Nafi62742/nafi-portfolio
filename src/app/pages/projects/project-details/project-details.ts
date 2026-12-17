@@ -14,11 +14,10 @@ import { AppRoutes } from '@utils/constants';
  * interactive lightbox, architecture breakdown, and embedded YouTube video.
  */
 @Component({
-  selector: 'app-project-details',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './project-details.html',
-  styleUrl: './project-details.scss'
+    selector: 'app-project-details',
+    imports: [CommonModule],
+    templateUrl: './project-details.html',
+    styleUrl: './project-details.scss'
 })
 export class ProjectDetailsComponent implements OnInit, OnDestroy {
   /** Signal holding the currently loaded project, or null if not yet loaded. */

@@ -17,19 +17,18 @@ import { WorkstationSimulationBase } from '@pages/workstation/simulation/worksta
  * interactive component condition inspection, and dynamic thermal/aerodynamic condition reports.
  */
 @Component({
-  selector: 'app-workstation-simulation',
-  standalone: true,
-  imports: [
-    CommonModule,
-    RouterModule,
-    ChassisStandardMeshComponent,
-    ChassisMatrexx40Component,
-    ChassisMaxcoolMc5Component,
-    ChassisDualChamberComponent,
-    SimulationInspectorComponent,
-    ConditionReportComponent
-  ],
-  templateUrl: './workstation-simulation.html',
-  styleUrl: './workstation-simulation.scss'
+    selector: 'app-workstation-simulation',
+    imports: [
+        CommonModule,
+        RouterModule,
+        ChassisStandardMeshComponent,
+        ChassisMatrexx40Component,
+        ChassisMaxcoolMc5Component,
+        ChassisDualChamberComponent,
+        SimulationInspectorComponent,
+        ConditionReportComponent
+    ],
+    templateUrl: './workstation-simulation.html',
+    styleUrl: './workstation-simulation.scss'
 })
 export class WorkstationSimulationComponent extends WorkstationSimulationBase {}

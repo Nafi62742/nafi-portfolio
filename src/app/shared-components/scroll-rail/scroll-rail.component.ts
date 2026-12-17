@@ -15,11 +15,10 @@ interface ScrollWaypoint {
  * Visualises real-time scroll depth, active section, and clickable section waypoints.
  */
 @Component({
-  selector: 'app-scroll-rail',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './scroll-rail.component.html',
-  styleUrl: './scroll-rail.component.scss'
+    selector: 'app-scroll-rail',
+    imports: [CommonModule],
+    templateUrl: './scroll-rail.component.html',
+    styleUrl: './scroll-rail.component.scss'
 })
 export class ScrollRailComponent implements AfterViewInit, OnDestroy {
   private readonly scrollService = inject(ScrollService);

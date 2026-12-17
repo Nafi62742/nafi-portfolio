@@ -578,11 +578,11 @@
     gap: 0.4rem;
     font-family: 'Azeret Mono', monospace;
     font-size: 0.6rem;
-    @media (max-width: 767px) { font-size: 0.66rem; } /* ≥10.5px on phones */
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-muted);
+    @media (max-width: 767px) { font-size: 0.66rem; } /* ≥10.5px on phones */
 
     i { color: var(--hero-accent); }
   }

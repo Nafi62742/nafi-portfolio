@@ -10,11 +10,10 @@ import { ThemeService } from '@services/theme.service';
  * apply/discard controls live once in the page shell, not here.
  */
 @Component({
-  selector: 'app-workstation-navbar',
-  standalone: true,
-  imports: [RouterModule],
-  templateUrl: './workstation-navbar.html',
-  styleUrl: './workstation-navbar.scss'
+    selector: 'app-workstation-navbar',
+    imports: [RouterModule],
+    templateUrl: './workstation-navbar.html',
+    styleUrl: './workstation-navbar.scss'
 })
 export class WorkstationNavbarComponent {
   /** i18n translation labels. */

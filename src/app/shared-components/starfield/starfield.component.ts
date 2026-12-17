@@ -51,11 +51,10 @@ interface ShootingStar {
  * - Dark & light theme responsive color transitions
  */
 @Component({
-  selector: 'app-starfield',
-  standalone: true,
-  imports: [],
-  templateUrl: './starfield.component.html',
-  styleUrl: './starfield.component.scss'
+    selector: 'app-starfield',
+    imports: [],
+    templateUrl: './starfield.component.html',
+    styleUrl: './starfield.component.scss'
 })
 export class StarfieldComponent implements AfterViewInit, OnDestroy {
   @ViewChild('starfieldCanvas', { static: true })

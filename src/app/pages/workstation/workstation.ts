@@ -16,16 +16,15 @@ import { WorkstationNavbarComponent } from './navbar/workstation-navbar';
  * and the workstation footer.
  */
 @Component({
-  selector: 'app-workstation',
-  standalone: true,
-  imports: [
-    CommonModule,
-    RouterModule,
-    WorkstationNavbarComponent,
-    WorkstationFooterComponent
-  ],
-  templateUrl: './workstation.html',
-  styleUrl: './workstation.scss'
+    selector: 'app-workstation',
+    imports: [
+        CommonModule,
+        RouterModule,
+        WorkstationNavbarComponent,
+        WorkstationFooterComponent
+    ],
+    templateUrl: './workstation.html',
+    styleUrl: './workstation.scss'
 })
 export class WorkstationComponent {
   /** i18n translation labels. */
