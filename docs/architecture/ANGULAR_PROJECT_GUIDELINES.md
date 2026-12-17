@@ -79,7 +79,7 @@ src/
             └── project-details/  # Detail route nested beside its list section
 ```
 
-File naming: pages, `navbar` and `footer` use `<name>.ts` / `.html` / `.scss` with no `.component` suffix, and that is what the generators produce. The canvas and scroll components (`starfield`, `hero-sphere`, `scroll-rail`, `live-telemetry`) still use `<name>.component.*`. Services are `<name>.service.ts`. Scaffold them with `npm run g:page`, `npm run g:shared-component` and `npm run g:service`.
+File naming: pages, `navbar` and `footer` use `<name>.ts` / `.html` / `.scss` with no `.component` suffix, and that is what the generators produce. The canvas and scroll components (`starfield`, `hero-sphere`, `scroll-rail`) still use `<name>.component.*`. Services are `<name>.service.ts`. Scaffold them with `npm run g:page`, `npm run g:shared-component` and `npm run g:service`.
 
 ---
 

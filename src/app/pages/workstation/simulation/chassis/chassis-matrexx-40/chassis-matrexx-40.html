@@ -1,0 +1,398 @@
+<svg:g>
+  <!-- ========================================================== -->
+  <!-- LAYOUT 2: DEEPCOOL MATREXX 40 3FS CHASSIS SCHEMATIC         -->
+  <!-- Dimensions: 400mm (Depth) x 215mm (Width) x 431mm (Height)  -->
+  <!-- Pre-installed 3x 120mm Tri-Color Fans (2 Front + 1 Rear)   -->
+  <!-- ========================================================== -->
+
+  <!-- PHYSICAL DIMENSION ANNOTATIONS -->
+  <g class="chassis-dimensions" opacity="0.65">
+    <!-- Height dimension indicator line (431 mm) -->
+    <line x1="225" y1="45" x2="225" y2="585" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4" />
+    <line x1="218" y1="45" x2="232" y2="45" stroke="#64748b" stroke-width="1.5" />
+    <line x1="218" y1="585" x2="232" y2="585" stroke="#64748b" stroke-width="1.5" />
+    <text x="215" y="315" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" letter-spacing="1" transform="rotate(-90, 215, 315)">
+      HEIGHT: 431 mm (DeepCool MATREXX 40 3FS)
+    </text>
+
+    <!-- Length/Depth dimension indicator line (400 mm) -->
+    <line x1="260" y1="620" x2="740" y2="620" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,4" />
+    <line x1="260" y1="613" x2="260" y2="627" stroke="#64748b" stroke-width="1.5" />
+    <line x1="740" y1="613" x2="740" y2="627" stroke="#64748b" stroke-width="1.5" />
+    <text x="500" y="638" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="700" letter-spacing="1">
+      DEPTH: 400 mm • Micro-ATX High Airflow
+    </text>
+  </g>
+
+  <!-- CHASSIS RUBBER FEET (Bottom Airflow Clearance for Corsair CV650) -->
+  <rect x="290" y="585" width="42" height="18" rx="4" fill="#334155" stroke="#0f172a" stroke-width="2" />
+  <rect x="660" y="585" width="42" height="18" rx="4" fill="#334155" stroke="#0f172a" stroke-width="2" />
+  <line x1="290" y1="603" x2="700" y2="603" stroke="#475569" stroke-width="1" opacity="0.4" />
+
+  <!-- CHASSIS OUTER FRAME (480px wide x 540px high) -->
+  <rect x="260" y="45" width="480" height="540" rx="14" class="chassis-outer-shell" />
+  <!-- Case Inner Chamber -->
+  <rect x="272" y="58" width="456" height="514" rx="8" class="chassis-inner-chamber" />
+
+  <!-- FRONT PANEL: DeepCool Geometric Slotted Mesh -->
+  <g class="front-mesh-panel cursor-pointer"
+     [class.comp-selected]="selectedComponentId() === 'case'"
+     (click)="selectComponent('case')">
+    <rect x="740" y="58" width="18" height="514" rx="4" fill="#091424" stroke="#06b6d4" stroke-width="2" />
+    <!-- Slotted Vertical Ventilation Slits -->
+    <line x1="746" y1="70" x2="746" y2="560" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="8,5" opacity="0.9" />
+    <line x1="752" y1="80" x2="752" y2="550" stroke="#06b6d4" stroke-width="2" stroke-dasharray="6,4" opacity="0.7" />
+    <text x="765" y="315" fill="#38bdf8" font-size="8.5" font-weight="700" letter-spacing="2" transform="rotate(90, 765, 315)">
+      DEEPCOOL MESH GRILLE
+    </text>
+  </g>
+
+  <!-- TOP PANEL: Magnetic Dust Filter & Dual Optional Fan Mounts -->
+  <g class="top-mesh-panel">
+    <rect x="310" y="42" width="400" height="15" rx="3" class="top-vent-bar" />
+    <line x1="315" y1="50" x2="705" y2="50" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.5" />
+    <text x="510" y="36" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="600" letter-spacing="0.5">
+      TOP MAGNETIC FILTER (2x 120mm / 140mm MOUNTS)
+    </text>
+
+    <!-- Top Rear Slot #1 -->
+    @if (appliedTopRearFan() === 'exhaust') {
+      <g class="fan-node-group exhaust-node cursor-pointer"
+         [class.node-selected]="selectedComponentId() === 'leo-top-fan-1'"
+         (click)="selectComponent('leo-top-fan-1')">
+        <rect x="340" y="46" width="100" height="24" rx="4" class="fan-bracket exhaust-bracket" />
+        <g class="fan-symbol spin-fan" transform="translate(390, 58)">
+          <circle cx="0" cy="0" r="13" class="fan-housing exhaust-housing" />
+          <circle cx="0" cy="0" r="4.5" class="fan-hub exhaust-hub" />
+          <path d="M 0 -11 C 3 -7 3 -3 0 0" class="fan-blade-exhaust" />
+          <path d="M 11 0 C 7 3 3 3 0 0" class="fan-blade-exhaust" />
+          <path d="M 0 11 C -3 7 -3 3 0 0" class="fan-blade-exhaust" />
+          <path d="M -11 0 C -7 -3 -3 -3 0 0" class="fan-blade-exhaust" />
+        </g>
+        <text x="390" y="80" text-anchor="middle" fill="#ef4444" font-size="8" font-weight="700">TOP EXHAUST #1 &uarr;</text>
+      </g>
+    } @else if (appliedTopRearFan() === 'intake') {
+      <g class="fan-node-group intake-node cursor-pointer"
+         [class.node-selected]="selectedComponentId() === 'leo-top-fan-1'"
+         (click)="selectComponent('leo-top-fan-1')">
+        <rect x="340" y="46" width="100" height="24" rx="4" class="fan-bracket intake-bracket" />
+        <g class="fan-symbol spin-fan" transform="translate(390, 58)">
+          <circle cx="0" cy="0" r="13" class="fan-housing intake-housing" />
+          <circle cx="0" cy="0" r="4.5" class="fan-hub intake-hub" />
+          <path d="M 0 -11 C 3 -7 3 -3 0 0" class="fan-blade" />
+          <path d="M 11 0 C 7 3 3 3 0 0" class="fan-blade" />
+          <path d="M 0 11 C -3 7 -3 3 0 0" class="fan-blade" />
+          <path d="M -11 0 C -7 -3 -3 -3 0 0" class="fan-blade" />
+        </g>
+        <text x="390" y="80" text-anchor="middle" fill="#06b6d4" font-size="8" font-weight="700">TOP INTAKE #1 &darr;</text>
+      </g>
+    } @else {
+      <g class="top-slot-passive cursor-pointer"
+         [class.comp-selected]="selectedComponentId() === 'leo-top-fan-1'"
+         (click)="selectComponent('leo-top-fan-1')">
+        <text x="390" y="65" text-anchor="middle" fill="#64748b" font-size="7.5" font-style="italic">
+          Slot #1: Passive Mesh
+        </text>
+      </g>
+    }
+
+    <!-- Top Front Slot #2 -->
+    @if (appliedTopFrontFan() === 'exhaust') {
+      <g class="fan-node-group exhaust-node cursor-pointer"
+         [class.node-selected]="selectedComponentId() === 'leo-top-fan-2'"
+         (click)="selectComponent('leo-top-fan-2')">
+        <rect x="520" y="46" width="100" height="24" rx="4" class="fan-bracket exhaust-bracket" />
+        <g class="fan-symbol spin-fan" transform="translate(570, 58)">
+          <circle cx="0" cy="0" r="13" class="fan-housing exhaust-housing" />
+          <circle cx="0" cy="0" r="4.5" class="fan-hub exhaust-hub" />
+          <path d="M 0 -11 C 3 -7 3 -3 0 0" class="fan-blade-exhaust" />
+          <path d="M 11 0 C 7 3 3 3 0 0" class="fan-blade-exhaust" />
+          <path d="M 0 11 C -3 7 -3 3 0 0" class="fan-blade-exhaust" />
+          <path d="M -11 0 C -7 -3 -3 -3 0 0" class="fan-blade-exhaust" />
+        </g>
+        <text x="570" y="80" text-anchor="middle" fill="#ef4444" font-size="8" font-weight="700">TOP EXHAUST #2 &uarr;</text>
+      </g>
+    } @else if (appliedTopFrontFan() === 'intake') {
+      <g class="fan-node-group intake-node cursor-pointer"
+         [class.node-selected]="selectedComponentId() === 'leo-top-fan-2'"
+         (click)="selectComponent('leo-top-fan-2')">
+        <rect x="520" y="46" width="100" height="24" rx="4" class="fan-bracket intake-bracket" />
+        <g class="fan-symbol spin-fan" transform="translate(570, 58)">
+          <circle cx="0" cy="0" r="13" class="fan-housing intake-housing" />
+          <circle cx="0" cy="0" r="4.5" class="fan-hub intake-hub" />
+          <path d="M 0 -11 C 3 -7 3 -3 0 0" class="fan-blade" />
+          <path d="M 11 0 C 7 3 3 3 0 0" class="fan-blade" />
+          <path d="M 0 11 C -3 7 -3 3 0 0" class="fan-blade" />
+          <path d="M -11 0 C -7 -3 -3 -3 0 0" class="fan-blade" />
+        </g>
+        <text x="570" y="80" text-anchor="middle" fill="#06b6d4" font-size="8" font-weight="700">TOP INTAKE #2 &darr;</text>
+      </g>
+    } @else {
+      <g class="top-slot-passive cursor-pointer"
+         [class.comp-selected]="selectedComponentId() === 'leo-top-fan-2'"
+         (click)="selectComponent('leo-top-fan-2')">
+        <text x="570" y="65" text-anchor="middle" fill="#64748b" font-size="7.5" font-style="italic">
+          Slot #2: Passive Mesh
+        </text>
+      </g>
+    }
+  </g>
+
+  <!-- LOWER PSU SHROUD TUNNEL & CORSAIR CV650 PSU -->
+  <g class="psu-shroud">
+    <rect x="272" y="435" width="400" height="130" class="psu-shroud-box" />
+    <line x1="672" y1="435" x2="672" y2="565" stroke="#06b6d4" stroke-width="2" stroke-dasharray="4,4" opacity="0.6" />
+    <line x1="272" y1="435" x2="672" y2="435" stroke="#10b981" stroke-width="2" opacity="0.4" />
+
+    <!-- 2TB Mechanical HDD Bay (Inside Shroud) -->
+    <g class="drive-bay-assembly cursor-pointer"
+       [class.comp-selected]="selectedComponentId() === 'hdd-bay'"
+       (click)="selectComponent('hdd-bay')">
+      <rect x="545" y="450" width="115" height="78" rx="6" class="component-block drive-cage-box" />
+      <line x1="555" y1="475" x2="650" y2="475" stroke="rgba(255,255,255,0.15)" stroke-width="2" />
+      <line x1="555" y1="500" x2="650" y2="500" stroke="rgba(255,255,255,0.15)" stroke-width="2" />
+      <text x="602" y="470" text-anchor="middle" fill="#38bdf8" font-size="8.5" font-weight="700">2TB HDD DRIVE CAGE</text>
+      <text x="602" y="492" text-anchor="middle" fill="#f8fafc" font-size="7.5">Cooled by Front Bottom Fan</text>
+      <text x="602" y="512" text-anchor="middle" fill="#64748b" font-size="7">7200 RPM Data Storage</text>
+    </g>
+
+    <text x="290" y="455" fill="#94a3b8" font-size="9" font-weight="600" letter-spacing="0.5">
+      DEEPCOOL MATREXX 40 PSU SHROUD
+    </text>
+
+    <!-- Corsair CV650 (650W Bronze) PSU Unit -->
+    <g class="psu-assembly-group cursor-pointer"
+       [class.comp-selected]="selectedComponentId() === 'psu'"
+       (click)="selectComponent('psu')">
+      <rect x="285" y="458" width="155" height="75" rx="8" class="component-block psu-unit" />
+      <text x="362" y="492" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">CORSAIR CV650 (650W)</text>
+      <text x="362" y="508" text-anchor="middle" fill="#94a3b8" font-size="8">80+ Bronze • Thermally Regulated Fan</text>
+    </g>
+
+    <!-- Underside PSU Intake -->
+    <path d="M 362 590 L 362 540" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="3,3" />
+    <polygon points="362,535 358,543 366,543" fill="#06b6d4" />
+    <!-- PSU Exhaust out rear -->
+    <path d="M 285 495 L 225 495" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="3,3" />
+    <polygon points="220,495 228,491 228,499" fill="#f59e0b" />
+  </g>
+
+  <!-- GIGABYTE B660M DS3H DDR4 MOTHERBOARD (Micro-ATX) -->
+  <g class="motherboard-tray cursor-pointer"
+     [class.comp-selected]="selectedComponentId() === 'vrm'"
+     (click)="selectComponent('vrm')">
+    <rect x="300" y="65" width="370" height="360" rx="8" class="component-block mobo-board" />
+    <text x="315" y="85" fill="#64748b" font-size="9" font-weight="600" letter-spacing="0.5">
+      GIGABYTE B660M DS3H DDR4 (Micro-ATX • LGA 1700)
+    </text>
+    <rect x="310" y="95" width="28" height="90" rx="4" class="vrm-heatsink" />
+    <text x="324" y="140" text-anchor="middle" fill="#94a3b8" font-size="8" transform="rotate(-90, 324, 140)">6+2+1 VRM</text>
+  </g>
+
+  <!-- 16GB CORSAIR VENGEANCE LPX RAM -->
+  <g class="ram-modules cursor-pointer"
+     [class.comp-selected]="selectedComponentId() === 'ram'"
+     (click)="selectComponent('ram')">
+    <rect x="520" y="90" width="8" height="95" rx="2" class="ram-stick" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5" />
+    <rect x="535" y="90" width="8" height="95" rx="2" class="ram-stick" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5" />
+    <text x="531" y="200" text-anchor="middle" fill="#818cf8" font-size="8" font-weight="700">16GB LPX</text>
+  </g>
+
+  <!-- SAMSUNG 980 PRO 250GB PCIe 4.0 NVMe SSD -->
+  <g class="nvme-slot cursor-pointer"
+     [class.comp-selected]="selectedComponentId() === 'nvme'"
+     (click)="selectComponent('nvme')">
+    <rect x="420" y="215" width="75" height="14" rx="3" class="nvme-stick" fill="#042f2e" stroke="#14b8a6" stroke-width="1.5" />
+    <text x="457" y="225" text-anchor="middle" fill="#14b8a6" font-size="7.5" font-weight="700">980 PRO 4.0 (6,400MB/s)</text>
+  </g>
+
+  <!-- DYNAMIC CPU COOLER (AG400 / INTEL STOCK / PA120 / AIO) -->
+  <g class="cpu-cooler-assembly cursor-pointer"
+     [class.comp-selected]="selectedComponentId() === 'cpu'"
+     (click)="selectComponent('cpu')">
+    @switch (selectedCoolerId()) {
+      @case ('ag400') {
+        <rect x="375" y="95" width="95" height="90" rx="6" class="ag400-tower-body" />
+        <line x1="392" y1="95" x2="392" y2="185" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="410" y1="95" x2="410" y2="185" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="428" y1="95" x2="428" y2="185" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="446" y1="95" x2="446" y2="185" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+        <text x="422" y="145" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="700">DeepCool AG400</text>
+      }
+      @case ('ak400') {
+        <rect x="375" y="95" width="95" height="90" rx="6" class="ag400-tower-body" />
+        <line x1="392" y1="95" x2="392" y2="185" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="410" y1="95" x2="410" y2="185" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="428" y1="95" x2="428" y2="185" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="446" y1="95" x2="446" y2="185" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+        <text x="422" y="145" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="700">DeepCool AK400</text>
+      }
+      @case ('intel-stock') {
+        <circle cx="422" cy="142" r="38" fill="#1e293b" stroke="#0284c7" stroke-width="2.5" />
+        <circle cx="422" cy="142" r="14" fill="#0284c7" />
+        <text x="422" y="145" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="700">Laminar RM1</text>
+      }
+      @case ('peerless-assassin') {
+        <rect x="345" y="90" width="70" height="95" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8" />
+        <rect x="430" y="90" width="70" height="95" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8" />
+        <text x="422" y="145" text-anchor="middle" fill="#38bdf8" font-size="8.5" font-weight="700">PA120 Dual Tower</text>
+      }
+      @case ('aio-240') {
+        <circle cx="422" cy="142" r="30" fill="#091428" stroke="#06b6d4" stroke-width="2.5" />
+        <text x="422" y="145" text-anchor="middle" fill="#38bdf8" font-size="8" font-weight="700">240mm AIO</text>
+      }
+    }
+  </g>
+
+  <!-- DYNAMIC GRAPHICS CARD IN MATREXX 40 -->
+  <g class="gpu-card-assembly cursor-pointer"
+     [class.comp-selected]="selectedComponentId() === 'gpu'"
+     (click)="selectComponent('gpu')">
+    @if (selectedGpuId() === 'r7-360') {
+      <!-- AMD Radeon R7 360 2GB -->
+      <rect x="420" y="255" width="220" height="80" rx="7" fill="#180c14" stroke="#f43f5e" stroke-width="1.8" />
+      <line x1="418" y1="255" x2="418" y2="335" stroke="#f43f5e" stroke-width="4" stroke-linecap="round" />
+      <text x="435" y="274" fill="#f43f5e" font-size="10" font-weight="700">AMD RADEON R7 360 2GB</text>
+      <text x="435" y="287" fill="#94a3b8" font-size="7.5">Tobago XT • 100W TDP • 1x 6-Pin PCIe Power Plug</text>
+
+      <!-- 6-Pin Plug -->
+      <rect x="625" y="253" width="12" height="8" rx="2" fill="#1e293b" stroke="#f43f5e" stroke-width="1.2" />
+
+      <!-- 100W Heat Plume -->
+      <g class="gpu-upward-vectors">
+        <path d="M 525 255 L 525 228" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="2,2" />
+        <polygon points="525,223 522,230 528,230" fill="#f43f5e" />
+        <text x="525" y="218" text-anchor="middle" fill="#fb7185" font-size="6.5" font-weight="700">▲ 100W DIRECT EXHAUST ▲</text>
+      </g>
+
+      <!-- Single 90mm Axial Fan -->
+      <g class="fan-symbol spin-fan" transform="translate(525, 305)">
+        <circle cx="0" cy="0" r="21" class="gpu-fan-housing" stroke="#f43f5e" fill="rgba(244, 63, 94, 0.12)" />
+        <circle cx="0" cy="0" r="7" class="gpu-fan-hub" fill="#f43f5e" />
+        <path d="M 0 -17 C 5 -9 5 -4 0 0" class="gpu-blade" stroke="#fb7185" stroke-width="2" />
+        <path d="M 17 0 C 9 5 4 5 0 0" class="gpu-blade" stroke="#fb7185" stroke-width="2" />
+        <path d="M 0 17 C -5 9 -5 4 0 0" class="gpu-blade" stroke="#fb7185" stroke-width="2" />
+        <path d="M -17 0 C -9 -5 -4 -5 0 0" class="gpu-blade" stroke="#fb7185" stroke-width="2" />
+      </g>
+
+      <path d="M 525 358 L 525 338" stroke="#06b6d4" stroke-width="1.8" stroke-dasharray="3,2" opacity="0.8" />
+      <polygon points="525,335 522,341 528,341" fill="#06b6d4" opacity="0.8" />
+      <path d="M 418 295 L 340 295" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3,3" />
+      <polygon points="335,295 343,291 343,299" fill="#f59e0b" />
+
+    } @else if (selectedGpuId() === 'rx-6600') {
+      <!-- AMD Radeon RX 6600 8GB (Top Upgrade) -->
+      <rect x="415" y="255" width="230" height="80" rx="7" fill="#120c18" stroke="#10b981" stroke-width="1.8" />
+      <line x1="413" y1="255" x2="413" y2="335" stroke="#10b981" stroke-width="4" stroke-linecap="round" />
+      <text x="430" y="274" fill="#34d399" font-size="10" font-weight="700">AMD RADEON RX 6600 8GB</text>
+      <text x="430" y="287" fill="#94a3b8" font-size="7.5">RDNA 2 • 132W TDP • Dual Axial Fans • PCIe 4.0 x8</text>
+      <rect x="622" y="253" width="16" height="8" rx="2" fill="#1e293b" stroke="#10b981" stroke-width="1.2" />
+      <g class="gpu-upward-vectors">
+        <path d="M 525 255 L 525 228" stroke="#10b981" stroke-width="1.8" stroke-dasharray="2,2" />
+        <polygon points="525,223 522,230 528,230" fill="#10b981" />
+        <text x="525" y="218" text-anchor="middle" fill="#34d399" font-size="6.5" font-weight="700">▲ 132W RDNA 2 FLOW ▲</text>
+      </g>
+    } @else if (selectedGpuId() === 'rtx-4060') {
+      <!-- NVIDIA GeForce RTX 4060 8GB -->
+      <rect x="415" y="255" width="230" height="80" rx="7" fill="#09181c" stroke="#38bdf8" stroke-width="1.8" />
+      <line x1="413" y1="255" x2="413" y2="335" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+      <text x="430" y="274" fill="#38bdf8" font-size="10" font-weight="700">NVIDIA GEFORCE RTX 4060 8GB</text>
+      <text x="430" y="287" fill="#94a3b8" font-size="7.5">Ada Lovelace (5nm) • 115W Ultra-Cool • DLSS 3</text>
+      <rect x="622" y="253" width="16" height="8" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2" />
+      <g class="gpu-upward-vectors">
+        <path d="M 525 255 L 525 228" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="2,2" />
+        <polygon points="525,223 522,230 528,230" fill="#38bdf8" />
+        <text x="525" y="218" text-anchor="middle" fill="#38bdf8" font-size="6.5" font-weight="700">▲ 115W ULTRA-EFFICIENCY ▲</text>
+      </g>
+    } @else if (selectedGpuId() === 'arc-a750') {
+      <!-- Intel Arc A750 8GB -->
+      <rect x="390" y="255" width="255" height="80" rx="7" fill="#0c1024" stroke="#818cf8" stroke-width="1.8" />
+      <line x1="388" y1="255" x2="388" y2="335" stroke="#818cf8" stroke-width="4" stroke-linecap="round" />
+      <text x="405" y="274" fill="#818cf8" font-size="10" font-weight="700">INTEL ARC A750 8GB</text>
+      <text x="405" y="287" fill="#94a3b8" font-size="7.5">Xe-HPG • 225W TDP • 256-bit (512 GB/s) • Intel Deep Link</text>
+      <rect x="612" y="253" width="26" height="8" rx="2" fill="#1e293b" stroke="#818cf8" stroke-width="1.2" />
+      <g class="gpu-upward-vectors">
+        <path d="M 515 255 L 515 228" stroke="#818cf8" stroke-width="1.8" stroke-dasharray="2,2" />
+        <polygon points="515,223 512,230 518,230" fill="#818cf8" />
+        <text x="515" y="218" text-anchor="middle" fill="#818cf8" font-size="6.5" font-weight="700">▲ 225W DEEP LINK PLUME ▲</text>
+      </g>
+    } @else if (selectedGpuId() === 'gtx-1650' || selectedGpuId() === 'gtx-1650s') {
+      <!-- GTX 1650 / 1650 Super 4GB -->
+      <rect x="425" y="255" width="215" height="80" rx="7" class="component-block gtx1650-shroud" />
+      <text x="438" y="274" fill="#14b8a6" font-size="10" font-weight="700">
+        {{ selectedGpuId() === 'gtx-1650s' ? 'NVIDIA GEFORCE GTX 1650 SUPER 4GB' : 'NVIDIA GEFORCE GTX 1650 4GB' }}
+      </text>
+      <text x="438" y="287" fill="#94a3b8" font-size="7.5">
+        {{ selectedGpuId() === 'gtx-1650s' ? 'Dual Axial Fans • 100W TDP • Turing NVENC' : 'Dual Axial Fans • 75W PCIe Power' }}
+      </text>
+    } @else {
+      <!-- RTX 3060 12GB -->
+      <rect x="320" y="255" width="320" height="80" rx="7" class="component-block gpu-shroud" />
+      <text x="335" y="274" fill="#10b981" font-size="10.5" font-weight="700">NVIDIA GEFORCE RTX 3060 12GB</text>
+      <text x="335" y="287" fill="#94a3b8" font-size="7.5">Triple Axial Fans • 170W TDP</text>
+    }
+  </g>
+
+  <!-- 2x FRONT INTAKE FANS: DeepCool MATREXX 40 3FS (Front Middle + Front Bottom) -->
+  <!-- Front Middle Intake Fan (y: 200, feeds CPU/RAM/NVMe) -->
+  <g class="fan-node-group intake-node cursor-pointer"
+     [class.node-selected]="selectedComponentId() === 'front-fan-2'"
+     (click)="selectComponent('front-fan-2')">
+    <rect x="695" y="150" width="28" height="105" rx="5" class="fan-bracket intake-bracket" />
+    <g class="fan-symbol spin-fan" transform="translate(709, 202)">
+      <circle cx="0" cy="0" r="24" class="fan-housing intake-housing" />
+      <circle cx="0" cy="0" r="7.5" class="fan-hub intake-hub" />
+      <path d="M 0 -20 C 5 -12 5 -5 0 0" class="fan-blade" />
+      <path d="M 20 0 C 12 5 5 5 0 0" class="fan-blade" />
+      <path d="M 0 20 C -5 12 -5 5 0 0" class="fan-blade" />
+      <path d="M -20 0 C -12 -5 -5 -5 0 0" class="fan-blade" />
+    </g>
+    <text x="709" y="268" text-anchor="middle" fill="#06b6d4" font-size="8" font-weight="700">FRONT MIDDLE INTAKE</text>
+    <text x="709" y="279" text-anchor="middle" fill="#38bdf8" font-size="6.5" font-weight="600">CPU &amp; NVMe FLOW</text>
+  </g>
+
+  <!-- Front Bottom Intake Fan (y: 360, feeds GPU + HDD/PSU) -->
+  <g class="fan-node-group intake-node cursor-pointer"
+     [class.node-selected]="selectedComponentId() === 'front-fan-3'"
+     (click)="selectComponent('front-fan-3')">
+    <rect x="695" y="310" width="28" height="105" rx="5" class="fan-bracket intake-bracket" />
+    <g class="fan-symbol spin-fan" transform="translate(709, 362)">
+      <circle cx="0" cy="0" r="24" class="fan-housing intake-housing" />
+      <circle cx="0" cy="0" r="7.5" class="fan-hub intake-hub" />
+      <path d="M 0 -20 C 5 -12 5 -5 0 0" class="fan-blade" />
+      <path d="M 20 0 C 12 5 5 5 0 0" class="fan-blade" />
+      <path d="M 0 20 C -5 12 -5 5 0 0" class="fan-blade" />
+      <path d="M -20 0 C -12 -5 -5 -5 0 0" class="fan-blade" />
+    </g>
+    <text x="709" y="428" text-anchor="middle" fill="#06b6d4" font-size="8" font-weight="700">FRONT BOTTOM INTAKE</text>
+    <text x="709" y="439" text-anchor="middle" fill="#38bdf8" font-size="6.5" font-weight="600">GPU &amp; HDD/PSU FLOW</text>
+  </g>
+
+  <!-- 1x REAR EXHAUST FAN (DeepCool 3FS Tri-Color 120mm) -->
+  <g class="fan-node-group exhaust-node cursor-pointer"
+     [class.node-selected]="selectedComponentId() === 'rear-fan-1'"
+     (click)="selectComponent('rear-fan-1')">
+    <rect x="275" y="85" width="28" height="100" rx="5" class="fan-bracket exhaust-bracket" />
+    <g class="fan-symbol spin-fan" transform="translate(289, 135)">
+      <circle cx="0" cy="0" r="24" class="fan-housing exhaust-housing" />
+      <circle cx="0" cy="0" r="7.5" class="fan-hub exhaust-hub" />
+      <path d="M 0 -20 C 5 -12 5 -5 0 0" class="fan-blade-exhaust" />
+      <path d="M 20 0 C 12 5 5 5 0 0" class="fan-blade-exhaust" />
+      <path d="M 0 20 C -5 12 -5 5 0 0" class="fan-blade-exhaust" />
+      <path d="M -20 0 C -12 -5 -5 -5 0 0" class="fan-blade-exhaust" />
+    </g>
+    <text x="289" y="198" text-anchor="middle" fill="#ef4444" font-size="8" font-weight="700">REAR EXHAUST</text>
+  </g>
+
+  <!-- AIRFLOW STREAMLINES FOR MATREXX 40 -->
+  @if (showAirflowStreams()) {
+    <g class="streamlines-layer" opacity="0.85">
+      <!-- Front Middle Intake -> Across RAM, NVMe & CPU Heatsink -> Rear Exhaust -->
+      <path d="M 850 202 L 740 202 L 695 202 L 530 180 L 470 140 L 310 135 L 190 135" class="streamline-path stream-direct-cpu" />
+      <!-- Front Bottom Intake -> GPU Underside -> Rear Exhaust -->
+      <path d="M 850 362 L 740 362 L 695 362 L 525 360 L 418 300 L 190 300" class="streamline-path stream-gpu-feed" />
+      <!-- Front Bottom Intake -> Lower HDD/PSU Shroud Tunnel -->
+      <path d="M 850 380 L 740 380 L 672 490 L 545 490 L 440 490 L 285 490 L 190 495" class="streamline-path stream-psu-intake" />
+    </g>
+  }
+</svg:g>

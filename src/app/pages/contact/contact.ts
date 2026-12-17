@@ -51,6 +51,9 @@ export class ContactComponent {
   /** True for 5 seconds after a successful form submission. */
   public readonly success = signal<boolean>(false);
 
+  /** True when the last submission failed on both Supabase and Web3Forms. */
+  public readonly failed = signal<boolean>(false);
+
   /** True for 2.5 seconds after the email is copied to clipboard. */
   public readonly copied = signal<boolean>(false);
 
@@ -104,6 +107,7 @@ export class ContactComponent {
     const senderMessage: string = this.message;
 
     this.sending.set(true);
+    this.failed.set(false);
 
     const supabasePromise: Promise<boolean> = this.supabase.submitInquiry({
       name: senderName,
@@ -140,11 +144,13 @@ export class ContactComponent {
           this.message = null;
           setTimeout(() => this.success.set(false), 5000);
         } else {
+          this.failed.set(true);
           console.error('Form submission failed. Check Supabase / Web3Forms configuration.');
         }
       })
       .catch((error: Error) => {
         this.sending.set(false);
+        this.failed.set(true);
         console.error('Contact form error:', error);
       });
   }

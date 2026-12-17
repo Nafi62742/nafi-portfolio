@@ -1,0 +1,220 @@
+<!-- Selected Component Real-Time Condition Report Card -->
+<div class="inspector-card glass-card component-condition-card">
+  <div class="inspector-header">
+    <span class="card-tag">
+      <i class="fa-solid fa-microchip text-cyan-400 mr-1.5"></i>
+      Component Condition Inspector
+    </span>
+    <span class="live-pulse">
+      <span class="pulse-dot"></span>
+      Live Dynamics
+    </span>
+  </div>
+
+  <!-- Quick Component Switcher Pills -->
+  <div class="component-quick-pills mb-4">
+    <button
+      type="button"
+      class="comp-pill-chip"
+      [class.active]="selectedComponentId() === 'cpu'"
+      (click)="selectComponent('cpu')">
+      <i class="fa-solid fa-microchip mr-1"></i> CPU
+    </button>
+    <button
+      type="button"
+      class="comp-pill-chip"
+      [class.active]="selectedComponentId() === 'gpu'"
+      (click)="selectComponent('gpu')">
+      <i class="fa-solid fa-gamepad mr-1"></i> GPU
+    </button>
+    <button
+      type="button"
+      class="comp-pill-chip"
+      [class.active]="selectedComponentId() === 'ram'"
+      (click)="selectComponent('ram')">
+      <i class="fa-solid fa-memory mr-1"></i> RAM
+    </button>
+    <button
+      type="button"
+      class="comp-pill-chip"
+      [class.active]="selectedComponentId() === 'vrm'"
+      (click)="selectComponent('vrm')">
+      <i class="fa-solid fa-chess-board mr-1"></i> VRM Heatsink
+    </button>
+    <button
+      type="button"
+      class="comp-pill-chip"
+      [class.active]="selectedComponentId() === 'psu'"
+      (click)="selectComponent('psu')">
+      <i class="fa-solid fa-bolt mr-1"></i> PSU
+    </button>
+    <button
+      type="button"
+      class="comp-pill-chip"
+      [class.active]="selectedComponentId() === 'nvme'"
+      (click)="selectComponent('nvme')">
+      <i class="fa-solid fa-hard-drive mr-1"></i> NVMe SSD
+    </button>
+    <button
+      type="button"
+      class="comp-pill-chip"
+      [class.active]="selectedComponentId() === 'hdd-bay'"
+      (click)="selectComponent('hdd-bay')">
+      <i class="fa-solid fa-database mr-1"></i> HDD Bay
+    </button>
+  </div>
+
+  <!-- Condition Details for Selected Component -->
+  @if (selectedComponentCondition(); as comp) {
+    <div class="component-condition-details animate-fade-in">
+      <!-- Header: Icon, Name, and Status Badge -->
+      <div class="comp-title-row">
+        <div class="comp-icon-box">
+          <i class="fa-solid" [ngClass]="comp.icon"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h4 class="comp-name">{{ comp.name }}</h4>
+            @if (comp.temperature) {
+              <span class="comp-temp-badge">
+                <i class="fa-solid fa-temperature-three-quarters mr-1"></i>
+                {{ comp.temperature }}
+              </span>
+            }
+          </div>
+          <span class="comp-category">{{ comp.category }}</span>
+        </div>
+      </div>
+
+      <!-- Status Banner -->
+      <div class="comp-status-banner">
+        <div class="status-indicator-dot"></div>
+        <div class="flex-1">
+          <div class="text-[10px] uppercase font-bold text-cyan-400">Operating Condition</div>
+          <div class="text-xs font-semibold text-text-primary">{{ comp.statusBadge }}</div>
+        </div>
+      </div>
+
+      <!-- Condition Summary & Airflow Interaction -->
+      <div class="comp-narrative-box">
+        <div class="narrative-item">
+          <span class="narrative-heading">
+            <i class="fa-solid fa-circle-info text-cyan-400 mr-1.5"></i>
+            Condition &amp; Thermal Behavior
+          </span>
+          <p class="narrative-text">{{ comp.conditionSummary }}</p>
+        </div>
+
+        <div class="narrative-item">
+          <span class="narrative-heading">
+            <i class="fa-solid fa-wind text-indigo-400 mr-1.5"></i>
+            Airflow Dynamics &amp; Ingestion Route
+          </span>
+          <p class="narrative-text">{{ comp.airflowInteraction }}</p>
+        </div>
+
+        <div class="narrative-item callout-impact">
+          <span class="narrative-heading text-amber-300">
+            <i class="fa-solid fa-bolt-lightning text-amber-400 mr-1.5"></i>
+            Active Configuration Impact
+          </span>
+          <p class="narrative-text text-amber-100/90">{{ comp.currentImpact }}</p>
+        </div>
+      </div>
+
+      <!-- Dynamic Metrics Grid (4 Telemetry Badges) -->
+      <div class="comp-metrics-grid">
+        @for (m of comp.metrics; track m.label) {
+          <div class="comp-metric-box">
+            <span class="cm-label">{{ m.label }}</span>
+            <span class="cm-val">{{ m.value }}</span>
+            @if (m.hint) {
+              <span class="cm-hint">{{ m.hint }}</span>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Pressure Balance Card -->
+<div class="pressure-card glass-card">
+  <span class="card-tag mb-3">
+    <i class="fa-solid fa-shield-halved text-emerald-400 mr-1.5"></i>
+    Pressure Gradient Physics
+  </span>
+
+  <div class="pressure-status-box mb-4">
+    <div class="flex items-center justify-between mb-1.5">
+      <span class="text-xs text-text-secondary">Chassis Gradient:</span>
+      <span class="text-xs font-bold" [ngClass]="netPressureCfm >= 0 ? 'text-emerald-400' : 'text-amber-400'">
+        {{ currentLayout?.pressureType }} ({{ netPressureCfm > 0 ? '+' : '' }}{{ netPressureCfm }} CFM)
+      </span>
+    </div>
+    <div class="gauge-bar-wrapper">
+      <div class="gauge-bar-fill" [style.width.%]="Math.min(100, Math.max(15, (dynamicIntakeCfm / (dynamicIntakeCfm + dynamicExhaustCfm)) * 100))"></div>
+    </div>
+    <div class="flex items-center justify-between mt-1 text-[10px] text-text-muted">
+      <span>Intake ({{ dynamicIntakeCfm }} CFM)</span>
+      <span>Exhaust ({{ dynamicExhaustCfm }} CFM)</span>
+    </div>
+  </div>
+
+  <div class="pressure-takeaway">
+    <i class="fa-solid fa-circle-info text-cyan-400 text-sm mt-0.5"></i>
+    <p class="text-xs text-text-secondary leading-relaxed">
+      Positive pressure pushes air out of the case gaps, completely preventing dust ingress. Lower Front Fan #3 cools the 3.5" drive cage and 750W PSU shroud directly.
+    </p>
+  </div>
+</div>
+
+<!-- Quick Components Summary Mini Card -->
+<div class="quick-rig-card glass-card">
+  <span class="card-tag mb-3">
+    <i class="fa-solid fa-microchip text-indigo-400 mr-1.5"></i>
+    Build Hardware Summary
+  </span>
+  <ul class="quick-rig-list">
+    <li>
+      <span class="q-label">CPU:</span>
+      <span class="q-val">{{ currentCpuConfig().name }} ({{ currentCpuConfig().cores }} • {{ currentCpuConfig().tdpWatts }}W)</span>
+    </li>
+    <li>
+      <span class="q-label">Cooler:</span>
+      <span class="q-val">{{ currentCoolerConfig().name }} ({{ dynamicCpuFanRpm() }} RPM)</span>
+    </li>
+    <li>
+      <span class="q-label">GPU:</span>
+      <span class="q-val">{{ currentGpuConfig().name }} ({{ currentGpuConfig().tdpWatts }}W • {{ currentGpuConfig().vram }})</span>
+    </li>
+    <li>
+      <span class="q-label">Case Fans:</span>
+      <span class="q-val text-cyan-400">{{ currentFanModelConfig().name }} ({{ dynamicCaseFanRpm() }} RPM)</span>
+    </li>
+    <li>
+      <span class="q-label">PSU:</span>
+      <span class="q-val text-amber-400">{{ currentRig().psuName }}</span>
+    </li>
+    <li>
+      <span class="q-label">RAM:</span>
+      <span class="q-val">{{ currentRamConfig().name }}</span>
+    </li>
+    <li>
+      <span class="q-label">Case:</span>
+      <span class="q-val">{{ currentRig().caseName }} ({{ currentRig().caseDimensions }})</span>
+    </li>
+    @if (appliedLayoutId() === 'standard-mesh') {
+    <li>
+      <span class="q-label">Fan Setup:</span>
+      <span class="q-val">
+        3x Front, Top [R: {{ appliedTopRearFan() === 'exhaust' ? 'Exh ↑' : appliedTopRearFan() === 'intake' ? 'In ↓' : 'Off' }} | F: {{ appliedTopFrontFan() === 'exhaust' ? 'Exh ↑' : appliedTopFrontFan() === 'intake' ? 'In ↓' : 'Off' }}], 1x Rear
+      </span>
+    </li>
+    <li>
+      <span class="q-label">PSU Inflow:</span>
+      <span class="q-val text-cyan-400">Front Fan #3 &rarr; Lower Shroud</span>
+    </li>
+    }
+  </ul>
+</div>

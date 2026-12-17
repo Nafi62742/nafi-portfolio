@@ -378,3 +378,20 @@
     border-color: rgba(4, 120, 87, 0.25);
   }
 }
+
+.error-message {
+  @apply flex items-center gap-3 p-4 rounded-xl text-error text-sm font-medium animate-fade-up;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+
+  a {
+    @apply underline font-semibold;
+    color: inherit;
+  }
+
+  :host-context([data-theme="light"]) & {
+    color: #991b1b;
+    background: rgba(220, 38, 38, 0.08);
+    border-color: rgba(220, 38, 38, 0.25);
+  }
+}

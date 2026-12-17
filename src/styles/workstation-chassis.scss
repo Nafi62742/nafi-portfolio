@@ -1,0 +1,355 @@
+/* Workstation simulation chassis blueprints.
+ * Shared by the four chassis components in pages/workstation/simulation/chassis/.
+ * They render inside the simulation's <svg class="chassis-svg">, so these rules are
+ * global but scoped under .chassis-svg. */
+
+.chassis-svg {
+  /* SVG Schematic Element Styles */
+  .chassis-outer-shell {
+    fill: #090e1a;
+    stroke: #334155;
+    stroke-width: 3;
+  }
+
+  .chassis-inner-chamber {
+    fill: #0c1322;
+    stroke: rgba(255, 255, 255, 0.06);
+    stroke-width: 1.5;
+  }
+
+  .front-mesh-bar {
+    fill: #111a2e;
+    stroke: #06b6d4;
+    stroke-width: 2;
+    opacity: 0.8;
+  }
+
+  .carbon-armor-bezel {
+    fill: #0b1220;
+    stroke: #06b6d4;
+    stroke-width: 2;
+    filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.25));
+  }
+
+  .top-vent-bar {
+    fill: #111a2e;
+    stroke: rgba(245, 158, 11, 0.4);
+    stroke-width: 1.5;
+  }
+
+  .psu-shroud-box {
+    fill: #080c16;
+    stroke: rgba(255, 255, 255, 0.06);
+  }
+
+  .drive-cage-box {
+    fill: #091222;
+    stroke: rgba(56, 189, 248, 0.4);
+    stroke-width: 1.5;
+  }
+
+  .component-block {
+    fill: #131c2e;
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 1.5;
+  }
+
+  .mobo-board {
+    fill: #0e1628;
+    stroke: #475569;
+  }
+
+  .vrm-heatsink {
+    fill: #1e293b;
+    stroke: #64748b;
+  }
+
+  .ram-stick {
+    fill: #312e81;
+    stroke: #818cf8;
+    stroke-width: 1.5;
+  }
+
+  .nvme-stick {
+    fill: #042f2e;
+    stroke: #14b8a6;
+    stroke-width: 1.5;
+  }
+
+  .ag400-tower-body {
+    fill: #1e293b;
+    stroke: #38bdf8;
+    stroke-width: 2;
+    filter: drop-shadow(0 4px 12px rgba(6, 182, 212, 0.2));
+  }
+
+  .stock-cooler-flower {
+    fill: #1a2234;
+    stroke: #0284c7;
+    stroke-width: 2;
+    filter: drop-shadow(0 4px 12px rgba(2, 132, 199, 0.25));
+  }
+
+  .pa120-tower-body {
+    fill: #1e293b;
+    stroke: #818cf8;
+    stroke-width: 2;
+    filter: drop-shadow(0 4px 14px rgba(129, 140, 248, 0.25));
+  }
+
+  .aio-pump-block {
+    fill: #091322;
+    stroke: #06b6d4;
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 14px rgba(6, 182, 212, 0.4));
+  }
+
+  .aio-top-rad {
+    fill: #0c1524;
+    stroke: #06b6d4;
+    stroke-width: 2;
+    filter: drop-shadow(0 4px 12px rgba(6, 182, 212, 0.2));
+  }
+
+  .aio-tube-path {
+    fill: none;
+    stroke: #0891b2;
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.3));
+  }
+
+  .gpu-shroud {
+    fill: #06191d;
+    stroke: #10b981;
+    stroke-width: 2;
+    filter: drop-shadow(0 6px 16px rgba(16, 185, 129, 0.15));
+  }
+
+  .gtx1650-shroud {
+    fill: #091a18;
+    stroke: #14b8a6;
+    stroke-width: 2;
+    filter: drop-shadow(0 6px 14px rgba(20, 184, 166, 0.18));
+  }
+
+  .rad-body {
+    fill: #1f132b;
+    stroke: #f43f5e;
+    stroke-width: 2;
+  }
+
+  .side-bracket, .bottom-bracket {
+    fill: #0c1829;
+    stroke: #06b6d4;
+    stroke-width: 1.5;
+  }
+
+  /* Fan Housings & Nodes */
+  .fan-bracket {
+    fill: #0f172a;
+    stroke: rgba(255, 255, 255, 0.15);
+    stroke-width: 1.5;
+    transition: all 0.2s ease;
+  }
+
+  .intake-bracket {
+    stroke: #06b6d4;
+  }
+
+  .exhaust-bracket {
+    stroke: #ef4444;
+  }
+
+  .fan-node-group {
+    transition: transform 0.2s ease;
+
+    &:hover {
+      .fan-bracket {
+        filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.6));
+      }
+    }
+
+    &.node-selected {
+      .fan-bracket {
+        stroke-width: 3;
+        stroke: #38bdf8;
+        filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.8));
+      }
+    }
+  }
+
+  .fan-housing {
+    fill: rgba(6, 182, 212, 0.1);
+    stroke: #06b6d4;
+    stroke-width: 1.5;
+  }
+
+  .exhaust-housing {
+    fill: rgba(239, 68, 68, 0.1);
+    stroke: #ef4444;
+  }
+
+  .gpu-fan-housing {
+    fill: rgba(16, 185, 129, 0.1);
+    stroke: #10b981;
+    stroke-width: 1.5;
+  }
+
+  .fan-hub {
+    fill: #06b6d4;
+  }
+
+  .exhaust-hub {
+    fill: #ef4444;
+  }
+
+  .gpu-fan-hub {
+    fill: #10b981;
+  }
+
+  .fan-blade {
+    stroke: #38bdf8;
+    stroke-width: 2.5;
+    fill: none;
+  }
+
+  .fan-blade-exhaust {
+    stroke: #f87171;
+    stroke-width: 2.5;
+    fill: none;
+  }
+
+  .gpu-blade {
+    stroke: #34d399;
+    stroke-width: 2;
+    fill: none;
+  }
+
+  /* Dynamic Fan Blade Spinning Animation */
+  .spin-fan {
+    transform-origin: 0 0;
+    animation: fanSpin var(--fan-duration, 0.7s) infinite linear;
+  }
+
+  /* Animated Airflow Streamline Paths */
+  .streamline-path {
+    fill: none;
+    stroke-dasharray: 12, 8;
+    animation: flowMotion var(--stream-duration, 2.0s) infinite linear;
+  }
+
+  .stream-direct-cpu {
+    stroke: url(#heatExchangeGrad);
+    stroke-width: 4;
+  }
+
+  .stream-top-bypass {
+    stroke: url(#coolStreamGrad);
+    stroke-width: 2.5;
+  }
+
+  .stream-gpu-feed {
+    stroke: url(#coolStreamGrad);
+    stroke-width: 3.5;
+  }
+
+  .stream-gpu-core {
+    stroke: url(#exhaustGrad);
+    stroke-width: 3;
+  }
+
+  .stream-bottom-intake {
+    stroke: url(#coolStreamGrad);
+    stroke-width: 2.5;
+  }
+
+  .stream-psu-intake {
+    stroke: url(#coolStreamGrad);
+    stroke-width: 3.5;
+    stroke-dasharray: 10, 6;
+    filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.6));
+  }
+
+  .stream-top-fan-exhaust {
+    stroke: url(#exhaustGrad);
+    stroke-width: 3.5;
+    filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.6));
+  }
+
+  .stream-chimney {
+    stroke: url(#heatExchangeGrad);
+    stroke-width: 4;
+    animation: chimneyFlow var(--stream-duration, 2.0s) infinite linear;
+  }
+
+  /* Interactive SVG Component Blueprint Highlighting */
+  .cpu-cooler-assembly,
+  .gpu-card-assembly,
+  .ram-modules,
+  .nvme-slot,
+  .motherboard-tray,
+  .psu-assembly-group,
+  .drive-bay-assembly,
+  .front-mesh-panel,
+  .top-slot-passive {
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.55));
+      opacity: 0.95;
+    }
+
+    &.comp-selected {
+      filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.95)) !important;
+
+      rect, polygon, circle {
+        stroke: #38bdf8 !important;
+        stroke-width: 2.5px !important;
+      }
+    }
+  }
+
+  .gpu-card-assembly.comp-selected {
+    filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.95)) !important;
+
+    rect.gpu-shroud {
+      stroke: #34d399 !important;
+      stroke-width: 2.5px !important;
+    }
+  }
+
+  /* Blueprint SVG Live Telemetry HUD */
+  .blueprint-hud-telemetry {
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+}
+
+@keyframes fanSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flowMotion {
+  from {
+    stroke-dashoffset: 40;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chimneyFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 40;
+  }
+}

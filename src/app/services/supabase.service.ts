@@ -113,7 +113,7 @@ export class SupabaseService {
    * Records a lightweight, privacy-friendly interaction event (e.g., BibTeX copy or paper click).
    * Silently skips when Supabase is not configured.
    *
-   * @param eventType - Short event category (e.g. 'bibtex_copy', 'viz_mode')
+   * @param eventType - Short event category (e.g. 'bibtex_copy', 'paper_view')
    * @param target - Label of the interacted item
    */
   public trackEvent(eventType: string, target: string): void {
