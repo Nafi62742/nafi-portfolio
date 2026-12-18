@@ -342,6 +342,24 @@ export class PortfolioService {
         shortRole:       'Offline Voice Recorder'
       },
       {
+        name:            'DailyDose',
+        description:     'A family app for tracking a patient\'s meals and medicine: the patient taps Taken or Ate, and the rest of the family is notified straight away.',
+        longDescription: 'DailyDose is a Flutter app for Android and iOS that helps a family look after a patient, such as an elderly parent, by keeping track of their meals and medicine. The patient\'s phone rings a local reminder at every medicine and meal time, even when offline, and the patient taps Taken, Ate or Skip on a large, simple checklist grouped into morning, afternoon, evening and night. Every other family member gets a push notification right away, and an alert if an item is not marked within the grace period. The Medicines tab holds the prescription list with dose, times, before or after food, prescribing doctor and notes, and each medicine has a 14-day record. History shows the last 14 days with the share taken and the missed items. Families join with an invite code or a QR code scanned on the join form. Shared data lives in Firestore under each family, and Cloud Functions send each member their push notifications in their own language. The whole app is in English and Bangla, with Bangla digits and dates, a translation test that catches missing keys, light and dark themes, and automatic text scaling with screen tests that check no text is cut off at large sizes.',
+        highlights:      'Built a two-language (English and Bangla) Flutter and Firebase app: offline medicine and meal reminders on the patient\'s phone, live family sync through Firestore, and push alerts from Cloud Functions when a dose is taken, skipped or missed.',
+        tech:            ['Flutter', 'Dart', 'GetX', 'Cloud Firestore', 'Firebase Cloud Messaging', 'Cloud Functions', 'Local Notifications'],
+        icon:            'fa-pills',
+        logo:            'assets/images/project-logos/dailydose.png',
+        color:           '#0d9488',
+        category:        'personal',
+        type:            'Mobile App',
+        github:          'https://github.com/Nafi62742/DailyDose',
+        screenshots:     getProjectScreenshots('dailydose'),
+        additionalLinks: [
+          { label: 'GitHub Repository', url: 'https://github.com/Nafi62742/DailyDose', icon: 'fa-github' }
+        ],
+        shortRole:       'Family Meal & Medicine Tracker'
+      },
+      {
         name:            'RemindLy',
         description:     'A clean, fully offline reminder & daily-routine app. No cloud. No accounts. Your data never leaves your device.',
         longDescription: 'RemindLy is a clean, fully offline mobile reminder, daily-routine checklist, and workout tracking application built with Flutter. Designed with an offline-first philosophy, all user data—including time-based reminders, reorderable daily schedule checklists, custom workout logs, and personal health metrics—is stored 100% locally on the device with zero cloud sync or external accounts. Key capabilities include closed-app background notifications, intuitive drag-and-drop schedule reordering, preset & custom workout templates, daily/weekly/monthly completion analytics, complete reminder history logs, JSON backup & restore data export, and automated system light/dark theme adaptation.',
