@@ -100,6 +100,14 @@
   }
 }
 
+/* Private page: easy to miss unless you know it is there */
+.footer-icon--faint {
+  opacity: 0.35;
+
+  &:hover,
+  &:focus-visible { opacity: 1; }
+}
+
 .footer-sep {
   width: 1px;
   height: 16px;

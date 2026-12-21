@@ -106,6 +106,7 @@ portfolio/
         ├── models/
         │   ├── portfolio.models.ts   ← SkillCategory, Experience, Project, Publication, Education,
         │   │                            Leadership, ContactForm, RunMateSlide/Feature/Data
+        │   ├── fly-away.models.ts    ← entry, form draft, and the lists of tabs, statuses and info subpages
         │   └── workstation.models.ts ← PC rig, CPU/GPU/cooler/fan/RAM configs, airflow & thermal reports
         ├── services/
         │   ├── portfolio.service.ts   ← all portfolio content (local, hard-coded) + Supabase hydration hook
@@ -113,10 +114,12 @@ portfolio/
         │   ├── theme.service.ts       ← light/dark signal, localStorage, View Transitions ripple
         │   ├── scroll.service.ts      ← activeSection / isScrolled signals, scrollTo(), return-to-section
         │   ├── translate.service.ts   ← t(), tArray(), section()
+        │   ├── fly-away.service.ts    ← Fly Away entries in localStorage: save, sort, export, import
         │   └── workstation.service.ts ← Workstation lab state (staged vs applied config, computed thermals); static data lives in pages/workstation/data/
         ├── utils/
         │   ├── constants.ts           ← AppRoutes path map
         │   ├── viewport.util.ts       ← initRevealObserver, observeNewElements, initSectionStageObserver, initScrollSpotlight
+        │   ├── date.util.ts           ← isIsoDate, daysUntil, formatIsoDate (YYYY-MM-DD dates)
         │   ├── animations.util.ts     ← startTypingAnimation, clamp, debounce
         │   └── project-assets.generated.ts ← GENERATED — do not edit by hand
         ├── shared-components/
@@ -130,6 +133,7 @@ portfolio/
             ├── hero/ about/ experience/ projects/ runmate/ publications/ education/ contact/
             ├── projects/project-details/         ← /project/:slug
             ├── publications/publication-details/ ← /publication/:slug
+            ├── fly-away/      ← private application, scholarship + migration tracker (own header; list/ and info/ subpages)
             └── workstation/   ← isolated PC-build lab (own navbar, footer, i18n, 4 child routes)
 ```
 
@@ -149,16 +153,18 @@ Defined in `src/app/routing/app.routes.ts`; path strings come from `AppRoutes` i
 | `workstation/specs`          | `WorkstationSpecsComponent`       | Hardware matrix |
 | `workstation/pressure`       | `WorkstationPressureComponent`    | Chassis pressure / CFM |
 | `workstation/benchmarks`     | `WorkstationBenchmarksComponent`  | Build/AI/thermal benchmarks |
+| `fly-away`                   | `FlyAwayComponent`                | Private application, scholarship and migration tracker (list and form) |
+| `fly-away/:id/:section`      | `FlyAwayInfoComponent`            | Research about one entry, such as costs, professors, draft emails or visa points. `:section` is optional |
 | `pc_config`                  | → `workstation`                   | Legacy alias |
 | `**`                         | → `''`                            | Catch-all |
 
 **Slug rule** (used by `getProjectBySlug` / `getPublicationBySlug`):
 `name.toLowerCase().replace(/[^a-z0-9]+/g, '-')` — e.g. `"KEIAI Order App"` → `keiai-order-app`. Renaming a project changes its URL.
 
-Only `MainPortfolioComponent` is eager. The project and publication detail pages use `loadComponent`, and `/workstation` uses `loadChildren` to pull in `pages/workstation/workstation.routes.ts` (`WORKSTATION_ROUTES`), so the Workstation lab is a separate chunk. The initial bundle is about 713 kB (about 167 kB over the wire).
+Only `MainPortfolioComponent` is eager. The project and publication detail pages use `loadComponent`. `/workstation` and `/fly-away` use `loadChildren` to pull in `pages/workstation/workstation.routes.ts` (`WORKSTATION_ROUTES`) and `pages/fly-away/fly-away.routes.ts` (`FLY_AWAY_ROUTES`), so each is a separate chunk. The initial bundle is about 713 kB (about 167 kB over the wire).
 
 ### Workstation isolation
-`AppComponent.isWorkstation` is true when the URL contains `/workstation` or `/pc_config`. In that case the portfolio navbar, footer and reading-progress bar are hidden and the Workstation shell renders its own navbar/footer. The starfield and noise overlay stay.
+`AppComponent.isIsolatedPage` is true when the URL contains `/workstation`, `/pc_config` or `/fly-away`. In that case the portfolio navbar, footer and reading-progress bar are hidden. The Workstation shell renders its own navbar/footer, and Fly Away renders its own header. The starfield and noise overlay stay.
 
 ---
 
@@ -279,6 +285,20 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 
 ---
 
+## Fly Away (`/fly-away`)
+
+A private tracker for university applications, scholarships and skilled migration, reached by URL or by the faint plane icon in the footer. The plan, including the later Supabase login and sync, is in [fly-away-plan.md](./fly-away-plan.md).
+
+- **Shell:** `pages/fly-away/fly-away.*` has the header and the router outlet. It sets a `noindex` robots tag while open and restores the old one on leaving.
+- **List and form:** `pages/fly-away/list/` shows either the list (one tab per `FLY_AWAY_KINDS`) or the form, depending on the `draft` signal. Each row says how many days are left, in green, yellow, red or grey.
+- **Info subpages:** `pages/fly-away/info/` shows an entry's `info` array, one section per URL. `FLY_AWAY_GROUPS` sets the two-row menu, and only sections with content are shown. Draft emails have copy buttons. The list shows an "Info" link only for entries that have some. This content is imported, not typed: the form keeps it but does not edit it.
+- **Import files** hold personal data, so they live in the git-ignored `private/` folder.
+- **State:** `FlyAwayService` keeps every entry in `localStorage['fly-away-items']`. Nothing is sent to a server, so there is no login. Each change re-reads storage first, so two open tabs don't overwrite each other.
+- **Backup:** Export downloads a JSON file. Import merges by id and keeps whichever version was edited last.
+- **Privacy:** the repo is public. Never commit real entries, and don't list the URL in `robots.txt` or `sitemap.xml`.
+
+---
+
 ## Shared Visual Components
 
 | Component | Where used | Notes |
@@ -350,5 +370,5 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 - **Supabase document is fetched but unused.** `PortfolioService.remoteDocument` is set by `hydrateFromSupabase()`, but no getter reads it — the page always renders the hard-coded data. In addition, `seed.sql` uses keys `skillCategories` / `experiences` / `profile`, while `RemotePortfolioDocument` expects `skills` / `experience`. Align the keys before wiring the getters to the remote document.
 - **Navigation lists drift:** navbar, `ScrollService.sections` and the scroll rail each keep their own section list (e.g. `runmate` and `education` are not in `ScrollService.sections`, so the navbar never highlights them).
 - **Hard-coded keys:** the Web3Forms access key and the Supabase publishable key are committed in source. Both are public-by-design, but rotate them if abuse appears.
-- **Test coverage is thin.** Vitest runs through `@angular/build:unit-test` in jsdom (`npm test`, `npm run test:ci`, config in `tsconfig.spec.json` and the `test` target in `angular.json`). Specs cover `PortfolioService` slugs, the `WorkstationService` stage/apply flow and the contact form's success and error states. Pages and canvas components have none.
+- **Test coverage is thin.** Vitest runs through `@angular/build:unit-test` in jsdom (`npm test`, `npm run test:ci`, config in `tsconfig.spec.json` and the `test` target in `angular.json`). Specs cover `PortfolioService` slugs, the `WorkstationService` stage/apply flow, `FlyAwayService`, the Fly Away list, the date helpers and the contact form's success and error states. Other pages and the canvas components have none.
 - **`docs/googlec54f809aee227ae7.html`** is a stray copy of the Search Console token; only `src/googlec54f809aee227ae7.html` is served.

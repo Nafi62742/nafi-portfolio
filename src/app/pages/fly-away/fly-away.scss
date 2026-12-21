@@ -1,0 +1,42 @@
+/* Fly Away — one column of plain rows. Only the days left have colour. */
+@use './fly-away-shared';
+
+:host {
+  --due-urgent: #b91c1c;
+  --due-soon:   #a16207;
+  --due-later:  #15803d;
+
+  position: relative;
+  display: block;
+  min-height: 100vh;
+  background: var(--bg-base);
+  color: var(--text-primary);
+}
+
+:host-context([data-theme="dark"]) {
+  --due-urgent: #f87171;
+  --due-soon:   #facc15;
+  --due-later:  #4ade80;
+}
+
+.fly-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 3rem;
+}
+
+.fly-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.fly-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.fly-theme { min-width: 2.5rem; }

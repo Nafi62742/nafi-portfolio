@@ -32,10 +32,10 @@ export class AppComponent implements OnInit, OnDestroy {
   private readonly portfolioService = inject(PortfolioService);
 
   /**
-   * Indicates whether the current active route belongs to the isolated workstation module.
-   * When true, portfolio navbar and footer are hidden in favor of workstation's dedicated layout.
+   * True on the pages that bring their own layout (Workstation and Fly Away).
+   * The portfolio navbar, footer and progress bar are hidden there.
    */
-  public readonly isWorkstation = signal<boolean>(false);
+  public readonly isIsolatedPage = signal<boolean>(false);
 
   /** Normalized page reading progress in [0, 1] for the top scroll bar. */
   public readonly scrollProgress = signal<number>(0);
@@ -44,11 +44,11 @@ export class AppComponent implements OnInit, OnDestroy {
   private scrollTicking: boolean = false;
 
   constructor() {
-    this.updateWorkstationState(this.router.url);
+    this.updateIsolatedState(this.router.url);
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => {
-        this.updateWorkstationState(event.urlAfterRedirects || event.url);
+        this.updateIsolatedState(event.urlAfterRedirects || event.url);
       });
   }
 
@@ -81,11 +81,13 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Updates the isWorkstation state based on the current URL.
+   * Updates the isIsolatedPage state based on the current URL.
+   *
+   * @param url - Current router URL
    */
-  private updateWorkstationState(url: string): void {
-    const isWs = url.includes('/workstation') || url.includes('/pc_config');
-    this.isWorkstation.set(isWs);
+  private updateIsolatedState(url: string): void {
+    const isolatedPaths: Array<string> = ['/workstation', '/pc_config', '/fly-away'];
+    this.isIsolatedPage.set(isolatedPaths.some((path: string) => url.includes(path)));
   }
 }
 

@@ -11,6 +11,7 @@ export interface IAppRoutes {
   EDUCATION: string;
   CONTACT: string;
   WORKSTATION: string;
+  FLY_AWAY: string;
 }
 
 /**
@@ -28,5 +29,6 @@ export const AppRoutes: IAppRoutes = {
   PUBLICATION_DETAILS: 'publication/:id',
   EDUCATION: 'education',
   CONTACT: 'contact',
-  WORKSTATION: 'workstation'
+  WORKSTATION: 'workstation',
+  FLY_AWAY: 'fly-away'
 };
