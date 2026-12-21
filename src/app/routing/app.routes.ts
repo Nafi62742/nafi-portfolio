@@ -25,7 +25,7 @@ export const routes: Routes = [
   },
   {
     path: AppRoutes.FLY_AWAY,
-    loadComponent: () => import('@pages/fly-away/fly-away').then(m => m.FlyAwayComponent)
+    loadChildren: () => import('@pages/fly-away/fly-away.routes').then(m => m.FLY_AWAY_ROUTES)
   },
   { path: 'pc_config', redirectTo: AppRoutes.WORKSTATION },
   { path: '**', redirectTo: AppRoutes.HOME }

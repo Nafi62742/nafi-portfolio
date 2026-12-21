@@ -1,11 +1,16 @@
 import { Injectable, signal } from '@angular/core';
 
 import {
+  FLY_AWAY_GROUPS,
+  FLY_AWAY_KINDS,
   FLY_AWAY_STATUSES,
   FlyAwayChecklistItem,
   FlyAwayDraft,
+  FlyAwayInfo,
   FlyAwayItem,
   FlyAwayKind,
+  FlyAwayMail,
+  FlyAwaySection,
   FlyAwayStatus
 } from '@models/fly-away.models';
 import { daysUntil, isIsoDate } from '@utils/date.util';
@@ -17,7 +22,7 @@ export const FLY_AWAY_STORAGE_KEY: string = 'fly-away-items';
 const SENT_STATUSES: ReadonlyArray<FlyAwayStatus> = ['submitted', 'accepted', 'rejected'];
 
 /**
- * Stores the university applications and scholarships of the Fly Away page.
+ * Stores the applications, scholarships and migration options of the Fly Away page.
  * Entries live only in this browser's localStorage; nothing is sent anywhere.
  */
 @Injectable({ providedIn: 'root' })
@@ -88,7 +93,7 @@ export class FlyAwayService {
   }
 
   /**
-   * Builds the text of a backup file with both lists.
+   * Builds the text of a backup file with every list.
    *
    * @returns The entries as formatted JSON
    */
@@ -99,6 +104,8 @@ export class FlyAwayService {
   /**
    * Merges a backup into the saved entries. When both have the same entry, the
    * one edited last wins, so an old backup never overwrites newer work.
+   * Research is the exception: it cannot be edited here, so the file's version
+   * replaces the saved one and a new research file keeps the user's own edits.
    *
    * @param text - Content of a file made by `exportJson()`
    * @returns How many entries were added or updated, or null when the file is
@@ -113,8 +120,10 @@ export class FlyAwayService {
     let changed: number = 0;
     for (const item of incoming) {
       const existing: FlyAwayItem | undefined = merged.get(item.id);
-      if (!existing || item.updatedAt > existing.updatedAt) {
-        merged.set(item.id, item);
+      const isNewer: boolean = !existing || item.updatedAt > existing.updatedAt;
+      const info: Array<FlyAwayInfo> = item.info.length ? item.info : existing?.info ?? [];
+      if (isNewer || JSON.stringify(info) !== JSON.stringify(existing?.info)) {
+        merged.set(item.id, { ...(isNewer ? item : existing ?? item), info });
         changed++;
       }
     }
@@ -205,13 +214,14 @@ export class FlyAwayService {
     const raw = value as Partial<Record<keyof FlyAwayItem, unknown>>;
     const id: string | null = this.text(raw.id);
     const name: string | null = this.text(raw.name);
-    if (!id || !name || (raw.kind !== 'application' && raw.kind !== 'scholarship')) {
+    const kind: FlyAwayKind | undefined = FLY_AWAY_KINDS.find((option: FlyAwayKind) => option === raw.kind);
+    if (!id || !name || !kind) {
       return null;
     }
     const createdAt: string = this.text(raw.createdAt) ?? new Date().toISOString();
     return {
       id,
-      kind: raw.kind,
+      kind,
       name,
       organisation: this.text(raw.organisation),
       country: this.text(raw.country),
@@ -223,6 +233,7 @@ export class FlyAwayService {
       status: FLY_AWAY_STATUSES.find((status: FlyAwayStatus) => status === raw.status) ?? 'researching',
       checklist: this.checklist(raw.checklist),
       notes: this.text(raw.notes),
+      info: this.info(raw.info),
       createdAt,
       updatedAt: this.text(raw.updatedAt) ?? createdAt
     };
@@ -274,5 +285,37 @@ export class FlyAwayService {
       const label: string | null = this.text(entry?.label);
       return label ? [{ label, done: entry?.done === true }] : [];
     });
+  }
+
+  /**
+   * Cleans the research and drops entries without a title or a known section.
+   *
+   * @param value - Raw value
+   * @returns The research, or an empty list for entries saved before it existed
+   */
+  private info(value: unknown): Array<FlyAwayInfo> {
+    if (!Array.isArray(value)) {
+      return [];
+    }
+    return value.flatMap((entry: Partial<FlyAwayInfo> | null) => {
+      const title: string | null = this.text(entry?.title);
+      const section: FlyAwaySection | undefined = FLY_AWAY_GROUPS
+        .flatMap<FlyAwaySection>(group => group.sections)
+        .find((name: FlyAwaySection) => name === entry?.section);
+      return title && section
+        ? [{ section, title, text: this.text(entry?.text), link: this.webLink(entry?.link), mail: this.mail(entry?.mail) }]
+        : [];
+    });
+  }
+
+  /**
+   * Cleans a draft email.
+   *
+   * @param value - Raw value
+   * @returns The draft, or null when it has no body
+   */
+  private mail(value: Partial<FlyAwayMail> | null | undefined): FlyAwayMail | null {
+    const body: string | null = this.text(value?.body);
+    return body ? { to: this.text(value?.to), subject: this.text(value?.subject), body } : null;
   }
 }

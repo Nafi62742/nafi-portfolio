@@ -1,0 +1,68 @@
+/* Styles used by more than one Fly Away component. */
+
+.fly-end { margin-left: auto; }
+
+/* ── Buttons ── */
+.fly-text-btn,
+.fly-tab {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.6rem;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover { color: var(--text-primary); }
+}
+
+a.fly-text-btn {
+  display: inline-flex;
+  align-items: center;
+}
+
+.fly-tab {
+  padding-inline: 0.5rem;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+
+  &.fly-active {
+    border-bottom-color: currentColor;
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+}
+
+.fly-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fly-empty {
+  padding: 2.5rem 0.5rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.fly-primary {
+  min-height: 2.5rem;
+  padding: 0.4rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--text-primary);
+  color: var(--bg-base);
+  white-space: nowrap;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fly-message {
+  margin: 1rem 0.5rem 0;
+  font-size: 0.875rem;
+}

@@ -1,0 +1,86 @@
+@use '../fly-away-shared';
+
+.fly-info-title {
+  margin: 0.5rem 0.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.fly-info-org {
+  margin: 0.2rem 0.5rem 1rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.fly-sections { border-bottom: 1px solid var(--border-color); }
+
+.fly-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.fly-sublinks {
+  padding-block: 0.25rem;
+
+  .fly-active {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+}
+
+.fly-mail {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+
+  .fly-primary { margin-top: 0.75rem; }
+}
+
+.fly-mail-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.875rem;
+
+  span { min-width: 0; }
+  button { flex-shrink: 0; }
+}
+
+.fly-info {
+  padding: 0.9rem 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  overflow-wrap: anywhere;
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0.3rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    /* Keeps the line breaks of the imported text */
+    white-space: pre-line;
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 0.4rem;
+    color: var(--text-primary);
+    font-size: 0.8125rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

@@ -5,3 +5,6 @@ dist/
 
 # Private résumé with full personal details (NID, addresses, references). Never commit.
 latex/private/
+
+# Personal files for the Fly Away tracker (import files, backups). Never commit.
+/private/

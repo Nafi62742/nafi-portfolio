@@ -297,23 +297,30 @@ export interface TranslationSchema {
     back:                     string;
     tab_application:          string;
     tab_scholarship:          string;
+    tab_migration:            string;
     add:                      string;
     add_application:          string;
     add_scholarship:          string;
+    add_migration:            string;
     edit_application:         string;
     edit_scholarship:         string;
+    edit_migration:           string;
     empty_application:        string;
     empty_scholarship:        string;
+    empty_migration:          string;
     name_application:         string;
     name_scholarship:         string;
+    name_migration:           string;
     organisation_application: string;
     organisation_scholarship: string;
+    organisation_migration:   string;
     country:                  string;
     intake:                   string;
     opens_on:                 string;
     deadline:                 string;
     amount_application:       string;
     amount_scholarship:       string;
+    amount_migration:         string;
     link:                     string;
     status:                   string;
     status_researching:       string;
@@ -335,9 +342,49 @@ export interface TranslationSchema {
     done:                     string;
     passed:                   string;
     today:                    string;
-    tomorrow:                 string;
-    in_days:                  string;
+    day_left:                 string;
+    days_left:                string;
+    no_deadline:              string;
     open_link:                string;
+    info:                     string;
+    all_entries:              string;
+    not_found:                string;
+    no_info:                  string;
+    group_eligibility:        string;
+    group_process:            string;
+    group_program:            string;
+    group_money:              string;
+    group_contacts:           string;
+    group_moving:             string;
+    group_work:               string;
+    section_routes:           string;
+    section_points:           string;
+    section_calculate:        string;
+    section_estimate:         string;
+    section_relatives:        string;
+    section_steps:            string;
+    section_rounds:           string;
+    section_changes:          string;
+    section_study:            string;
+    section_courses:          string;
+    section_apply:            string;
+    section_timeline:         string;
+    section_costs:            string;
+    section_funding:          string;
+    section_professors:       string;
+    section_emails:           string;
+    section_visa:             string;
+    section_living:           string;
+    section_jobs:             string;
+    section_careers:          string;
+    mail_to:                  string;
+    mail_subject:             string;
+    copy:                     string;
+    copied:                   string;
+    copy_email:               string;
+    copy_address:             string;
+    copy_subject:             string;
+    copy_failed:              string;
     storage_note:             string;
     export:                   string;
     import:                   string;
@@ -645,23 +692,30 @@ export const EN: TranslationSchema = {
     back:                     'Portfolio',
     tab_application:          'Applications',
     tab_scholarship:          'Scholarships',
+    tab_migration:            'Migration',
     add:                      'Add',
     add_application:          'Add application',
     add_scholarship:          'Add scholarship',
+    add_migration:            'Add migration option',
     edit_application:         'Edit application',
     edit_scholarship:         'Edit scholarship',
+    edit_migration:           'Edit migration option',
     empty_application:        'No applications yet.',
     empty_scholarship:        'No scholarships yet.',
+    empty_migration:          'No migration options yet.',
     name_application:         'Program',
     name_scholarship:         'Scholarship name',
+    name_migration:           'Visa or program',
     organisation_application: 'University',
     organisation_scholarship: 'Provider',
+    organisation_migration:   'Government office',
     country:                  'Country',
     intake:                   'Intake',
     opens_on:                 'Opens on',
     deadline:                 'Deadline',
     amount_application:       'Fees',
     amount_scholarship:       'Award',
+    amount_migration:         'Fees',
     link:                     'Link',
     status:                   'Status',
     status_researching:       'Researching',
@@ -682,10 +736,50 @@ export const EN: TranslationSchema = {
     due:                      'Due',
     done:                     'done',
     passed:                   'Passed',
-    today:                    'Today',
-    tomorrow:                 'Tomorrow',
-    in_days:                  'in {n} days',
+    today:                    'Due today',
+    day_left:                 '1 day left',
+    days_left:                '{n} days left',
+    no_deadline:              'No deadline',
     open_link:                'Open the link of',
+    info:                     'Info',
+    all_entries:              'All entries',
+    not_found:                'This entry is not saved in this browser.',
+    no_info:                  'No info yet. Import a file that has it.',
+    group_eligibility:        'Eligibility',
+    group_process:            'Process',
+    group_program:            'Program',
+    group_money:              'Money',
+    group_contacts:           'Contacts',
+    group_moving:             'Moving',
+    group_work:               'Work',
+    section_routes:           'Visa types',
+    section_points:           'Points',
+    section_calculate:        'Calculate',
+    section_estimate:         'My estimate',
+    section_relatives:        'Relatives',
+    section_steps:            'Steps',
+    section_rounds:           'Latest rounds',
+    section_changes:          'What is changing',
+    section_study:            'Overview',
+    section_courses:          'Courses',
+    section_apply:            'How to apply',
+    section_timeline:         'Timeline',
+    section_costs:            'Costs',
+    section_funding:          'Funding',
+    section_professors:       'Professors',
+    section_emails:           'Emails',
+    section_visa:             'Study permit',
+    section_living:           'Housing',
+    section_jobs:             'Part-time jobs',
+    section_careers:          'Careers',
+    mail_to:                  'To',
+    mail_subject:             'Subject',
+    copy:                     'Copy',
+    copied:                   'Copied',
+    copy_email:               'Copy email',
+    copy_address:             'Copy address',
+    copy_subject:             'Copy subject',
+    copy_failed:              'Could not copy. Select the text and copy it by hand.',
     storage_note:             'Saved in this browser only.',
     export:                   'Export',
     import:                   'Import',

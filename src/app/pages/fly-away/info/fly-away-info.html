@@ -1,0 +1,70 @@
+<a routerLink="/fly-away" class="fly-text-btn">← {{ t.t('fly_away.all_entries') }}</a>
+
+@if (item(); as entry) {
+  <h2 class="fly-info-title">{{ entry.name }}</h2>
+  <p class="fly-info-org">{{ entry.organisation }}</p>
+
+  <nav class="fly-sections" [attr.aria-label]="t.t('fly_away.info')">
+    <div class="fly-links">
+      @for (option of groups(); track option.name) {
+        <a class="fly-tab" [routerLink]="['/fly-away', entry.id, option.sections[0]]"
+           [class.fly-active]="group()?.name === option.name"
+           [attr.aria-current]="group()?.name === option.name ? 'true' : null">{{ t.t('fly_away.group_' + option.name) }}</a>
+      }
+    </div>
+    <div class="fly-links fly-sublinks">
+      @for (option of group()?.sections; track option) {
+        <a class="fly-text-btn" [routerLink]="['/fly-away', entry.id, option]" [class.fly-active]="section() === option"
+           [attr.aria-current]="section() === option ? 'page' : null">{{ t.t('fly_away.section_' + option) }}</a>
+      }
+    </div>
+  </nav>
+
+  <ul class="fly-list">
+    @for (info of entries(); track info) {
+      <li class="fly-info">
+        <h3>{{ info.title }}</h3>
+        @if (info.text) {
+          <p>{{ info.text }}</p>
+        }
+        @if (info.link) {
+          <a [href]="info.link" target="_blank" rel="noopener noreferrer"
+             [attr.aria-label]="info.title + ': ' + siteName(info.link)">{{ siteName(info.link) }} ↗</a>
+        }
+        @if (info.mail; as mail) {
+          <div class="fly-mail">
+            @if (mail.to) {
+              <div class="fly-mail-line">
+                <span>{{ t.t('fly_away.mail_to') }}: {{ mail.to }}</span>
+                <button type="button" class="fly-text-btn fly-end" (click)="copy(mail.to)"
+                        [attr.aria-label]="t.t('fly_away.copy_address') + ': ' + info.title">
+                  {{ t.t(copied() === mail.to ? 'fly_away.copied' : 'fly_away.copy') }}
+                </button>
+              </div>
+            }
+            @if (mail.subject) {
+              <div class="fly-mail-line">
+                <span>{{ t.t('fly_away.mail_subject') }}: {{ mail.subject }}</span>
+                <button type="button" class="fly-text-btn fly-end" (click)="copy(mail.subject)"
+                        [attr.aria-label]="t.t('fly_away.copy_subject') + ': ' + info.title">
+                  {{ t.t(copied() === mail.subject ? 'fly_away.copied' : 'fly_away.copy') }}
+                </button>
+              </div>
+            }
+            <p>{{ mail.body }}</p>
+            <button type="button" class="fly-primary" (click)="copy(mail.body)"
+                    [attr.aria-label]="t.t('fly_away.copy_email') + ': ' + info.title">
+              {{ t.t(copied() === mail.body ? 'fly_away.copied' : 'fly_away.copy_email') }}
+            </button>
+          </div>
+        }
+      </li>
+    } @empty {
+      <li class="fly-empty">{{ t.t('fly_away.no_info') }}</li>
+    }
+  </ul>
+} @else {
+  <p class="fly-empty">{{ t.t('fly_away.not_found') }}</p>
+}
+
+<p class="fly-message" role="status">{{ message() }}</p>
