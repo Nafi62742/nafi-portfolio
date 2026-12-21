@@ -1,0 +1,164 @@
+\documentclass[a4paper,8pt]{article}
+
+\usepackage{parskip}
+\usepackage{hologo}
+\usepackage{fontspec}
+
+%other packages for formatting
+\RequirePackage{color}
+\RequirePackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[top=.24in, bottom=.24in, left=.36in, right=.36in]{geometry}
+
+%tabularx environment
+\usepackage{tabularx}
+
+%for lists within experience section
+\usepackage{enumitem}
+
+% centered version of 'X' col. type
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+%to prevent spillover of tabular into next pages
+\usepackage{supertabular}
+\usepackage{tabularx}
+\newlength{\fullcollw}
+\setlength{\fullcollw}{0.42\textwidth}
+
+%custom \section
+\usepackage{titlesec}
+\usepackage{multicol}
+\usepackage{multirow}
+
+%CV Sections inspired by:
+%http://stefano.italians.nl/archives/26
+\titleformat{\section}{\large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{3.5pt plus 1pt minus 0.5pt}{2pt}
+
+%for publications
+\usepackage[style=authoryear,sorting=ynt, maxbibnames=2]{biblatex}
+
+%Setup hyperref package, and colours for links
+\usepackage[unicode, draft=false]{hyperref}
+\color[HTML]{110223}%{1C033C}
+\addbibresource{citations.bib}
+\setlength\bibitemsep{0.4em}
+
+%for social icons
+\usepackage{fontawesome5}
+
+% For underline
+\usepackage[normalem]{ulem}
+
+\setmainfont{Arial} % Set it to whatever you like
+
+\begin{document}
+
+% non-numbered pages
+\pagestyle{empty}
+
+\begin{tabularx}{\linewidth}{@{} C @{}}
+\color[HTML]{1C033C} \Huge{Nafi Ahmed} \\[3pt]
+\textcolor[HTML]{371e77}{{{{\faEnvelope} nafiahmed318@gmail.com}} $|$}
+\textcolor[HTML]{371e77}{{{\faMobile} +8801760887297}} $|$
+\textcolor[HTML]{371e77}{{\faMapMarker*\ 305-306, Pirerbag, Jhillpar, Mirpur, Dhaka}}
+
+\textcolor[HTML]{371e77}{\underline{{\raisebox{-0.05\height}{\faGithub} \href{https://github.com/Nafi62742}{github.com/Nafi62742}}} $|$}
+\textcolor[HTML]{371e77}{\underline{{\raisebox{-0.05\height}{\faLinkedin} \href{https://www.linkedin.com/in/nafi327444/}{linkedin.com/in/nafi327444}}} $|$}
+\textcolor[HTML]{371e77}{\underline{{\raisebox{-0.05\height}{\faGlobe} \href{https://nafi-ahmed.vercel.app}{nafi-ahmed.vercel.app}}}}
+\end{tabularx}
+
+\vfill
+\section{Skills}
+\color[HTML]{1C033C}\textbf{Cloud \& Infrastructure (AWS):} EC2, S3, Lambda, API Gateway, CloudFront, Route53, DynamoDB, SQS, SNS, CodeBuild\\[1.5pt]
+\color[HTML]{1C033C}\textbf{DevOps, CI/CD \& Containers:} Docker, AWS CodeBuild (\texttt{buildspec.yml}), GitHub, Vercel, Multi-Env Pipelines (dev/stage/prod), DNS \& SSL Routing, Git\\[1.5pt]
+\color[HTML]{1C033C}\textbf{Backend, Scripting \& Databases:} Python, Bash, Node.js, TypeScript, Dart, SQL/PL/SQL (MySQL, PostgreSQL), NoSQL (DynamoDB, Firebase RTDB), REST APIs\\[1.5pt]
+\color[HTML]{1C033C}\textbf{Security, Web \& AI Tools:} 4-Tier RBAC, HttpOnly Cookie Auth, Firebase Crashlytics, Angular, Flutter, Claude Code, GitHub Copilot, Cursor
+
+\vfill
+\section{Work Experience}
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\color[HTML]{371e77}\textbf{\textit{Software Developer (Cloud \& DevOps)}} \hfill \color[HTML]{371e77} Aug 2023 - Present \\[2pt]
+\textbf{{XORGeek, Bangladesh}} \hfill \\[2pt]
+\begin{minipage}[t]{\linewidth}
+\begin{itemize}[nosep,after=\strut, leftmargin=1.5em, itemsep=1.5pt]
+\item Engineered GitHub-to-AWS CodeBuild (\texttt{buildspec.yml}) CI/CD pipelines across dev/stage/prod, syncing versioned S3 builds, no-cache rollouts, release pruning, and CloudFront invalidations.
+\item Managed AWS infrastructure (EC2, Lambda, API Gateway, S3, CloudFront, Route53, DynamoDB, SQS, SNS), custom domain DNS routing, and client server environments.
+\item Built async event pipelines (SQS/SNS), REST APIs, and tuned SQL/NoSQL schemas (MySQL, PostgreSQL, DynamoDB, Firebase), cutting query latency across 6 production systems.
+\item Enforced security and reliability via HttpOnly session auth, 4-tier RBAC, Crashlytics monitoring, offline write queues, Docker local workflows, and AI-assisted automation (Claude Code).
+\end{itemize}
+\end{minipage}
+\end{tabularx}
+
+\vspace{2pt}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\color[HTML]{371e77}\textbf{\textit{Software Development Intern}} \hfill \color[HTML]{371e77} Jun 2023 - Jul 2023 \\[2pt]
+\textbf{{XORGeek, Bangladesh}} \hfill \\[2pt]
+\begin{minipage}[t]{\linewidth}
+\begin{itemize}[nosep,after=\strut, leftmargin=1.5em, itemsep=1.5pt]
+\item Supported backend REST API integrations, normalized MySQL schemas, and Git-based agile delivery using Flutter and Laravel.
+\end{itemize}
+\end{minipage}
+\end{tabularx}
+
+\vspace{2pt}
+
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\color[HTML]{371e77}\textbf{\textit{Software Engineer}} \hfill \color[HTML]{371e77} Jan 2021 - May 2023 \\[2pt]
+\textbf{{Software \& Application Development, Bangladesh}} \hfill \\[2pt]
+\begin{minipage}[t]{\linewidth}
+\begin{itemize}[nosep,after=\strut, leftmargin=1.5em, itemsep=1.5pt]
+\item Built server-side REST APIs, relational schemas (MySQL, PostgreSQL), and SQL indexing optimizations to boost query throughput.
+\item Configured authentication, payment gateways, error logging, and automated build/release pipelines for web and mobile apps.
+\end{itemize}
+\end{minipage}
+\end{tabularx}
+
+\vfill
+% Projects
+\section{Cloud \& DevOps Projects}
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\begin{minipage}[t]{\linewidth}
+\begin{itemize}[nosep,after=\strut, leftmargin=1.5em, itemsep=1.5pt]
+\item \textbf{Koyama Shokai:} Automated multi-env CI/CD via AWS CodeBuild to versioned S3 + CloudFront with release pruning and invalidation; integrated API Gateway, Lambda, HttpOnly auth, and 4-tier RBAC. \textit{(AWS CodeBuild, S3, CloudFront, Lambda, Angular, TypeScript)}
+\item \textbf{RunMate Club:} Engineered Firebase Cloud Functions, sub-second RTDB telemetry, Crashlytics observability, offline write-queue recovery, and multi-platform release delivery (iOS, Android, Web). \textit{(Firebase RTDB, Cloud Functions, Crashlytics, Flutter, SSLCommerz)}
+\item \textbf{Pet Auction App \& Enterprise Data Pipelines:} Built Python ingestion pipelines, real-time bidding/workflow data streams, and scalable AWS DynamoDB persistence across Angular and Flutter clients. \textit{(AWS DynamoDB, Python, NoSQL, Angular, Flutter, Firebase)}
+\end{itemize}
+\end{minipage}
+\end{tabularx}
+
+\vfill
+% Thesis & Publications
+\section{Thesis \& Publications}
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\begin{minipage}[t]{\linewidth}
+\begin{itemize}[nosep, after=\strut, leftmargin=1.5em, itemsep=1.5pt]
+\item \textbf{Traditional Bengali Food Classification and Calorie Measurement Using Machine Learning} — Published in \textit{JSTR, BOU}, \textbf{2025}.
+\item \textbf{A Deep Learning Approach to Analyze the Relationship Between Gender, Height, Weight, and Basal Metabolic Rate from Face Images} — S. Islam Siam, S. A. H. Chowdhury, Nafi Ahmed \& Swapneel Biswas. Published by \textit{IEEE}, \textbf{2025}.
+\end{itemize}
+\end{minipage}
+\end{tabularx}
+
+\vfill
+% Education
+\section{Education}
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\color[HTML]{1C033C} \textbf{Ahsanullah University of Science and Technology, Dhaka} & \hfill \color[HTML]{371e77} 2018 - 2023 \\
+\color[HTML]{371e77} B.Sc. in Computer Science and Engineering & \hfill \color[HTML]{4B28A4} \textit{\textbf{CGPA: 3.208/4.00}} \\
+\multicolumn{2}{@{}X@{}}{Relevant Coursework: Operating Systems, Computer Networks, Database Systems, OOP, Software Engineering, API Dev}
+\end{tabularx}
+
+\vfill
+% Leadership and Involvement
+\section{Leadership \& Involvement}
+\begin{tabularx}{\linewidth}{ @{}l r@{} }
+\begin{minipage}[t]{\linewidth}
+\begin{itemize}[nosep,after=\strut, leftmargin=1.5em, itemsep=1.5pt]
+\item \textbf{Program Organizer, AUST CSE Society (Jan 2022 – Jul 2022):} Organized departmental programs, workshops, and technical events.
+\item \textbf{General Member, AUST Innovation and Design Club (Jan 2019 – May 2022):} Contributed to innovation challenges and club hackathons.
+\end{itemize}
+\end{minipage}
+\end{tabularx}
+
+\end{document}
