@@ -5,7 +5,7 @@ import { TranslateService } from '@services/translate.service';
 
 /**
  * Site footer: a single slim row with the copyright notice and icon links
- * (GitHub, LinkedIn, résumé, Workstation Lab, back to top).
+ * (GitHub, LinkedIn, résumé, Workstation Lab, Fly Away, back to top).
  */
 @Component({
     selector: 'app-footer',

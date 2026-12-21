@@ -1,0 +1,11 @@
+<div class="fly-page">
+  <header class="fly-header">
+    <a routerLink="/" class="fly-text-btn">← {{ t.t('fly_away.back') }}</a>
+    <h1 class="fly-title">{{ t.t('fly_away.title') }}</h1>
+    <button type="button" class="fly-text-btn fly-theme" (click)="theme.toggle($event)" [attr.aria-label]="t.t('nav.toggle_theme')">
+      <i class="fa-solid" [class.fa-sun]="theme.isDark" [class.fa-moon]="!theme.isDark" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <router-outlet></router-outlet>
+</div>

@@ -1,0 +1,165 @@
+@use '../fly-away-shared';
+
+.fly-danger,
+.fly-danger:hover {
+  color: var(--due-urgent);
+  font-weight: 600;
+}
+
+/* ── List ── */
+.fly-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.fly-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.fly-row-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 1rem;
+  padding: 0.9rem 0.5rem;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover { background: var(--highlight-bg); }
+}
+
+.fly-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.fly-meta {
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.fly-side {
+  font-size: 0.8125rem;
+  text-align: right;
+  white-space: nowrap;
+
+  &.fly-urgent { color: var(--due-urgent); font-weight: 600; }
+  &.fly-soon   { color: var(--due-soon);   font-weight: 600; }
+  &.fly-later  { color: var(--due-later);  font-weight: 600; }
+  &.fly-none   { color: var(--text-secondary); }
+}
+
+.fly-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 1rem;
+  padding-left: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+
+/* ── Form ── */
+.fly-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  @media (max-width: 539px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fly-form-title,
+.fly-wide { grid-column: 1 / -1; }
+
+.fly-form-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.fly-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+
+  span {
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+  }
+}
+
+.fly-field input,
+.fly-field select,
+.fly-field textarea,
+.fly-check input[type="text"] {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--text-muted);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  /* iOS zooms into inputs smaller than 16px */
+  font-size: 1rem;
+}
+
+/* Matches the date picker icon to the theme */
+:host-context([data-theme="dark"]) .fly-field input { color-scheme: dark; }
+
+.fly-checklist {
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  legend {
+    padding: 0;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+  }
+}
+
+.fly-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+
+  label {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.5rem;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+}
+
+.fly-checked {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.fly-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
