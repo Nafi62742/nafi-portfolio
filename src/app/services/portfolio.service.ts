@@ -395,7 +395,7 @@ export class PortfolioService {
       {
         name:            'Flour to Pastry',
         description:     'A responsive web storefront and ordering application modeled on a real-life online cake shop.',
-        longDescription: 'Flour to Pastry is a full-stack e-commerce web application designed around a real-life artisan cake shop. It provides a beautifully styled, responsive product catalog where customers can browse items by category, view detailed product pages with photos and descriptions, and place orders directly through the website. The backend is built with PHP, handling user sessions, authentication, and order processing logic. Product and order data are stored in a MySQL relational database with a carefully designed schema for catalog, inventory, and customer records. The project demonstrates a complete e-commerce flow from browsing to checkout, with an admin panel for managing products and viewing incoming orders.',
+        longDescription: 'Flour to Pastry is a full-stack e-commerce web application designed around a real-life artisan cake shop. It provides a beautifully styled, responsive product catalog where customers can browse items by category, view detailed product pages with photos and descriptions, and place orders directly through the website. The backend is built with PHP, handling user sessions, authentication, and order processing logic. Product and order data are stored in a MySQL relational database with a carefully designed schema for catalog, inventory, and customer records. The project demonstrates a complete e-commerce flow from browsing to checkout, with an admin panel for managing products and viewing incoming orders. A front-end preview of the storefront is hosted on Netlify.',
         highlights:      'Developed responsive e-commerce storefront views, database schema, and product catalogs.',
         tech:            ['PHP', 'HTML', 'CSS', 'MySQL'],
         icon:            'fa-cake-candles',
@@ -403,8 +403,13 @@ export class PortfolioService {
         color:           '#f97316',
         category:        'personal',
         type:            'Web Application',
+        link:            'https://flour2pastry.netlify.app/',
         github:          'https://github.com/Nafi62742/Flour_To_Pastry',
         screenshots:     getProjectScreenshots('flourtopastry'),
+        additionalLinks: [
+          { label: 'Live Preview', url: 'https://flour2pastry.netlify.app/',           icon: 'fa-eye' },
+          { label: 'GitHub Repo',  url: 'https://github.com/Nafi62742/Flour_To_Pastry', icon: 'fa-github' }
+        ],
         shortRole:       'Online Bakery Storefront'
       },
       {

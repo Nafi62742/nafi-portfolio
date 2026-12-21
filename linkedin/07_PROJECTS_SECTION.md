@@ -313,7 +313,7 @@ Tech: C#, ASP.NET MVC, Microsoft SQL Server
 
 - **Name:** `Flour to Pastry – Online Bakery Shop`
 - **Skills:** PHP · MySQL · HTML · CSS
-- **Media:** `https://github.com/Nafi62742/Flour_To_Pastry` · screenshots in `flourtopastry/` (6)
+- **Media:** front-end preview `https://flour2pastry.netlify.app/` · `https://github.com/Nafi62742/Flour_To_Pastry` · screenshots in `flourtopastry/` (6)
 
 ```
 Online shop for a real bakery, covering the full flow from browsing to checkout.
