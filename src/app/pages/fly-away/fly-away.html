@@ -1,0 +1,136 @@
+<div class="fly-page">
+  <header class="fly-header">
+    <a routerLink="/" class="fly-text-btn">← {{ t.t('fly_away.back') }}</a>
+    <h1 class="fly-title">{{ t.t('fly_away.title') }}</h1>
+    <button type="button" class="fly-text-btn fly-theme" (click)="theme.toggle($event)" [attr.aria-label]="t.t('nav.toggle_theme')">
+      <i class="fa-solid" [class.fa-sun]="theme.isDark" [class.fa-moon]="!theme.isDark" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  @if (draft(); as d) {
+    <form class="fly-form" (ngSubmit)="save()">
+      <h2 class="fly-form-title">{{ t.t((editingId() ? 'fly_away.edit_' : 'fly_away.add_') + d.kind) }}</h2>
+
+      <label class="fly-field fly-wide">
+        <span>{{ t.t('fly_away.name_' + d.kind) }}</span>
+        <input #nameInput name="name" type="text" required maxlength="200" autocomplete="off" [(ngModel)]="d.name" />
+      </label>
+      <label class="fly-field">
+        <span>{{ t.t('fly_away.organisation_' + d.kind) }}</span>
+        <input name="organisation" type="text" autocomplete="off" [(ngModel)]="d.organisation" />
+      </label>
+      <label class="fly-field">
+        <span>{{ t.t('fly_away.country') }}</span>
+        <input name="country" type="text" autocomplete="off" [(ngModel)]="d.country" />
+      </label>
+      <label class="fly-field">
+        <span>{{ t.t('fly_away.opens_on') }}</span>
+        <input name="opensOn" type="date" [(ngModel)]="d.opensOn" />
+      </label>
+      <label class="fly-field">
+        <span>{{ t.t('fly_away.deadline') }}</span>
+        <input name="deadline" type="date" [(ngModel)]="d.deadline" />
+      </label>
+      <label class="fly-field">
+        <span>{{ t.t('fly_away.intake') }}</span>
+        <input name="intake" type="text" autocomplete="off" [(ngModel)]="d.intake" />
+      </label>
+      <label class="fly-field">
+        <span>{{ t.t('fly_away.amount_' + d.kind) }}</span>
+        <input name="amount" type="text" autocomplete="off" [(ngModel)]="d.amount" />
+      </label>
+      <label class="fly-field">
+        <span>{{ t.t('fly_away.link') }}</span>
+        <input name="link" type="text" inputmode="url" autocomplete="off" [(ngModel)]="d.link" />
+      </label>
+      <label class="fly-field">
+        <span>{{ t.t('fly_away.status') }}</span>
+        <select name="status" [(ngModel)]="d.status">
+          @for (status of statuses; track status) {
+            <option [value]="status">{{ t.t('fly_away.status_' + status) }}</option>
+          }
+        </select>
+      </label>
+
+      <fieldset class="fly-checklist fly-wide">
+        <legend>{{ t.t('fly_away.checklist') }}</legend>
+        @for (check of d.checklist; track check) {
+          <div class="fly-check">
+            <label>
+              <input type="checkbox" [(ngModel)]="check.done" [ngModelOptions]="{ standalone: true }" />
+              <span [class.fly-checked]="check.done">{{ check.label }}</span>
+            </label>
+            <button type="button" class="fly-text-btn" (click)="removeCheck(check)"
+                    [attr.aria-label]="t.t('fly_away.remove') + ' ' + check.label">×</button>
+          </div>
+        }
+        <div class="fly-check">
+          <input type="text" autocomplete="off" [placeholder]="t.t('fly_away.checklist_hint')"
+                 [attr.aria-label]="t.t('fly_away.checklist_hint')"
+                 [(ngModel)]="newCheck" [ngModelOptions]="{ standalone: true }" (keydown.enter)="addCheck($event)" />
+          <button type="button" class="fly-text-btn" (click)="addCheck()">{{ t.t('fly_away.add') }}</button>
+        </div>
+      </fieldset>
+
+      <label class="fly-field fly-wide">
+        <span>{{ t.t('fly_away.notes') }}</span>
+        <textarea name="notes" rows="5" [(ngModel)]="d.notes"></textarea>
+      </label>
+
+      <div class="fly-actions fly-wide">
+        <button type="submit" class="fly-primary">{{ t.t('fly_away.save') }}</button>
+        <button type="button" class="fly-text-btn" (click)="close()">{{ t.t('fly_away.cancel') }}</button>
+        @if (editingId()) {
+          @if (confirmingDelete()) {
+            <span class="fly-end">
+              <button type="button" class="fly-text-btn fly-danger" (click)="remove()">{{ t.t('fly_away.delete_confirm') }}</button>
+              <button type="button" class="fly-text-btn" (click)="confirmingDelete.set(false)">{{ t.t('fly_away.delete_keep') }}</button>
+            </span>
+          } @else {
+            <button type="button" class="fly-text-btn fly-end" (click)="confirmingDelete.set(true)">{{ t.t('fly_away.delete') }}</button>
+          }
+        }
+      </div>
+    </form>
+  } @else {
+    <div class="fly-toolbar">
+      @for (option of kinds; track option) {
+        <button type="button" class="fly-tab" [class.fly-active]="kind() === option"
+                [attr.aria-pressed]="kind() === option" (click)="selectKind(option)">
+          {{ t.t('fly_away.tab_' + option) }}
+        </button>
+      }
+      <button type="button" class="fly-primary fly-end" (click)="add()">+ {{ t.t('fly_away.add') }}</button>
+    </div>
+
+    <ul class="fly-list">
+      @for (row of rows(); track row.item.id) {
+        <li class="fly-row">
+          <button type="button" class="fly-row-main" (click)="edit(row.item)">
+            <span class="fly-name">{{ row.item.name }}</span>
+            <span class="fly-side" [class.fly-urgent]="row.urgency === 'urgent'" [class.fly-soon]="row.urgency === 'soon'">{{ row.countdown }}</span>
+            <span class="fly-meta">{{ row.meta }}</span>
+            <span class="fly-side fly-meta">{{ t.t('fly_away.status_' + row.item.status) }}</span>
+          </button>
+          @if (row.item.link) {
+            <a class="fly-text-btn" [href]="row.item.link" target="_blank" rel="noopener noreferrer"
+               [attr.aria-label]="t.t('fly_away.open_link') + ' ' + row.item.name">↗</a>
+          }
+        </li>
+      } @empty {
+        <li class="fly-empty">{{ t.t('fly_away.empty_' + kind()) }}</li>
+      }
+    </ul>
+
+    <footer class="fly-footer">
+      <span>{{ t.t('fly_away.storage_note') }}</span>
+      <span class="fly-end">
+        <button type="button" class="fly-text-btn" (click)="exportFile()">{{ t.t('fly_away.export') }}</button>
+        <button type="button" class="fly-text-btn" (click)="fileInput.click()">{{ t.t('fly_away.import') }}</button>
+        <input #fileInput type="file" accept="application/json,.json" hidden (change)="importFile($event)" />
+      </span>
+    </footer>
+  }
+
+  <p class="fly-message" role="status">{{ message() }}</p>
+</div>

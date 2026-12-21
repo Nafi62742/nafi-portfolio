@@ -225,6 +225,7 @@ export interface TranslationSchema {
     quote_author:  string;
     resume:        string;
     workstation:   string;
+    fly_away:      string;
     back_to_top:   string;
     nav_label:  string;
   };
@@ -290,6 +291,59 @@ export interface TranslationSchema {
     bibtex_copied:    string;
     copy:             string;
     copied:           string;
+  };
+  fly_away: {
+    title:                    string;
+    back:                     string;
+    tab_application:          string;
+    tab_scholarship:          string;
+    add:                      string;
+    add_application:          string;
+    add_scholarship:          string;
+    edit_application:         string;
+    edit_scholarship:         string;
+    empty_application:        string;
+    empty_scholarship:        string;
+    name_application:         string;
+    name_scholarship:         string;
+    organisation_application: string;
+    organisation_scholarship: string;
+    country:                  string;
+    intake:                   string;
+    opens_on:                 string;
+    deadline:                 string;
+    amount_application:       string;
+    amount_scholarship:       string;
+    link:                     string;
+    status:                   string;
+    status_researching:       string;
+    status_preparing:         string;
+    status_submitted:         string;
+    status_accepted:          string;
+    status_rejected:          string;
+    checklist:                string;
+    checklist_hint:           string;
+    notes:                    string;
+    save:                     string;
+    cancel:                   string;
+    remove:                   string;
+    delete:                   string;
+    delete_confirm:           string;
+    delete_keep:              string;
+    opens:                    string;
+    due:                      string;
+    done:                     string;
+    passed:                   string;
+    today:                    string;
+    tomorrow:                 string;
+    in_days:                  string;
+    open_link:                string;
+    storage_note:             string;
+    export:                   string;
+    import:                   string;
+    import_done:              string;
+    import_failed:            string;
+    save_failed:              string;
   };
   workstation: WorkstationI18n;
 }
@@ -519,6 +573,7 @@ export const EN: TranslationSchema = {
     quote_author: 'Martin Fowler',
     resume:       'Résumé (PDF)',
     workstation:  'Workstation Lab',
+    fly_away:     'Fly Away',
     back_to_top:  'Back to top',
     nav_label:  'Footer'
   },
@@ -584,6 +639,59 @@ export const EN: TranslationSchema = {
     bibtex_copied:    'BibTeX Copied',
     copy:             'Copy',
     copied:           'Copied'
+  },
+  fly_away: {
+    title:                    'Fly Away',
+    back:                     'Portfolio',
+    tab_application:          'Applications',
+    tab_scholarship:          'Scholarships',
+    add:                      'Add',
+    add_application:          'Add application',
+    add_scholarship:          'Add scholarship',
+    edit_application:         'Edit application',
+    edit_scholarship:         'Edit scholarship',
+    empty_application:        'No applications yet.',
+    empty_scholarship:        'No scholarships yet.',
+    name_application:         'Program',
+    name_scholarship:         'Scholarship name',
+    organisation_application: 'University',
+    organisation_scholarship: 'Provider',
+    country:                  'Country',
+    intake:                   'Intake',
+    opens_on:                 'Opens on',
+    deadline:                 'Deadline',
+    amount_application:       'Fees',
+    amount_scholarship:       'Award',
+    link:                     'Link',
+    status:                   'Status',
+    status_researching:       'Researching',
+    status_preparing:         'Preparing',
+    status_submitted:         'Submitted',
+    status_accepted:          'Accepted',
+    status_rejected:          'Rejected',
+    checklist:                'Checklist',
+    checklist_hint:           'Document or task',
+    notes:                    'Notes',
+    save:                     'Save',
+    cancel:                   'Cancel',
+    remove:                   'Remove',
+    delete:                   'Delete',
+    delete_confirm:           'Delete for good',
+    delete_keep:              'Keep it',
+    opens:                    'Opens',
+    due:                      'Due',
+    done:                     'done',
+    passed:                   'Passed',
+    today:                    'Today',
+    tomorrow:                 'Tomorrow',
+    in_days:                  'in {n} days',
+    open_link:                'Open the link of',
+    storage_note:             'Saved in this browser only.',
+    export:                   'Export',
+    import:                   'Import',
+    import_done:              'Entries added or updated:',
+    import_failed:            'That file could not be imported. Pick a backup made with Export.',
+    save_failed:              'Your browser could not save this. Its storage may be full or blocked.'
   },
   workstation: WORKSTATION_I18N
 };

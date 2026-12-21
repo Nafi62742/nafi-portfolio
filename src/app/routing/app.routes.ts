@@ -4,8 +4,8 @@ import { MainPortfolioComponent } from '@pages/main-portfolio/main-portfolio';
 import { AppRoutes } from '@utils/constants';
 
 /**
- * The home page loads eagerly. The detail pages and the Workstation lab are
- * lazy-loaded, so a first visit downloads only what the home page needs.
+ * The home page loads eagerly. The detail pages, the Workstation lab and the
+ * Fly Away tracker are lazy-loaded, so a first visit downloads only what the home page needs.
  */
 export const routes: Routes = [
   { path: AppRoutes.HOME, component: MainPortfolioComponent },
@@ -22,6 +22,10 @@ export const routes: Routes = [
   {
     path: AppRoutes.WORKSTATION,
     loadChildren: () => import('@pages/workstation/workstation.routes').then(m => m.WORKSTATION_ROUTES)
+  },
+  {
+    path: AppRoutes.FLY_AWAY,
+    loadComponent: () => import('@pages/fly-away/fly-away').then(m => m.FlyAwayComponent)
   },
   { path: 'pc_config', redirectTo: AppRoutes.WORKSTATION },
   { path: '**', redirectTo: AppRoutes.HOME }
