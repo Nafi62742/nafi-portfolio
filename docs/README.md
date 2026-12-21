@@ -15,6 +15,13 @@ Docs for the Nafi Ahmed portfolio (Angular 17 standalone, deployed on Vercel). S
 
 Step-by-step agent recipes (create page / service / model, fix lint, pre-merge) live in [`../.agents/workflows/`](../.agents/workflows/).
 
+## Research — `research/`
+
+| Document | What it covers |
+|----------|----------------|
+| [canada-masters-research.md](./research/canada-masters-research.md) | Master's in computer science at Windsor and Memorial: entry, courses, costs, funding, professors, housing and jobs |
+| [skilled-migration-analysis.md](./research/skilled-migration-analysis.md) | Skilled migration to Canada (Express Entry) and Australia (189, 190, 491): point tables, sample scores and recent rounds |
+
 ## Profile — `profile/`
 
 | Document | What it covers |
