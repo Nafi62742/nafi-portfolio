@@ -69,38 +69,32 @@
 \end{tabularx}
 
 \vfill
+\section{Summary}
+\color[HTML]{1C033C}Software developer moving into data analysis, with 3+ years working with SQL and NoSQL data, building data collection pipelines and operational dashboards for clients in Japan and Bangladesh. Co-author of 2 published papers in machine learning.
+
+\vfill
 \section{Skills}
-\color[HTML]{1C033C}\textbf{Cloud \& Infrastructure (AWS):} EC2, S3, Lambda, API Gateway, CloudFront, Route53, DynamoDB, SQS, SNS, CodeBuild\\[1.5pt]
-\color[HTML]{1C033C}\textbf{DevOps, CI/CD \& Containers:} Docker, AWS CodeBuild (\texttt{buildspec.yml}), GitHub, Vercel, Multi-Env Pipelines (dev/stage/prod), DNS \& SSL Routing, Git\\[1.5pt]
-\color[HTML]{1C033C}\textbf{Backend, Scripting \& Databases:} Python, Bash, Node.js, TypeScript, Dart, SQL/PL/SQL (MySQL, PostgreSQL), NoSQL (DynamoDB, Firebase RTDB), REST APIs\\[1.5pt]
-\color[HTML]{1C033C}\textbf{Security, Web \& AI Tools:} 4-Tier RBAC, HttpOnly Cookie Auth, Firebase Crashlytics, Angular, Flutter, Claude Code, GitHub Copilot, Cursor
+\color[HTML]{1C033C}\textbf{Analysis \& Reporting:} Data Cleaning, Trend Analysis, Business Reporting, Dashboard Development, Power BI, Tableau, Microsoft Excel\\[1.5pt]
+\color[HTML]{1C033C}\textbf{Querying \& Databases:} SQL, PL/SQL, PostgreSQL, MySQL, DynamoDB, Firebase, Data Modelling, Query Optimization\\[1.5pt]
+\color[HTML]{1C033C}\textbf{Programming \& Machine Learning:} Python, PyTorch, YOLOv8, TypeScript\\[1.5pt]
+\color[HTML]{1C033C}\textbf{Data Platforms \& Automation:} AWS (S3, Lambda, SQS, SNS), Microsoft Fabric, Power Automate, REST APIs, Git, Docker
 
 \vfill
 \section{Work Experience}
 \begin{tabularx}{\linewidth}{ @{}l r@{} }
-\color[HTML]{371e77}\textbf{\textit{Software Developer (Cloud \& DevOps)}} \hfill \color[HTML]{371e77} Aug 2023 - Present \\[2pt]
+\color[HTML]{371e77}\textbf{\textit{Software Developer}} \hfill \color[HTML]{371e77} Aug 2023 - Present \\[2pt]
 \textbf{{XORGeek, Bangladesh}} \hfill \\[2pt]
 \begin{minipage}[t]{\linewidth}
 \begin{itemize}[nosep,after=\strut, leftmargin=1.5em, itemsep=1.5pt]
-\item Engineered GitHub-to-AWS CodeBuild (\texttt{buildspec.yml}) CI/CD pipelines across dev/stage/prod, syncing versioned S3 builds, no-cache rollouts, release pruning, and CloudFront invalidations.
-\item Managed AWS infrastructure (EC2, Lambda, API Gateway, S3, CloudFront, Route53, DynamoDB, SQS, SNS), custom domain DNS routing, and client server environments.
-\item Built async event pipelines (SQS/SNS), REST APIs, and tuned SQL/NoSQL schemas (MySQL, PostgreSQL, DynamoDB, Firebase), cutting query latency across 6 production systems.
-\item Enforced security and reliability via HttpOnly session auth, 4-tier RBAC, Crashlytics monitoring, offline write queues, Docker local workflows, and AI-assisted automation (Claude Code).
+\item Built dashboards for a car repair company (Izumi) that combine job data across service bays, so managers can see completion rates and spot bottlenecks.
+\item Developed Python pipelines that collect, format, and store user-defined form submissions in AWS DynamoDB for retrieval and analysis (Ginsen).
+\item Modelled SQL and NoSQL data (MySQL, PostgreSQL, DynamoDB, Firebase) and optimized queries to shorten data retrieval times across client systems.
+\item Handled real-time data from live auction bids and race GPS tracking, and automated PDF reports for hospital logistics (Koyama Shokai).
 \end{itemize}
 \end{minipage}
 \end{tabularx}
 
-\vspace{2pt}
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\color[HTML]{371e77}\textbf{\textit{Software Development Intern}} \hfill \color[HTML]{371e77} Jun 2023 - Jul 2023 \\[2pt]
-\textbf{{XORGeek, Bangladesh}} \hfill \\[2pt]
-\begin{minipage}[t]{\linewidth}
-\begin{itemize}[nosep,after=\strut, leftmargin=1.5em, itemsep=1.5pt]
-\item Supported backend REST API integrations, normalized MySQL schemas, and Git-based agile delivery using Flutter and Laravel.
-\end{itemize}
-\end{minipage}
-\end{tabularx}
 
 \vspace{2pt}
 
@@ -109,21 +103,21 @@
 \textbf{{Software \& Application Development, Bangladesh}} \hfill \\[2pt]
 \begin{minipage}[t]{\linewidth}
 \begin{itemize}[nosep,after=\strut, leftmargin=1.5em, itemsep=1.5pt]
-\item Built server-side REST APIs, relational schemas (MySQL, PostgreSQL), and SQL indexing optimizations to boost query throughput.
-\item Configured authentication, payment gateways, error logging, and automated build/release pipelines for web and mobile apps.
+\item Designed relational schemas (MySQL, PostgreSQL), optimized complex SQL queries, and restructured indexing for client products.
 \end{itemize}
 \end{minipage}
 \end{tabularx}
 
 \vfill
 % Projects
-\section{Cloud \& DevOps Projects}
+\section{Data Projects}
 \begin{tabularx}{\linewidth}{ @{}l r@{} }
 \begin{minipage}[t]{\linewidth}
 \begin{itemize}[nosep,after=\strut, leftmargin=1.5em, itemsep=1.5pt]
-\item \textbf{Koyama Shokai:} Automated multi-env CI/CD via AWS CodeBuild to versioned S3 + CloudFront with release pruning and invalidation; integrated API Gateway, Lambda, HttpOnly auth, and 4-tier RBAC. \textit{(AWS CodeBuild, S3, CloudFront, Lambda, Angular, TypeScript)}
-\item \textbf{RunMate Club:} Engineered Firebase Cloud Functions, sub-second RTDB telemetry, Crashlytics observability, offline write-queue recovery, and multi-platform release delivery (iOS, Android, Web). \textit{(Firebase RTDB, Cloud Functions, Crashlytics, Flutter, SSLCommerz)}
-\item \textbf{Pet Auction App \& Enterprise Data Pipelines:} Built Python ingestion pipelines, real-time bidding/workflow data streams, and scalable AWS DynamoDB persistence across Angular and Flutter clients. \textit{(AWS DynamoDB, Python, NoSQL, Angular, Flutter, Firebase)}
+\item \textbf{MELO Sales \& Inventory Dashboard (personal):} Built an admin dashboard that calculates landed cost and net profit per piece (RMB to BDT), tracks stock and orders, and syncs inventory by CSV, updating only changed rows. \textit{(PostgreSQL, Supabase, TypeScript)}
+\item \textbf{KEIAI Order App (XORGeek):} Designed relational schemas for product catalogs and order processing, and optimized the SQL queries behind order tracking for a Japanese client. \textit{(MySQL, Laravel, REST APIs)}
+\item \textbf{Pet Auction App (XORGeek):} Designed the database for real-time bidding and kept live auction data in sync across web and mobile. \textit{(AWS DynamoDB, Python, Firebase)}
+\item \textbf{Bengali Food Classification (thesis):} Trained and evaluated image detection models on a custom dataset to classify five food classes and estimate calories. \textit{(YOLOv7, YOLOv8)}
 \end{itemize}
 \end{minipage}
 \end{tabularx}
@@ -134,8 +128,8 @@
 \begin{tabularx}{\linewidth}{ @{}l r@{} }
 \begin{minipage}[t]{\linewidth}
 \begin{itemize}[nosep, after=\strut, leftmargin=1.5em, itemsep=1.5pt]
-\item \textbf{Traditional Bengali Food Classification and Calorie Measurement Using Machine Learning} — Published in \textit{JSTR, BOU}, \textbf{2025}.
-\item \textbf{A Deep Learning Approach to Analyze the Relationship Between Gender, Height, Weight, and Basal Metabolic Rate from Face Images} — S. Islam Siam, S. A. H. Chowdhury, Nafi Ahmed \& Swapneel Biswas. Published by \textit{IEEE}, \textbf{2025}.
+\item \textbf{Traditional Bengali Food Classification and Calorie Measurement Using Machine Learning} — \textit{JSTR, BOU}, \textbf{2024}.
+\item \textbf{A Deep Learning Approach to Analyze the Relationship Between Gender, Height, Weight, and Basal Metabolic Rate from Face Images} — \textit{IEEE PEEIACON}, \textbf{2024}.
 \end{itemize}
 \end{minipage}
 \end{tabularx}
@@ -146,7 +140,7 @@
 \begin{tabularx}{\linewidth}{ @{}l r@{} }
 \color[HTML]{1C033C} \textbf{Ahsanullah University of Science and Technology, Dhaka} & \hfill \color[HTML]{371e77} 2018 - 2023 \\
 \color[HTML]{371e77} B.Sc. in Computer Science and Engineering & \hfill \color[HTML]{4B28A4} \textit{\textbf{CGPA: 3.208/4.00}} \\
-\multicolumn{2}{@{}X@{}}{Relevant Coursework: Operating Systems, Computer Networks, Database Systems, OOP, Software Engineering, API Dev}
+\multicolumn{2}{@{}X@{}}{Relevant Coursework: Database Systems, Distributed Database Systems, Data Structures \& Algorithms, Software Engineering}
 \end{tabularx}
 
 \vfill
@@ -155,8 +149,8 @@
 \begin{tabularx}{\linewidth}{ @{}l r@{} }
 \begin{minipage}[t]{\linewidth}
 \begin{itemize}[nosep,after=\strut, leftmargin=1.5em, itemsep=1.5pt]
-\item \textbf{Program Organizer, AUST CSE Society (Jan 2022 – Jul 2022):} Organized departmental programs, workshops, and technical events.
-\item \textbf{General Member, AUST Innovation and Design Club (Jan 2019 – May 2022):} Contributed to innovation challenges and club hackathons.
+\item \textbf{Program Organizer, AUST CSE Society (Jan 2022 – Jul 2022):} Organized seminars, programming workshops, and department events.
+\item \textbf{General Member, AUST Innovation and Design Club (Jan 2019 – May 2022):} Contributed to innovation challenges and design projects.
 \end{itemize}
 \end{minipage}
 \end{tabularx}
