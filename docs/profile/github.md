@@ -48,10 +48,10 @@
 - Features hardened background GPS tracking with road-snap accuracy, anti-cheat fair play algorithms, live leaderboards, virtual run challenges, automated RFID completion certificates, and multi-merchant SSLCommerz payment integration.
 - 📲 **Get the App:** [Google Play Store](https://play.google.com/store/apps/details?id=com.xorgeek.runmate&hl=en) | [Apple App Store](https://apps.apple.com/us/app/runmate-club/id6781556409)
 
-#### 🏥 [Koyama Shokai](https://koyama-stage.efweb.jp/stage)
+#### 🏥 [Koyama Shokai](https://nafi-ahmed.vercel.app/project/koyama-shokai)
 > **Hospital Linen & Logistics Request Management (Angular 21 / AWS Serverless / Lambda / S3)**
 - Japanese enterprise healthcare platform managing recurring daily linen-exchange sets and scheduled patient deliveries.
-- Features standalone Angular components, OnPush change detection, 4-tier Role-Based Access Control (RBAC), HttpOnly cookie session management, and automated PDF billing generation via jsPDF.
+- One of three main frontend developers: four user roles, two-step tablet sign-in, HttpOnly cookie sessions, kanji-to-katakana name input and invoice PDF exports from backend jobs.
 
 #### 🐾 [Pet App (Dog & Cat Birth Records)](https://www.dogcatbirth-records.com/)
 > **Real-Time Pet Auction & Adoption Platform (Angular / Flutter / Python / AWS DynamoDB)**

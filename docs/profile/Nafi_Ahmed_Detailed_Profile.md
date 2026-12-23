@@ -43,6 +43,7 @@ A versatile and results-driven Software Developer and Data Specialist with over 
 
 _Software Developer_ | **August 2023 – Present**
 
+- **Key Products:** Built XorOne, an employee HR and attendance app on Google Play, almost single-handedly; core developer of RunMate Club (Google Play and App Store); one of three main frontend developers of the Koyama Shokai hospital delivery system; contributed to the Mamorun 99 medical app for DIGIMED, K.K. in Japan and the Medishop pharmacy app; built most of the Ginsen AWS serverless form backend.
 - **Application Development:** Engineered and maintained scalable, data-driven applications utilizing Angular for frontend interfaces and AWS cloud infrastructure for backend support.
 - **Database & Query Optimization:** Structured and optimized database queries using both SQL and NoSQL databases within AWS to improve operational scalability and data retrieval efficiency.
 - **API & Integration:** Designed, built, and integrated performance-oriented REST APIs to maintain seamless, reliable data flows across multiple active client systems.
@@ -62,49 +63,79 @@ _Software Development Intern_ | **June 2023 – July 2023**
 
 ## Key Projects Portfolio
 
-### 1. **Pet Auction App**
+### 1. **XorOne (Employee HR & Attendance App)**
+
+- **Description:** An employee self-service HR app for companies on the XorOne HRM platform, live on Google Play.
+- **Role & Implementation:** Built the Flutter app almost single-handedly (151 of 152 commits): GPS-verified check-in with optional biometric sign-in, attendance and roster, leave with attachments, client-site visits with photos, PDF payslips, salary advances, admin approvals, push-notification notices, multi-company sign-in, and 5 languages including Arabic right-to-left. 38 test files, including contract tests against the API specification.
+- **Technologies:** Flutter, Dart, Riverpod, REST API, Firebase Cloud Messaging, Geolocator.
+
+### 2. **Koyama Shokai (Hospital Delivery Management)**
+
+- **Description:** A hospital linen and patient-item delivery request system for a Japanese company, with pages for admins, branch leaders, staff and hospital staff.
+- **Role & Implementation:** One of three main frontend developers on the Angular 21 app. Built the two-step tablet sign-in and sessions, the kanji-to-katakana name input and the invoice confirmation PDF exports; worked on the role pages and background-job polling. Deployed by AWS CodeBuild to S3 and CloudFront.
+- **Technologies:** Angular, TypeScript, RxJS, Tailwind CSS, AWS.
+
+### 3. **Mamorun 99 (守るん99, Family Health & X-ray Records)**
+
+- **Description:** A medical app for DIGIMED, K.K. in Japan, live on Google Play and the App Store, for family health records, emergency information and viewing your own X-ray images.
+- **Role & Implementation:** Contributed to the Flutter front end: sign-out and automatic sign-out, splash screen and iOS start-up fixes, and the upgrade to Flutter 3.44.
+- **Technologies:** Flutter, Dart, AWS Cognito, Firebase Cloud Messaging.
+
+### 4. **Pet Auction App**
 
 - **Description:** A cross-platform pet auction application that enables users to list, bid on, and manage real-time pet auctions.
 - **Role & Implementation:** Designed and optimized the database architecture to support real-time bidding systems. Managed real-time structured and unstructured data flows and synchronized bids using AWS and NoSQL. Developed the web interface using Angular and the mobile app using Flutter.
 - **Technologies:** Angular, Flutter, Dart, AWS, NoSQL, Firebase.
 
-### 2. **KEIAI Order App**
+### 5. **KEIAI Order App**
 
 - **Description:** A client-facing application built for ordering prosthetic products, featuring a streamlined order management workflow and catalog search.
 - **Role & Implementation:** Managed complex order data flows and integrated structured backend SQL databases to handle extensive, configurable product catalogs. Streamlined order processing and client-server communication using REST APIs.
 - **Technologies:** Flutter, Dart, Laravel, PHP, AWS, MySQL.
 
-### 3. **Izumi Web Application (Car Repair & Delivery Management)**
+### 6. **Izumi Web Application (Car Repair & Delivery Management)**
 
 - **Description:** A comprehensive service tracking and operational management platform for car repairs and vehicle deliveries.
 - **Role & Implementation:** Created operational workflow management systems. Designed and implemented dashboards to aggregate data and improve operational visibility for repairs and status tracking.
 - **Technologies:** Angular, AWS, SQL.
 
-### 4. **Ginsen Web Application (Form Management)**
+### 7. **Ginsen (Customer Forms on AWS Serverless)**
 
-- **Description:** A dynamic, scalable form management system allowing flexible user-defined data inputs and formatting.
-- **Role & Implementation:** Built a data ingestion system designed to handle dynamic forms, facilitating flexible collections, formatting, and processing pipelines utilizing AWS backend services.
-- **Technologies:** HTML5, AWS, JSON.
+- **Description:** 68 online customer forms for Ginsen, a Japanese insurance and risk-solutions company, moved from a PHP server to AWS serverless.
+- **Role & Implementation:** Built most of the Python backend on AWS Lambda and API Gateway (AWS SAM): one-time passcode email verification, file and zip uploads to S3, confirmation emails through Amazon SES, and mail and submission history in DynamoDB. Helped move the forms to S3 and CloudFront; dev, stage and live deploy through AWS CodeBuild.
+- **Technologies:** Python, AWS Lambda, API Gateway, AWS SAM, DynamoDB, S3, SES, CloudFront, Docker.
 
-### 5. **RemindLy (Offline Reminder & Routine Tracker)**
+### 8. **Medishop (Prescription Ordering App)**
+
+- **Description:** A pharmacy app on Google Play where patients upload a prescription photo, choose a nearby pharmacy, pay online and track the order, with medicine reminders.
+- **Role & Implementation:** Contributed to the Flutter app: faster pharmacy list with a new API, paging and refresh fixes, location permission handling, crash and history fixes, an iOS update and the move to a new server.
+- **Technologies:** Flutter, Dart, GetX, Firebase Auth, Stripe, Google Maps.
+
+### 9. **RemindLy (Offline Reminder & Routine Tracker)**
 
 - **Description:** A clean, 100% offline-first reminder, daily routine checklist, and workout tracking mobile app with zero cloud tracking.
 - **Role & Implementation:** Designed local architecture with background notifications, drag-and-drop routine checklists, workout logs, completion analytics, and local JSON backup/restore.
 - **Technologies:** Flutter, Dart, SQLite, Local Notifications.
 
-### 6. **Pabo Kothay Android App**
+### 10. **DailyDose (Family Meal & Medicine Tracker)**
+
+- **Description:** A Flutter app for Android and iOS that helps a family look after a patient by tracking their meals and medicine.
+- **Role & Implementation:** Built offline medicine and meal reminders on the patient's phone, live family sync through Firestore, push alerts from Cloud Functions when a dose is taken, skipped or missed, invite-code and QR joining, and a full English and Bangla interface.
+- **Technologies:** Flutter, Dart, GetX, Cloud Firestore, Firebase Cloud Messaging, Cloud Functions.
+
+### 11. **Pabo Kothay Android App**
 
 - **Description:** A mobile application designed to help local small businesses advertise their services and reach traveling tourists.
 - **Role & Implementation:** Built local discovery features and simple business advertising profiles using a mobile frontend.
 - **Technologies:** Flutter, Dart, Firebase.
 
-### 7. **Flour to Pastry Web Application**
+### 12. **Flour to Pastry Web Application**
 
 - **Description:** A web application and online store built for a real-life bakery shop.
 - **Role & Implementation:** Developed responsive storefront pages and basic shopping cart capabilities.
 - **Technologies:** HTML, CSS, PHP, MySQL.
 
-### 8. **Get Fund Web Application**
+### 13. **Get Fund Web Application**
 
 - **Description:** A crowdfunding and presentation platform for entrepreneurs to pitch business plans and attract investment.
 - **Role & Implementation:** Designed and integrated dashboard elements to showcase pitches and funding targets.

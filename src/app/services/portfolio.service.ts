@@ -95,13 +95,13 @@ export class PortfolioService {
         endDate:    null,
         icon:       'fa-briefcase',
         bullets: [
-          'Core engineer behind 6 live production systems (RunMate Club, Koyama Shokai, Pet Auction App, KEIAI Order App, Izumi, Ginsen), architecting responsive Angular SPAs and cross-platform Flutter mobile apps.',
-          'Engineered and deployed serverless cloud architectures on AWS (Lambda, API Gateway, S3, CloudFront, DynamoDB, EC2, SQS, SNS, Route53) with secure CI/CD and HttpOnly session authentication.',
-          'Structured and optimized relational SQL (MySQL, PostgreSQL) schemas and NoSQL (DynamoDB, Firebase RTDB) models, significantly reducing data retrieval latency and improving API throughput.',
-          'Designed high-throughput REST APIs and real-time data ingestion pipelines handling live race GPS telemetry, interactive auction bidding streams, and dynamic order workflows.',
-          'Implemented strict 4-tier Role-Based Access Control (RBAC) with custom Angular route guards, action-level permission matrices, and automated PDF export pipelines.'
+          'Shipped client apps for Japan and Bangladesh, from Angular web apps to Flutter apps on Google Play and the App Store: RunMate Club, XorOne, Koyama Shokai, KEIAI Order App, Pet App, Izumi, Ginsen, Mamorun 99 and Medishop.',
+          'Built XorOne, an employee HR app on Google Play, almost single-handedly: GPS check-in, biometric sign-in, leave, PDF payslips, admin approvals, push notifications and 5 languages including Arabic right-to-left.',
+          'Kept RunMate Club runs recording through battery savers and app kills with hardened background GPS, and kept leaderboards fair with a 3-layer anti-cheat engine.',
+          'Built Koyama Shokai\'s two-step tablet sign-in and sessions, kanji-to-katakana name input and invoice confirmation exports, as one of three main developers on its 4-role Angular app.',
+          'Worked across AWS (Lambda, API Gateway, S3, CloudFront, DynamoDB, CodeBuild) and SQL / NoSQL databases, shipping through CI/CD in Agile sprints with code reviews.'
         ],
-        tech: ['Angular', 'TypeScript', 'Flutter', 'Dart', 'AWS (Lambda, S3, DynamoDB)', 'Firebase', 'Laravel', 'MySQL', 'RxJS', 'REST APIs']
+        tech: ['Angular', 'TypeScript', 'Flutter', 'Dart', 'Riverpod', 'GetX', 'AWS (Lambda, S3, CloudFront)', 'Firebase', 'Laravel', 'PostgreSQL', 'MySQL', 'REST APIs']
       },
       {
         company:    'XORGeek',
@@ -171,15 +171,15 @@ export class PortfolioService {
       },
       {
         name:            'Koyama Shokai',
-        description:     'A hospital linen & patient-item delivery request management system built with Angular 21, AWS Serverless architecture, and role-based access control.',
-        longDescription: 'Koyama Shokai is an enterprise hospital linen and patient-item delivery request management platform developed for Japanese healthcare facilities. The single-page application manages recurring hospital service plans (such as daily linen-exchange sets) and one-off add-on options, scheduling deliveries directly for patients across rooms and wards. Built on Angular 21 with standalone components, strict TypeScript, and OnPush change detection throughout, the system features a 4-tier role-based access control (RBAC) model supporting Admin, Leader, Staff, and Hospital Staff roles with custom route guards and action-level permissions. The frontend communicates with an AWS Serverless REST API powered by API Gateway and Lambda, featuring session-based authentication via HttpOnly cookies, dynamic job polling, automated PDF generation via jsPDF, and Japanese localization.',
-        highlights:      'Engineered standalone Angular 21 frontend with RxJS state management, 4-tier role-based access control (RBAC), and AWS Serverless REST API integration with CI/CD deployment.',
-        tech:            ['Angular', 'TypeScript', 'Tailwind CSS', 'RxJS', 'AWS Lambda', 'AWS S3', 'CloudFront', 'REST APIs'],
+        description:     'A hospital linen and patient-item delivery system for a Japanese company: an Angular web app for admins, branch leaders, staff and hospital staff, on AWS.',
+        longDescription: 'Koyama Shokai is a delivery request system for a Japanese hospital linen and patient-item company. Hospitals subscribe to recurring services, such as a daily linen-exchange plan built from sets of items, plus one-off add-on options, and each delivery request ties a patient in a room to those services and creates the delivery schedule. The Angular 21 web app, in Japanese, serves four roles with their own pages: admins set up branches, hospitals, services, sets and options; branch leaders see dashboards, close bills and manage tablet sessions; staff create requests and mark deliveries done; and hospital staff register requests, sell options and confirm invoices. Staff and hospital staff sign in on shared tablets in two steps (branch, then hospital and password). Route guards follow the pages and actions the backend allows for each user, sessions use HttpOnly cookies, and long-running saves are tracked by polling background jobs. Typing a patient\'s name in kanji fills in the katakana reading automatically, and invoice confirmations are exported as PDF from backend jobs. The app talks to an AWS API Gateway and Lambda backend with PostgreSQL, its data models are generated from the OpenAPI specification, and AWS CodeBuild deploys each release to S3 and CloudFront. I was one of the three main frontend developers.',
+        highlights:      'One of three main frontend developers on the Angular 21 app. I built the two-step tablet sign-in and sessions, the kanji-to-katakana name input and the invoice confirmation exports, and worked on the role pages and background-job polling.',
+        tech:            ['Angular', 'TypeScript', 'RxJS', 'Tailwind CSS', 'Angular Material', 'OpenAPI', 'AWS CodeBuild', 'S3', 'CloudFront'],
         icon:            'fa-truck-medical',
+        logo:            'assets/images/project-logos/koyama-shokai.png',
         color:           '#0284c7',
         category:        'office',
         type:            'Enterprise Web App',
-        link:            'https://koyama-stage.efweb.jp/stage',
         screenshots:     getProjectScreenshots('koyama'),
         shortRole:       'Hospital Logistics & Delivery Management'
       },
@@ -250,6 +250,21 @@ export class PortfolioService {
         shortRole:       'Family Health & X-ray Records (Contributor)'
       },
       {
+        name:            'Medishop',
+        description:     'A pharmacy app: patients upload a photo of their prescription, choose a nearby pharmacy, pay online and track the order, with medicine-time reminders.',
+        longDescription: 'Medishop is a Flutter pharmacy app built at XORGeek and published on Google Play, with a Japanese and English interface. Patients photograph or upload a prescription, pick a pharmacy from a searchable list or a map with opening hours and days off, and send the order. The pharmacy reviews it, an admin approves it, and the patient pays by card through Stripe and follows each step of the order until pickup or delivery. A medicine record keeps past prescriptions, and push notifications and local alarms remind patients when to take their medicine. I contributed to the mobile app: I made the pharmacy list load faster with a new API, fixed its paging and refresh, added location permission and status handling with Japanese and English text, fixed a crash when permissions changed and a history loading bug, and later updated the iOS build and moved the app to a new server.',
+        highlights:      'Contributed to the Flutter app: faster pharmacy list with a new API, paging and refresh fixes, location permission handling, crash and history fixes, an iOS update and the move to a new server.',
+        tech:            ['Flutter', 'Dart', 'GetX', 'Provider', 'Firebase Auth', 'Stripe', 'Google Maps', 'OneSignal'],
+        icon:            'fa-prescription-bottle-medical',
+        logo:            'assets/images/project-logos/medishop.png',
+        color:           '#0f766e',
+        category:        'office',
+        type:            'Mobile App',
+        playstore:       'https://play.google.com/store/apps/details?id=com.app.medishop',
+        screenshots:     getProjectScreenshots('medishop'),
+        shortRole:       'Prescription Ordering App (Contributor)'
+      },
+      {
         name:            'MELO',
         description:     'A light-luxury jewelry e-commerce storefront and ERP admin suite with Supabase PostgreSQL sync, bKash TrxID checkout, and landed-cost profit analytics.',
         longDescription: 'MELO is a full-stack bilingual (English & Bengali) light-luxury jewelry e-commerce platform and business operations console tailored for Bangladesh. The customer storefront features curated collections of hypoallergenic French-style ear clips, 316L stainless steel rings, and bracelets with instant category filtering, search, wishlist, shopping bag, Cash-on-Delivery (COD), and bKash TrxID verification, plus live order tracking. Behind the storefront, the MELO Business & Store Administration console connects live to Supabase (PostgreSQL) and provides end-to-end inventory and financial management: diff-only CSV import/export, manual WhatsApp/Facebook order entry, RMB (¥) to BDT (৳) landed-cost and net-profit-per-piece calculations, one-click stock and sold-out controls, dynamic bKash collection number updates, and homepage hero customization.',
@@ -298,16 +313,17 @@ export class PortfolioService {
       },
       {
         name:            'Ginsen',
-        description:     'Form management project featuring dynamic HTML layouts and an AWS-backed data collection framework.',
-        longDescription: 'Ginsen is a flexible enterprise form management system developed for a Japanese organization that required a scalable way to collect, store, and process structured data submissions. The platform enables administrators to define custom form layouts using dynamic HTML templates, which users then fill in and submit. All submissions are ingested through Python-based processing pipelines and stored in AWS DynamoDB, enabling fast retrieval and analysis. The system supports conditional field logic, multi-step forms, and rich text inputs, making it adaptable to a wide variety of internal workflows such as incident reporting, procurement requests, and compliance checklists.',
-        highlights:      'Built flexible user-defined data inputs and ingestion pipelines processing dynamic form submissions.',
-        tech:            ['HTML5', 'Python', 'AWS DynamoDB'],
+        description:     'Online customer forms for a Japanese insurance and risk-solutions company, moved from a PHP server to AWS serverless: email verification, file uploads and confirmation emails.',
+        longDescription: 'Ginsen is the online form system of Ginsen (銀泉株式会社), a Japanese insurance and risk-solutions company: 68 customer forms for inquiries, applications and document submission. XORGeek moved it from a PHP server to AWS. The forms are now static pages served from S3 through CloudFront, with a CloudFront Function routing the page addresses. Behind them is a Python serverless backend on AWS Lambda and API Gateway, defined with AWS SAM: form definitions, one-time passcode email verification, file and zip uploads to S3, confirmation and staff notification emails through Amazon SES, and mail and submission history in DynamoDB. Dev, stage and live environments deploy through AWS CodeBuild, and a Docker and LocalStack setup runs the whole backend locally. I built most of the backend (167 of its 218 commits) and worked on moving the forms to S3 and CloudFront.',
+        highlights:      'Built most of the Python serverless backend (Lambda, API Gateway, DynamoDB, S3, SES) and helped move 68 customer forms from a PHP server to S3 and CloudFront.',
+        tech:            ['Python', 'AWS Lambda', 'API Gateway', 'AWS SAM', 'DynamoDB', 'S3', 'Amazon SES', 'CloudFront', 'JavaScript', 'Docker'],
         icon:            'fa-file-invoice',
+        logo:            'assets/images/project-logos/ginsen.png',
         color:           '#f59e0b',
         category:        'office',
         type:            'Web Application',
         screenshots:     getProjectScreenshots('ginsen'),
-        shortRole:       'Dynamic Form Management'
+        shortRole:       'Customer Forms on AWS Serverless'
       },
       {
         name:            'Account Book',
