@@ -10,7 +10,7 @@ Consistency is the secret to building authority on LinkedIn. You don't need to p
 | :--- | :--- | :--- | :--- | :--- |
 | **Week 1** | Tuesday | **Flagship Launch** | RunMate Club: Surviving Android Battery Killers & GPS Engine (See Post 1 in `03`) | 30s App Video + Long-form text |
 | | Thursday | **Engineering Lesson** | 3 things I learned integrating SSLCommerz payment gateways with mobile webhooks | Text + Code snippet (Ray.so) |
-| **Week 2** | Tuesday | **Frontend Architecture** | Koyama Shokai: Why we moved to Angular 21 Standalone & OnPush (See Post 2 in `03`) | UI Screenshot or Excalidraw diagram |
+| **Week 2** | Tuesday | **Frontend Architecture** | Koyama Shokai: building a 4-role Angular 21 app for a Japanese client (See Post 2 in `03`) | UI Screenshot or Excalidraw diagram |
 | | Thursday | **System Design** | Handling 4-Tier Role-Based Access Control (RBAC) in Angular Route Guards | Carousel PDF or Text breakdown |
 | **Week 3** | Tuesday | **Distributed Systems** | Pet Auction: Why we picked DynamoDB over MySQL for sub-second bidding (See Post 3 in `03`) | Excalidraw Architecture Flowchart |
 | | Thursday | **Offline-First Mobile** | Gram Stain Atlas: Architecting 100% offline mobile apps with SQLite (See Post 4 in `03`) | Multi-image collage / Carousel |
@@ -37,7 +37,7 @@ When you run out of ideas, pick any prompt from this list:
 
 ### 🌐 Angular & Modern Frontend (11–20)
 11. Angular Standalone Components vs legacy NgModules: Why we never looked back.
-12. Demystifying OnPush change detection: How it halved our component re-renders.
+12. Demystifying OnPush change detection, and when it is worth switching to.
 13. Angular Signals vs RxJS: When to use which in modern Angular (v17–v21).
 14. How to implement custom functional Route Guards for complex Role-Based Access Control.
 15. Structuring Tailwind CSS alongside SCSS in enterprise Angular applications.
