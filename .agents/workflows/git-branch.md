@@ -4,7 +4,7 @@ description: Git workflow: one branch per task, merged into dev
 
 # Git Workflow
 
-Every task gets its own branch from `dev`. When it is finished, the agent merges it into `dev` and pushes `dev`. The owner merges `dev` into `live`, which is the only branch that deploys.
+Every task gets its own branch from `dev`, except small document-only changes, which are committed straight to `dev`. When it is finished, the agent merges it into `dev` and pushes `dev`. The owner merges `dev` into `live`, which is the only branch that deploys.
 
 ## Steps
 
