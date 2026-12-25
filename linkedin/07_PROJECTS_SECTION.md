@@ -57,19 +57,20 @@ Tech: Flutter, Dart, Riverpod, REST API, Firebase Cloud Messaging, Geolocator
 
 - **Name:** `Koyama Shokai – Hospital Delivery Management System`
 - **Associated with:** Software Developer, XORGeek
-- **Skills:** Angular · TypeScript · RxJS · AWS Lambda · Role-Based Access Control (RBAC)
-- **Media:** none. The only link is a staging site behind a login.
+- **Skills:** Angular · TypeScript · RxJS · Amazon Web Services (AWS) · Japanese Localization
+- **Media:** none. The app is behind a login, and the old staging link no longer works.
 
 ```
-Delivery request system for a Japanese company that supplies linen and patient items to hospitals. Hospitals subscribe to recurring service plans and add-on items, and staff schedule deliveries to patients by room or ward.
+Delivery request system for a Japanese company that supplies linen and patient items to hospitals. Hospitals subscribe to recurring service plans and add-on items, and staff schedule deliveries to patients by room. I was one of three main frontend developers on the Angular 21 web app.
 
-• Angular 21 web app with standalone components, OnPush change detection and strict TypeScript
-• 4-tier role-based access control (Admin, Leader, Staff, Hospital Staff) with route guards and action-level permissions
-• Connected to a REST API on AWS API Gateway and Lambda, with secure HttpOnly cookie sessions
-• PDF billing and distribution reports generated in the browser
-• Fully Japanese user interface
+• Four roles with their own pages: admin, branch leader, staff and hospital staff
+• Built the two-step tablet sign-in (branch, then hospital and password) and the tablet sessions branch leaders manage
+• Built the kanji-to-katakana name input: typing a patient's name fills in its reading automatically
+• Built the invoice confirmation exports, which the backend generates as PDF jobs
+• HttpOnly cookie sessions, route guards that follow each user's allowed pages, and a fully Japanese interface
+• Deployed by AWS CodeBuild to S3 and CloudFront, talking to an API Gateway and Lambda backend
 
-Tech: Angular, TypeScript, RxJS, Tailwind CSS, AWS (Lambda, API Gateway, S3, CloudFront)
+Tech: Angular, TypeScript, RxJS, Tailwind CSS, AWS (CodeBuild, S3, CloudFront, API Gateway, Lambda)
 ```
 
 ### 4. Pet Auction Platform
@@ -144,20 +145,21 @@ Tech: Angular, Python, AWS DynamoDB
 
 ### 8. Ginsen
 
-- **Name:** `Ginsen – Dynamic Form Management System`
+- **Name:** `Ginsen – Customer Forms on AWS Serverless`
 - **Associated with:** Software Developer, XORGeek
-- **Skills:** HTML5 · Python · Amazon DynamoDB · Amazon Web Services (AWS)
-- **Media:** none (internal client system)
+- **Skills:** Python · AWS Lambda · Amazon DynamoDB · Amazon S3 · Amazon CloudFront · Serverless Computing
+- **Media:** none (client system)
 
 ```
-Form management system for a Japanese organization. Admins design their own forms, staff fill them in, and submissions are processed and stored on AWS.
+Online customer forms for Ginsen, a Japanese insurance and risk-solutions company: 68 forms for inquiries, applications and document submission, moved from a PHP server to AWS serverless.
 
-• Admin-defined form layouts built from dynamic HTML templates
-• Conditional fields, multi-step forms and rich text input
-• Python processing pipeline storing submissions in DynamoDB for fast lookup
-• Used for workflows like incident reports, purchase requests and compliance checklists
+• Built most of the Python backend on AWS Lambda and API Gateway, defined with AWS SAM
+• One-time passcode email verification, file and zip uploads to S3, and confirmation emails through Amazon SES
+• Mail and submission history stored in DynamoDB
+• Helped move the forms to static pages on S3 and CloudFront, with a CloudFront Function for page routing
+• Dev, stage and live environments deployed through AWS CodeBuild; Docker and LocalStack for local testing
 
-Tech: HTML5, Python, AWS DynamoDB
+Tech: Python, AWS (Lambda, API Gateway, SAM, DynamoDB, S3, SES, CloudFront), JavaScript, Docker
 ```
 
 ### 9. Mamorun 99 (守るん99)
@@ -178,7 +180,26 @@ Medical app for DIGIMED, K.K. in Japan, live on Google Play and the App Store. F
 Tech: Flutter, Dart, AWS Cognito, Firebase Cloud Messaging, GetX, Provider
 ```
 
-### 10. Account Book (internship)
+### 10. Medishop
+
+- **Name:** `Medishop – Prescription Ordering App`
+- **Associated with:** Software Developer, XORGeek
+- **Skills:** Flutter · Dart · Google Maps API · Mobile Application Development
+- **Media:** the Play Store link from the portfolio project page · screenshots in `medishop/` (8)
+- Your part was a smaller contribution, so the bullets describe the app first and keep your work specific.
+
+```
+Pharmacy app on Google Play with a Japanese and English interface. Patients upload a photo of their prescription, choose a nearby pharmacy, pay online and track the order, and get reminders to take their medicine.
+
+• Contributed to the Flutter app as part of the XORGeek team
+• Made the pharmacy list load faster with a new API and fixed its paging and refresh
+• Added location permission and status handling, with Japanese and English text
+• Fixed a crash when permissions changed and a history loading bug; later updated the iOS build and moved the app to a new server
+
+Tech: Flutter, Dart, GetX, Firebase Auth, Stripe, Google Maps
+```
+
+### 11. Account Book (internship)
 
 - **Name:** `Account Book – Personal Finance App`
 - **Associated with:** Software Development Intern, XORGeek
@@ -203,7 +224,7 @@ Tech: Flutter, Dart, Firebase Auth, Cloud Firestore, GetX, Provider
 
 If any of these were AUST course projects, set **Associated with** to your AUST education entry. If any were built at XORGeek, use the XORGeek role instead.
 
-### 11. MELO
+### 12. MELO
 
 - **Name:** `MELO – Jewelry Shop & Admin Dashboard`
 - **Skills:** TypeScript · Supabase · PostgreSQL · Tailwind CSS · E-Commerce
@@ -225,7 +246,26 @@ Admin dashboard (live on Supabase / PostgreSQL)
 Tech: TypeScript, Supabase, PostgreSQL, Tailwind CSS, Vercel
 ```
 
-### 12. RemindLy
+### 13. DailyDose
+
+- **Name:** `DailyDose – Family Meal & Medicine Tracker`
+- **Associated with:** none (personal project)
+- **Skills:** Flutter · Dart · Firebase · Cloud Firestore · Mobile Application Development
+- **Media:** `https://github.com/Nafi62742/DailyDose`
+
+```
+Flutter app for Android and iOS that helps a family look after a patient, such as an elderly parent, by tracking their meals and medicine.
+
+• The patient's phone rings a reminder at every medicine and meal time, even offline, and the patient taps Taken, Ate or Skip on a large, simple checklist
+• Everyone else in the family gets a push notification right away, and an alert if an item is missed
+• Prescription list with dose, times and doctor, a 14-day record per medicine, and a 14-day history of what was taken or missed
+• Families join with an invite code or QR code; shared data in Firestore, push notifications sent by Cloud Functions in each member's language
+• Fully in English and Bangla, with light and dark themes and tests that catch missing translations and cut-off text
+
+Tech: Flutter, Dart, GetX, Cloud Firestore, Firebase Cloud Messaging, Cloud Functions
+```
+
+### 14. RemindLy
 
 - **Name:** `RemindLy – Offline Reminder & Routine App`
 - **Skills:** Flutter · Dart · SQLite · Mobile Application Development
@@ -243,7 +283,7 @@ Personal project: a reminder, daily routine and workout tracker that works fully
 Tech: Flutter, Dart, SQLite, local notifications
 ```
 
-### 13. Pabo Kothay
+### 15. Pabo Kothay
 
 - **Name:** `Pabo Kothay – Local Business Finder for Tourists`
 - **Skills:** Android Development · Java · Firebase · Mobile Application Development
@@ -260,7 +300,7 @@ Android app (the name is Bengali for "Where will I find it?") that helps tourist
 Tech: Java, Android SDK, Firebase Realtime Database
 ```
 
-### 14. Nearest Area Finder
+### 16. Nearest Area Finder
 
 - **Name:** `Nearest Area Finder – Location Proximity App`
 - **Skills:** Flutter · Dart · Algorithms · Geolocation
@@ -276,7 +316,7 @@ Flutter app that takes a location and ranks a set of known places from nearest t
 Tech: Flutter, Dart
 ```
 
-### 15. Voice Record & Play
+### 17. Voice Record & Play
 
 - **Name:** `Voice Record & Play – Android Audio Recorder`
 - **Skills:** Android Development · Java · Android SDK
@@ -292,7 +332,7 @@ Native Android app for recording, managing and playing back voice recordings, fu
 Tech: Java, Android SDK
 ```
 
-### 16. Get Fund
+### 18. Get Fund
 
 - **Name:** `Get Fund – Crowdfunding & Pitch Platform`
 - **Skills:** C# · ASP.NET MVC · Microsoft SQL Server · Web Development
@@ -309,7 +349,7 @@ Crowdfunding platform that connects early-stage founders with investors.
 Tech: C#, ASP.NET MVC, Microsoft SQL Server
 ```
 
-### 17. Flour to Pastry
+### 19. Flour to Pastry
 
 - **Name:** `Flour to Pastry – Online Bakery Shop`
 - **Skills:** PHP · MySQL · HTML · CSS
@@ -326,7 +366,7 @@ Online shop for a real bakery, covering the full flow from browsing to checkout.
 Tech: PHP, MySQL, HTML, CSS
 ```
 
-### 18. School Management System
+### 20. School Management System
 
 - **Name:** `School Management System – Desktop Admin App`
 - **Skills:** Java · Microsoft SQL Server · Database Design
@@ -343,7 +383,7 @@ Java desktop app for running a school, with separate views for admins, teachers 
 Tech: Java, Microsoft SQL Server
 ```
 
-### 19. Reckless Seas
+### 21. Reckless Seas
 
 - **Name:** `Reckless Seas – C++ Boat Game`
 - **Skills:** C++ · Game Development
@@ -363,7 +403,7 @@ Tech: C++
 
 ## Optional
 
-### 20. This portfolio
+### 22. This portfolio
 
 - **Name:** `Personal Portfolio – nafi-ahmed.vercel.app`
 - **Skills:** Angular · TypeScript · HTML5 Canvas · Supabase · Web Performance
@@ -374,7 +414,7 @@ Tech: C++
 My portfolio site, designed and built from scratch in Angular 17 with standalone components and signals.
 
 What's on it
-• 19 projects with detail pages, screenshots and live store links: client work at XORGeek plus personal builds
+• 21 projects with detail pages, screenshots and live store links: client work at XORGeek plus personal builds
 • 3 peer-reviewed ML papers with abstracts, figures and one-click BibTeX citations
 • A RunMate Club showcase with a phone mockup, autoplay feature slides and a fullscreen gallery
 • A Workstation Lab that simulates airflow, case pressure and thermals for my PC builds, with stage-and-apply controls
@@ -393,5 +433,5 @@ Tech: Angular, TypeScript, SCSS, Tailwind CSS, Canvas 2D, Supabase, Vercel
 **Featured card version** (short):
 
 ```
-I'm a Software Developer at XORGeek in Dhaka with 3+ years building Flutter apps, Angular web apps and AWS backends. My portfolio shows 19 projects, including apps live on Google Play and the App Store and systems built for Japanese clients, along with my 3 peer-reviewed ML papers, my work experience and how to reach me.
+I'm a Software Developer at XORGeek in Dhaka with 3+ years building Flutter apps, Angular web apps and AWS backends. My portfolio shows 21 projects, including apps live on Google Play and the App Store and systems built for Japanese clients, along with my 3 peer-reviewed ML papers, my work experience and how to reach me.
 ```

@@ -61,34 +61,32 @@ Huge appreciation to our Team Lead Masum Reza and teammates Razin Sufian, Kawsar
 ```markdown
 🏥 How do you build an enterprise logistics SPA for Japanese healthcare facilities with strict multi-tier access control and zero bundle bloat?
 
-Over the past months at XORGeek, I’ve been leading frontend engineering on Koyama Shokai — an enterprise hospital delivery and linen logistics management platform.
+Over the past months at XORGeek, I’ve been one of the three main frontend developers on Koyama Shokai — an enterprise hospital delivery and linen logistics management platform.
 
 The system coordinates daily linen exchanges, patient-item delivery plans, and ad-hoc medical supplies across rooms, wards, and multiple hospital facilities.
 
 Here is how we architected the system using Angular 21 and AWS Serverless:
 
 ⚡ 1. Modern Angular 21 Standalone Architecture:
-• Migrated fully away from legacy NgModules to Standalone Components.
-• Implemented OnPush Change Detection across all components, drastically reducing unnecessary re-renders.
-• Leveraged modern RxJS state streams and functional route guards.
+• Standalone components, no NgModules, strict TypeScript.
+• Data models generated from the API's OpenAPI specification, so the frontend and backend stay in step.
+• RxJS services and route guards that follow the pages each user is allowed.
 
 🔐 2. 4-Tier Role-Based Access Control (RBAC):
-• Engineered a granular permission engine supporting 4 user roles: Admin, Leader, Staff, and Hospital Staff.
-• Role-scoped navigation menus, action-level directive guards, and view masking ensure sensitive patient logistics data remains strictly confidential.
+• 4 user roles with their own pages: Admin, Leader, Staff, and Hospital Staff.
+• Staff and hospital staff sign in on shared tablets in two steps (branch, then hospital and password), and leaders manage those tablet sessions.
 
 ☁️ 3. AWS Serverless Integration:
 • Frontend deployed via AWS S3 and CloudFront CDN for sub-second global asset delivery.
 • Integrated AWS Lambda and API Gateway REST endpoints with secure HttpOnly cookie session handling.
-• Automated client-side PDF manifest generation via jsPDF for real-time delivery dispatches.
+• Invoice confirmations exported as PDF by backend jobs, with the app polling until the file is ready.
 
 🛠️ Tech Stack:
 Angular 21 | TypeScript | Tailwind CSS | RxJS | AWS Lambda | AWS S3 | CloudFront | REST APIs
 
-Staging Demo: https://koyama-stage.efweb.jp/stage
-
 Building for Japanese enterprise standards taught our team the immense value of pixel perfection, strict type safety, and defensive UI state handling.
 
-Fellow frontend engineers: Have you migrated your production Angular applications to standalone components and OnPush yet? What was your biggest win? 💬
+Fellow frontend engineers: what has helped you most when building Angular apps with many user roles? 💬
 
 #Angular #TypeScript #AWS #Serverless #FrontendEngineering #RxJS #EnterpriseSoftware #WebDevelopment
 ```

@@ -66,7 +66,7 @@ On import, the newer version of an entry wins, so an old file never overwrites l
 
 ## Part 1: without Supabase (built)
 
-Entries are saved in the browser (`localStorage`). There is no login, because nothing leaves the device: anyone else who opens `/fly-away` sees an empty list.
+Entries are saved in the browser (`localStorage`). There is no login, because nothing leaves the device. General research on seven university programs is built in, so anyone who opens `/fly-away` sees that, but never your edits, notes or added entries.
 
 Limits until Part 2: entries don't sync between phone and laptop, and clearing the browser's site data deletes them. **Export** saves a JSON backup and **Import** restores it.
 
@@ -77,6 +77,7 @@ Limits until Part 2: entries don't sync between phone and laptop, and clearing t
 | Header | `src/app/pages/fly-away/fly-away.ts/.html/.scss` |
 | List and form | `src/app/pages/fly-away/list/` and its spec |
 | Info subpages | `src/app/pages/fly-away/info/`, routes in `fly-away.routes.ts` |
+| Built-in university research (public, general facts only) | `src/app/pages/fly-away/data/fly-away-universities.ts` |
 | Import files (personal, git-ignored) | `private/` |
 | Lazy route | `FLY_AWAY` in `src/app/utils/constants.ts`, `src/app/routing/app.routes.ts` |
 | Hide the portfolio navbar and footer | `src/app/app.component.ts/.html`: `isIsolatedPage` covers both areas |

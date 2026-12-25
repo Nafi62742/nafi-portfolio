@@ -74,6 +74,26 @@
   ],
   "koyama": [],
   "koyamashokai": [],
+  "medishop": [
+    "assets/images/projects/medishop/slide_1_home.jpg",
+    "assets/images/projects/medishop/slide_2_prescription_upload.jpg",
+    "assets/images/projects/medishop/slide_3_choose_pharmacy.jpg",
+    "assets/images/projects/medishop/slide_4_order_list.jpg",
+    "assets/images/projects/medishop/slide_5_order_details.jpg",
+    "assets/images/projects/medishop/slide_6_medicine_record.jpg",
+    "assets/images/projects/medishop/slide_7_notifications.jpg",
+    "assets/images/projects/medishop/slide_8_settings.jpg"
+  ],
+  "medishp": [
+    "assets/images/projects/medishop/slide_1_home.jpg",
+    "assets/images/projects/medishop/slide_2_prescription_upload.jpg",
+    "assets/images/projects/medishop/slide_3_choose_pharmacy.jpg",
+    "assets/images/projects/medishop/slide_4_order_list.jpg",
+    "assets/images/projects/medishop/slide_5_order_details.jpg",
+    "assets/images/projects/medishop/slide_6_medicine_record.jpg",
+    "assets/images/projects/medishop/slide_7_notifications.jpg",
+    "assets/images/projects/medishop/slide_8_settings.jpg"
+  ],
   "melo": [
     "assets/images/projects/melo/slide_1_hero.jpg",
     "assets/images/projects/melo/slide_2_categories.jpg",

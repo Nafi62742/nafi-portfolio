@@ -8,7 +8,7 @@ import { TranslateService } from '@services/translate.service';
 
 /**
  * Research about one application: a row of groups, and the sub-pages of the
- * open group. The content comes from an imported file.
+ * open group. The content ships with the site or comes from an imported file.
  */
 @Component({
     selector: 'app-fly-away-info',

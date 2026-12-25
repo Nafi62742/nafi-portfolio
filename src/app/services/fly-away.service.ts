@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, InjectionToken, inject, signal } from '@angular/core';
 
 import {
   FLY_AWAY_GROUPS,
@@ -13,23 +13,35 @@ import {
   FlyAwaySection,
   FlyAwayStatus
 } from '@models/fly-away.models';
+import { FLY_AWAY_UNIVERSITIES } from '@pages/fly-away/data/fly-away-universities';
 import { daysUntil, isIsoDate } from '@utils/date.util';
 
 /** localStorage key that holds every entry as a JSON array. */
 export const FLY_AWAY_STORAGE_KEY: string = 'fly-away-items';
+
+/** localStorage key that holds the ids of built-in entries deleted here. */
+export const FLY_AWAY_HIDDEN_KEY: string = 'fly-away-hidden';
+
+/** Entries that ship with the site. Tests replace them with their own. */
+export const FLY_AWAY_BUILT_IN = new InjectionToken<ReadonlyArray<FlyAwayItem>>('FLY_AWAY_BUILT_IN', {
+  providedIn: 'root',
+  factory: (): ReadonlyArray<FlyAwayItem> => FLY_AWAY_UNIVERSITIES
+});
 
 /** Statuses that need no more work before the deadline. */
 const SENT_STATUSES: ReadonlyArray<FlyAwayStatus> = ['submitted', 'accepted', 'rejected'];
 
 /**
  * Stores the applications, scholarships and migration options of the Fly Away page.
- * Entries live only in this browser's localStorage; nothing is sent anywhere.
+ * The university research ships with the site. Everything added or edited lives
+ * only in this browser's localStorage; nothing is sent anywhere.
  */
 @Injectable({ providedIn: 'root' })
 export class FlyAwayService {
-  private readonly _items = signal<Array<FlyAwayItem>>(this.read());
+  private readonly builtIn = inject(FLY_AWAY_BUILT_IN);
+  private readonly _items = signal<Array<FlyAwayItem>>(this.withBuiltIn(this.read()));
 
-  /** Every saved entry, in no particular order. */
+  /** Every built-in and saved entry, in no particular order. */
   public readonly items = this._items.asReadonly();
 
   /**
@@ -89,11 +101,15 @@ export class FlyAwayService {
    * @returns False when the browser refused to store the change
    */
   public remove(id: string): boolean {
+    if (this.builtIn.some((item: FlyAwayItem) => item.id === id) && !this.hide(id)) {
+      return false;
+    }
     return this.write(this.read().filter((item: FlyAwayItem) => item.id !== id));
   }
 
   /**
-   * Builds the text of a backup file with every list.
+   * Builds the text of a backup file with every entry added or edited here.
+   * Built-in entries that were not edited are left out, as the site has them.
    *
    * @returns The entries as formatted JSON
    */
@@ -174,8 +190,60 @@ export class FlyAwayService {
     } catch {
       return false;
     }
-    this._items.set(items);
+    this._items.set(this.withBuiltIn(items));
     return true;
+  }
+
+  /**
+   * Adds the built-in entries to the stored ones. An entry edited here keeps its
+   * edits but gets the research that ships with the site, so updates reach it.
+   *
+   * @param stored - Entries from localStorage
+   * @returns The stored entries and the built-in ones that were not deleted
+   */
+  private withBuiltIn(stored: Array<FlyAwayItem>): Array<FlyAwayItem> {
+    const hidden: Array<string> = this.readHidden();
+    const merged: Map<string, FlyAwayItem> = new Map(stored.map((item: FlyAwayItem) => [item.id, item]));
+    for (const item of this.builtIn) {
+      const edited: FlyAwayItem | undefined = merged.get(item.id);
+      if (edited) {
+        const own: Array<FlyAwayInfo> = edited.info.filter((info: FlyAwayInfo) =>
+          !item.info.some((shipped: FlyAwayInfo) => shipped.section === info.section && shipped.title === info.title));
+        merged.set(item.id, { ...edited, info: [...item.info, ...own] });
+      } else if (!hidden.includes(item.id)) {
+        merged.set(item.id, item);
+      }
+    }
+    return [...merged.values()];
+  }
+
+  /**
+   * Reads which built-in entries were deleted here.
+   *
+   * @returns Their ids
+   */
+  private readHidden(): Array<string> {
+    try {
+      const ids: unknown = JSON.parse(localStorage.getItem(FLY_AWAY_HIDDEN_KEY) ?? '[]');
+      return Array.isArray(ids) ? ids.filter((id: unknown): id is string => typeof id === 'string') : [];
+    } catch {
+      return [];
+    }
+  }
+
+  /**
+   * Remembers that a built-in entry was deleted, so it stays away after a reload.
+   *
+   * @param id - Id of the entry
+   * @returns False when the browser refused to store it
+   */
+  private hide(id: string): boolean {
+    try {
+      localStorage.setItem(FLY_AWAY_HIDDEN_KEY, JSON.stringify([...new Set([...this.readHidden(), id])]));
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   /**

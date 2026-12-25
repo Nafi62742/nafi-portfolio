@@ -106,9 +106,9 @@ Key Achievements & Projects:
   - Integrated SSLCommerz multi-merchant payment gateways, cloud race leaderboards, and offline-first write queues with Firebase RTDB.
 
 • Koyama Shokai (Japanese Hospital Logistics SPA):
-  - Developed enterprise web platform using Angular 21 with standalone components, strict TypeScript, and OnPush change detection.
-  - Designed 4-tier Role-Based Access Control (RBAC) supporting Admin, Leader, Staff, and Hospital Staff roles with custom route guards.
-  - Integrated AWS Serverless REST API endpoints (API Gateway, Lambda, S3, CloudFront) with secure session-based cookie authentication.
+  - One of three main frontend developers on the Angular 21 web app, which serves admins, branch leaders, staff and hospital staff.
+  - Built the two-step tablet sign-in and sessions, the kanji-to-katakana name input and the invoice confirmation PDF exports.
+  - Worked with HttpOnly cookie sessions, background-job polling and an AWS API Gateway and Lambda backend; deployed to S3 and CloudFront.
 
 • Pet Auction Platform:
   - Engineered real-time auction bidding flows connecting Angular web and Flutter mobile clients to an AWS DynamoDB backend with sub-second bid synchronization.
@@ -165,7 +165,7 @@ The Featured section sits prominently above your Experience. Pin exactly **4 hig
 
 3. **Item 3: Koyama Shokai System Architecture & Case Study**
    - *Type:* Link or Article / Media
-   - *URL:* `https://koyama-stage.efweb.jp/stage`
+   - *URL:* `https://nafi-ahmed.vercel.app/project/koyama-shokai` (the portfolio case study; the old staging link no longer works)
    - *Title:* 🏥 Koyama Shokai — Enterprise Hospital Logistics (Angular 21 + AWS Serverless)
 
 4. **Item 4: IEEE Research Publication**

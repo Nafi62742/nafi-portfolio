@@ -66,7 +66,7 @@ export interface FlyAwayDraft {
   status:       FlyAwayStatus;
   checklist:    Array<FlyAwayChecklistItem>;
   notes:        string | null;
-  /** Imported research. The form keeps it but does not edit it. */
+  /** Built-in or imported research. The form keeps it but does not edit it. */
   info:         Array<FlyAwayInfo>;
 }
 

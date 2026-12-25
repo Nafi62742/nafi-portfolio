@@ -219,7 +219,7 @@ WorkstationService (signals) ──► /workstation/* pages only
 
 ### PortfolioService
 Returns hard-coded arrays — this is the **source of truth for what is rendered**:
-`getSkillCategories()`, `getExperiences()`, `getProjects()` (19 projects, `office` | `personal`; an optional `logo` image replaces the FontAwesome `icon` on the card and detail header; logos come from the app stores, the live sites' web manifests or the project repos), `getProjectBySlug()`, `getPublications()`, `getPublicationBySlug()`, `getEducation()`, `getLeadership()`, `getRunMateData()`.
+`getSkillCategories()`, `getExperiences()`, `getProjects()` (21 projects, `office` | `personal`; an optional `logo` image replaces the FontAwesome `icon` on the card and detail header; logos come from the app stores, the live sites' web manifests or the project repos), `getProjectBySlug()`, `getPublications()`, `getPublicationBySlug()`, `getEducation()`, `getLeadership()`, `getRunMateData()`.
 
 The Projects section (`pages/projects/`) has a search box (every typed word must match the name, type, description, tech or platforms; tab counts follow the search and all matches are shown) and the origin filter. Cards use a per-card scroll reveal: an `IntersectionObserver`, created outside Angular, adds `.is-shown` when a card enters the viewport and removes it when the card fully leaves, so the entrance replays in both directions (`.from-top` when the page scrolled up within the last 250 ms). Cards entering together are staggered through `--d`. Each card carries `data-key` (filter + slug) because Angular's `@for` can reuse a card element for another project; a mismatch with the stored `shownKey` resets the card so it animates again.
 
@@ -291,9 +291,10 @@ A private tracker for university applications, scholarships and skilled migratio
 
 - **Shell:** `pages/fly-away/fly-away.*` has the header and the router outlet. It sets a `noindex` robots tag while open and restores the old one on leaving.
 - **List and form:** `pages/fly-away/list/` shows either the list (one tab per `FLY_AWAY_KINDS`) or the form, depending on the `draft` signal. Each row says how many days are left, in green, yellow, red or grey.
-- **Info subpages:** `pages/fly-away/info/` shows an entry's `info` array, one section per URL. `FLY_AWAY_GROUPS` sets the two-row menu, and only sections with content are shown. Draft emails have copy buttons. The list shows an "Info" link only for entries that have some. This content is imported, not typed: the form keeps it but does not edit it.
+- **Info subpages:** `pages/fly-away/info/` shows an entry's `info` array, one section per URL. `FLY_AWAY_GROUPS` sets the two-row menu, and only sections with content are shown. Draft emails have copy buttons. The list shows an "Info" link only for entries that have some. This content ships with the site or is imported, not typed: the form keeps it but does not edit it.
 - **Import files** hold personal data, so they live in the git-ignored `private/` folder.
-- **State:** `FlyAwayService` keeps every entry in `localStorage['fly-away-items']`. Nothing is sent to a server, so there is no login. Each change re-reads storage first, so two open tabs don't overwrite each other.
+- **Built-in universities:** general research on seven programs (Windsor, Memorial, Hildesheim, Curtin, Wollongong) ships with the site in `pages/fly-away/data/fly-away-universities.ts`, so a new device is not empty. `FlyAwayService` merges it with the saved entries by `id`: edits are saved locally, while the shipped research is always the latest. Deleted ones are remembered in `localStorage['fly-away-hidden']`. Export leaves out entries that were not edited. Specs replace the data through the `FLY_AWAY_BUILT_IN` token.
+- **State:** `FlyAwayService` keeps every added or edited entry in `localStorage['fly-away-items']`. Nothing is sent to a server, so there is no login. Each change re-reads storage first, so two open tabs don't overwrite each other.
 - **Backup:** Export downloads a JSON file. Import merges by id and keeps whichever version was edited last.
 - **Privacy:** the repo is public. Never commit real entries, and don't list the URL in `robots.txt` or `sitemap.xml`.
 

@@ -1,6 +1,6 @@
 # Documentation Index
 
-Docs for the Nafi Ahmed portfolio (Angular 17 standalone, deployed on Vercel). Start with **System Architecture**.
+Docs for the Nafi Ahmed portfolio (Angular 22 standalone, zoneless, deployed on Vercel). Start with **System Architecture**.
 
 ## Architecture & Engineering — `architecture/`
 
@@ -15,6 +15,13 @@ Docs for the Nafi Ahmed portfolio (Angular 17 standalone, deployed on Vercel). S
 
 Step-by-step agent recipes (create page / service / model, fix lint, pre-merge) live in [`../.agents/workflows/`](../.agents/workflows/).
 
+## Research — `research/`
+
+| Document | What it covers |
+|----------|----------------|
+| [canada-masters-research.md](./research/canada-masters-research.md) | Master's in computer science at Windsor and Memorial: entry, courses, costs, funding, professors, housing and jobs |
+| [skilled-migration-analysis.md](./research/skilled-migration-analysis.md) | Skilled migration to Canada (Express Entry) and Australia (189, 190, 491): point tables, sample scores and recent rounds |
+
 ## Profile — `profile/`
 
 | Document | What it covers |
@@ -28,12 +35,13 @@ Step-by-step agent recipes (create page / service / model, fix lint, pre-merge) 
 | Document | What it covers |
 |----------|----------------|
 | [koyama shokai.md](./projects-and-case-studies/koyama%20shokai.md) | Koyama Shokai system overview |
-| [runmate_linkedin_post.md](./projects-and-case-studies/runmate_linkedin_post.md) | RunMate Club retrospective / LinkedIn post (a copy is also served from `src/assets/docs/`) |
+| [runmate_linkedin_post.md](./projects-and-case-studies/runmate_linkedin_post.md) | RunMate Club retrospective / LinkedIn post |
 | [ab-testing-guide.md](./projects-and-case-studies/ab-testing-guide.md) (+ PDF) | A/B testing guide |
 | [design-inspiration-nahin-abrar.md](./projects-and-case-studies/design-inspiration-nahin-abrar.md) (+ PDF) | Design inspiration case study |
 
 ## Other
 
+- [project-icons-todo.md](./project-icons-todo.md) — checklist of the projects that still need an app icon, with where to look and how to add one.
 - `professor-emails/` — outreach email drafts (personal, not related to the codebase).
 - `googlec54f809aee227ae7.html` — stray copy of the Google Search Console token; the served file is `src/googlec54f809aee227ae7.html`.
 

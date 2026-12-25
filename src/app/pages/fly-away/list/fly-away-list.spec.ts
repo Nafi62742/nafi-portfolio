@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 
 import { FlyAwayItem } from '@models/fly-away.models';
 import { FlyAwayListComponent } from '@pages/fly-away/list/fly-away-list';
-import { FLY_AWAY_STORAGE_KEY } from '@services/fly-away.service';
+import { FLY_AWAY_BUILT_IN, FLY_AWAY_STORAGE_KEY } from '@services/fly-away.service';
 
 describe('FlyAwayListComponent', () => {
   beforeEach(() => {
@@ -30,7 +30,7 @@ describe('FlyAwayListComponent', () => {
     ];
     localStorage.setItem(FLY_AWAY_STORAGE_KEY, JSON.stringify(
       entries.map((entry: Partial<FlyAwayItem>) => ({ id: entry.name, kind: 'application', ...entry }))));
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: FLY_AWAY_BUILT_IN, useValue: [] }] });
     const fixture: ComponentFixture<FlyAwayListComponent> = TestBed.createComponent(FlyAwayListComponent);
     await fixture.whenStable();
 

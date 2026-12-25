@@ -1,0 +1,127 @@
+% !TeX program = xelatex
+% Full two-page CV with a photo. Safe to share: no national ID, family details or referees.
+% Photo: save it as profile.jpg or profile.png in this folder. Without one, the space stays empty.
+% Compile with XeLaTeX.
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[top=.55in, bottom=.5in, left=.6in, right=.6in]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[none]{hyphenat}
+\usepackage[unicode, hidelinks]{hyperref}
+
+\IfFontExistsTF{Arial}{\setmainfont{Arial}[Ligatures=NoCommon]}{%
+  % Same letter widths as Arial, for compilers that don't have it
+  \setmainfont{Arimo}[Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold,
+    ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic, Ligatures=NoCommon]}
+\hypersetup{pdftitle={Nafi Ahmed - CV}, pdfauthor={Nafi Ahmed}}
+\definecolor{accent}{HTML}{371E77}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setcounter{secnumdepth}{0}
+\raggedright
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\setlist[itemize]{label=\textbullet, leftmargin=1.2em, nosep, itemsep=2.5pt, topsep=3pt}
+
+% \role{title}{dates}{company}
+\newcommand{\role}[3]{\textbf{#1}\hfill #2\par #3\par}
+% \skill{group}{items}
+\newcommand{\skill}[2]{\textbf{#1:} #2\par\vspace{2.5pt}}
+% \project{name}{technologies}{description}
+\newcommand{\project}[3]{\item \textbf{#1} (#2): #3}
+% The photo, at most 2.9 x 3.5 cm
+\newcommand{\photo}{%
+  \IfFileExists{profile.jpg}{\includegraphics[width=2.9cm,height=3.5cm,keepaspectratio]{profile.jpg}}{%
+    \IfFileExists{profile.png}{\includegraphics[width=2.9cm,height=3.5cm,keepaspectratio]{profile.png}}{%
+      \typeout{NOTE: no profile.jpg or profile.png found, so the photo space is empty.}}}}
+
+\begin{document}
+
+\begin{minipage}[t]{0.78\linewidth}
+\vspace{0pt}
+\raggedright
+{\fontsize{24pt}{28pt}\selectfont\bfseries\color{accent} Nafi Ahmed}\par\vspace{4pt}
+{\large Software Developer | Angular, Flutter, AWS}\par\vspace{8pt}
+Dhaka, Bangladesh | +8801760887297\par\vspace{2pt}
+\href{mailto:nafiahmed318@gmail.com}{nafiahmed318@gmail.com}\par\vspace{2pt}
+\href{https://www.linkedin.com/in/nafi327444/}{linkedin.com/in/nafi327444} | \href{https://github.com/Nafi62742}{github.com/Nafi62742}\par\vspace{2pt}
+\href{https://nafi-ahmed.vercel.app}{nafi-ahmed.vercel.app}\par
+\end{minipage}\hfill
+\begin{minipage}[t]{0.2\linewidth}
+\vspace{0pt}
+\raggedleft
+\photo
+\end{minipage}
+
+\section{Summary}
+Software developer with 3+ years of experience building web apps in Angular, mobile apps in Flutter and serverless backends in Python on AWS for clients in Japan and Bangladesh. Experienced in taking products from first build to release on the web, Google Play and the App Store. Co-author of three published machine learning papers.
+
+\section{Skills}
+\skill{Languages}{TypeScript, JavaScript, Python, Dart, SQL, PHP, Java}
+\skill{Web}{Angular, RxJS, Tailwind CSS, Angular Material, HTML5, SCSS}
+\skill{Mobile}{Flutter, Riverpod, GetX, Firebase, Android and iOS releases}
+\skill{Backend and databases}{REST APIs, Node.js, Laravel, PostgreSQL, MySQL, DynamoDB, Firebase Realtime Database}
+\skill{Cloud and DevOps}{AWS (Lambda, API Gateway, S3, CloudFront, SES, EC2, SQS, SNS, Route 53), AWS SAM, CodeBuild, CI/CD, Docker, Git}
+\skill{Machine learning}{PyTorch, YOLOv8}
+
+\section{Work Experience}
+\role{Software Developer}{Aug 2023 - Present}{XORGeek, Dhaka, Bangladesh}
+\begin{itemize}
+\item Built most of a Python serverless backend on AWS for a Japanese insurance company (167 of 218 commits), helping move 68 online forms from a PHP server to Lambda, API Gateway, DynamoDB, S3 and CloudFront (Ginsen).
+\item Built XorOne, an employee HR app on Google Play, almost single-handedly: GPS check-in, biometric sign-in, leave, PDF payslips, admin approvals, push notifications and 5 languages including Arabic right-to-left.
+\item Developed background GPS tracking that keeps recording through battery savers and app kills, and a 3-layer anti-cheat engine, as a core developer of RunMate Club.
+\item Built two-step tablet sign-in, session handling, kanji-to-katakana name input and invoice confirmation exports for a hospital logistics system in Angular 21, as one of three main frontend developers (Koyama Shokai).
+\item Contributed to two health apps for Japan: faster pharmacy search in Medishop, and sign-out, iOS start-up and Flutter upgrade work in Mamorun 99.
+\item Work in Agile sprints with code reviews and CI/CD releases across web, iOS and Android.
+\end{itemize}
+\vspace{6pt}
+\role{Software Development Intern}{Jun 2023 - Jul 2023}{XORGeek, Dhaka, Bangladesh}
+\begin{itemize}
+\item Built Flutter screens and helped design MySQL schemas and REST APIs, and was promoted to full-time within 2 months.
+\item Designed and built Account Book, a personal finance app with Firebase sign-in, spending charts and an English and Japanese interface.
+\end{itemize}
+
+\section{Projects}
+\begin{itemize}
+\project{RunMate Club}{Flutter, Firebase, Cloud Functions, GetX, SSLCommerz}{Marathon platform on Google Play and the App Store with live race leaderboards, offline-first sync, online payments and an organizer admin portal.}
+\project{XorOne}{Flutter, Riverpod, REST API, Firebase Cloud Messaging}{Multi-company HR app where staff manage attendance, leave and payslips, and admins approve requests.}
+\project{Koyama Shokai}{Angular, TypeScript, RxJS, AWS}{Delivery system for a Japanese hospital linen company, with separate pages and permissions for four user roles.}
+\project{Ginsen}{Python, AWS Lambda, API Gateway, AWS SAM, DynamoDB, SES, Docker}{Customer forms with one-time passcode email verification, file uploads and confirmation emails.}
+\project{Pet App}{Angular, Flutter, Python, DynamoDB}{Real-time pet auction platform for a Japanese client. Built the web interface and the mobile app.}
+\project{Izumi}{Angular, Python, DynamoDB}{Dashboards for a car repair company that combine job data across service bays to show bottlenecks and completion rates.}
+\project{KEIAI Order App}{Flutter, Dart}{Order management and tracking app for a Japanese organization, from one codebase for web and mobile.}
+\project{Gram Stain Atlas}{Flutter, SQLite}{Offline medical reference app covering 50+ bacteria with photos and audio, published in Japan.}
+\project{DailyDose}{Flutter, Cloud Firestore, Cloud Functions}{Personal project: a medicine and meal tracker with offline reminders and family alerts, in English and Bangla.}
+\project{MELO}{TypeScript, Supabase, PostgreSQL}{Personal project: an online store with an admin dashboard for stock, orders, landed cost and net profit per item.}
+\end{itemize}
+
+\section{Publications}
+\begin{itemize}
+\item A. H. Mridul, T. Bose, S. Biswas, \textbf{N. Ahmed}, S. M. H. Kabir, N. N. Tonney and P. Saha. \href{https://doi.org/10.30564/re.v7i5.10103}{Drought Forecast Using Traditional and Custom Models for Dhaka, Bangladesh}. Research in Ecology, 7(5), 2025.
+\item S. I. Siam, S. A. H. Chowdhury, \textbf{N. Ahmed} and S. Biswas. \href{https://ieeexplore.ieee.org/document/10800058}{A Deep Learning Approach to Analyze the Relationship Between Gender, Height, Weight, and Basal Metabolic Rate from Face Images}. IEEE PEEIACON, 2024.
+\item S. Biswas, \textbf{N. Ahmed} and S. I. Siam. Traditional Bengali Food Classification and Calorie Measurement Using Machine Learning (undergraduate thesis). Journal of Scientific and Technological Research, 6(1), 2024.
+\end{itemize}
+
+\section{Education}
+\role{B.Sc. in Computer Science and Engineering}{2018 - 2023}{Ahsanullah University of Science and Technology, Dhaka | CGPA: 3.208/4.00}
+\vspace{5pt}
+\role{Higher Secondary Certificate (Science)}{2016 - 2018}{Dhaka City College | GPA: 4.83/5.00}
+\vspace{5pt}
+\role{Secondary School Certificate (Science)}{2010 - 2016}{Monipur High School and College, Dhaka | GPA: 5.00/5.00}
+
+\section{Certifications}
+IELTS Academic: 7.0 overall
+
+\section{Leadership}
+\begin{itemize}
+\item \textbf{Program Organizer, AUST CSE Society} (Jan 2022 - Jul 2022): Organized seminars, programming workshops and department events.
+\item \textbf{General Member, AUST Innovation and Design Club} (Jan 2019 - May 2022): Contributed to innovation challenges and design projects.
+\end{itemize}
+
+\end{document}

@@ -20,7 +20,7 @@ export class FooterComponent {
   public readonly githubUrl: string = 'https://github.com/Nafi62742';
 
   /** Profile link for LinkedIn. */
-  public readonly linkedinUrl: string = 'https://linkedin.com/in/racer007';
+  public readonly linkedinUrl: string = 'https://www.linkedin.com/in/nafi327444/';
 
   /** Downloadable résumé (same file the navbar links to). */
   public readonly resumeUrl: string = 'assets/PDF/Nafi_Ahmed_Resume.pdf';
