@@ -1,7 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 
 import { FlyAwayDraft, FlyAwayItem } from '@models/fly-away.models';
-import { FLY_AWAY_STORAGE_KEY, FlyAwayService } from '@services/fly-away.service';
+import { FLY_AWAY_UNIVERSITIES } from '@pages/fly-away/data/fly-away-universities';
+import { FLY_AWAY_BUILT_IN, FLY_AWAY_STORAGE_KEY, FlyAwayService } from '@services/fly-away.service';
+import { isIsoDate } from '@utils/date.util';
 
 /**
  * Builds form values with only the given fields filled in.
@@ -20,9 +22,15 @@ describe('FlyAwayService', () => {
   const now: Date = new Date(2026, 11, 21, 12);
   let service: FlyAwayService;
 
-  /** Creates a service that starts from what localStorage holds now. */
-  function reload(): FlyAwayService {
+  /**
+   * Creates a service that starts from what localStorage holds now.
+   *
+   * @param builtIn - Entries that ship with the site
+   * @returns The new service
+   */
+  function reload(builtIn: ReadonlyArray<FlyAwayItem> = []): FlyAwayService {
     TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: FLY_AWAY_BUILT_IN, useValue: builtIn }] });
     return TestBed.inject(FlyAwayService);
   }
 
@@ -156,6 +164,51 @@ describe('FlyAwayService', () => {
     localStorage.setItem(FLY_AWAY_STORAGE_KEY, JSON.stringify([{ id: 'a', kind: 'application', name: 'Old' }]));
 
     expect(reload().items()[0].info).toEqual([]);
+  });
+
+  describe('with the built-in universities', () => {
+    const [first]: ReadonlyArray<FlyAwayItem> = FLY_AWAY_UNIVERSITIES;
+
+    beforeEach(() => {
+      service = reload(FLY_AWAY_UNIVERSITIES);
+    });
+
+    it('shows them without an import, with valid ids, dates and links', () => {
+      expect(service.items()).toEqual(FLY_AWAY_UNIVERSITIES);
+      expect(new Set(FLY_AWAY_UNIVERSITIES.map((item: FlyAwayItem) => item.id)).size).toBe(FLY_AWAY_UNIVERSITIES.length);
+      for (const item of FLY_AWAY_UNIVERSITIES) {
+        expect(item.deadline === null || isIsoDate(item.deadline)).toBe(true);
+        expect(item.info.every(info => info.link === null || URL.canParse(info.link))).toBe(true);
+        expect(item.info.every(info => info.mail === null)).toBe(true);
+      }
+    });
+
+    it('keeps edits and own research, and refreshes the shipped research', () => {
+      const own = { section: 'emails' as const, title: 'My draft', text: null, link: null, mail: { to: null, subject: null, body: 'Hello' } };
+      const outdated = { ...first.info[0], text: 'Old text' };
+      service.save({ ...first, status: 'preparing', info: [outdated, own] }, first.id);
+
+      service = reload(FLY_AWAY_UNIVERSITIES);
+      const edited: FlyAwayItem | undefined = service.items().find((item: FlyAwayItem) => item.id === first.id);
+      expect(service.items()).toHaveLength(FLY_AWAY_UNIVERSITIES.length);
+      expect(edited?.status).toBe('preparing');
+      expect(edited?.info).toEqual([...first.info, own]);
+    });
+
+    it('keeps a deleted one away after a reload', () => {
+      service.save({ ...first, status: 'preparing' }, first.id);
+      expect(service.remove(first.id)).toBe(true);
+
+      service = reload(FLY_AWAY_UNIVERSITIES);
+      expect(service.items()).toHaveLength(FLY_AWAY_UNIVERSITIES.length - 1);
+      expect(service.items().some((item: FlyAwayItem) => item.id === first.id)).toBe(false);
+    });
+
+    it('stores and exports only what was changed here', () => {
+      service.save(draft({ name: 'Mine' }), null);
+
+      expect((JSON.parse(service.exportJson()) as Array<FlyAwayItem>).map((item: FlyAwayItem) => item.name)).toEqual(['Mine']);
+    });
   });
 
   it('rejects files that are not a backup', () => {

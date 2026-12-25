@@ -780,7 +780,7 @@ export const EN: TranslationSchema = {
     copy_address:             'Copy address',
     copy_subject:             'Copy subject',
     copy_failed:              'Could not copy. Select the text and copy it by hand.',
-    storage_note:             'Saved in this browser only.',
+    storage_note:             'Your changes are saved in this browser only.',
     export:                   'Export',
     import:                   'Import',
     import_done:              'Entries added or updated:',
