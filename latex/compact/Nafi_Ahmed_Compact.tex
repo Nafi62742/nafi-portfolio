@@ -1,0 +1,89 @@
+% !TeX program = xelatex
+% Compact one-page CV, ATS-friendly: no icons, tables or columns, and no hyphenated words.
+% Compile with XeLaTeX.
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[top=.55in, bottom=.5in, left=.6in, right=.6in]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[none]{hyphenat}
+\usepackage[unicode, hidelinks]{hyperref}
+
+\IfFontExistsTF{Arial}{\setmainfont{Arial}[Ligatures=NoCommon]}{%
+  % Same letter widths as Arial, for compilers that don't have it
+  \setmainfont{Arimo}[Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold,
+    ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic, Ligatures=NoCommon]}
+\hypersetup{pdftitle={Nafi Ahmed - CV}, pdfauthor={Nafi Ahmed}}
+\definecolor{accent}{HTML}{371E77}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setcounter{secnumdepth}{0}
+\raggedright
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\setlist[itemize]{label=\textbullet, leftmargin=1.2em, nosep, itemsep=2.5pt, topsep=3pt}
+
+% \role{title}{dates}{company}
+\newcommand{\role}[3]{\textbf{#1}\hfill #2\par #3\par}
+% \skill{group}{items}
+\newcommand{\skill}[2]{\textbf{#1:} #2\par\vspace{2.5pt}}
+% \project{name}{technologies}{description}
+\newcommand{\project}[3]{\item \textbf{#1} (#2): #3}
+
+\begin{document}
+
+\begin{center}
+{\fontsize{22pt}{25pt}\selectfont\bfseries\color{accent} Nafi Ahmed}\par\vspace{3pt}
+Software Developer | Angular, Flutter, AWS\par\vspace{3pt}
+Dhaka, Bangladesh | +8801760887297 | \href{mailto:nafiahmed318@gmail.com}{nafiahmed318@gmail.com}\par\vspace{1pt}
+\href{https://www.linkedin.com/in/nafi327444/}{linkedin.com/in/nafi327444} | \href{https://github.com/Nafi62742}{github.com/Nafi62742} | \href{https://nafi-ahmed.vercel.app}{nafi-ahmed.vercel.app}\par
+\end{center}
+\vspace{-6pt}
+
+\section{Summary}
+Software developer with 3+ years of experience building web apps in Angular, mobile apps in Flutter and serverless backends in Python on AWS for clients in Japan and Bangladesh. Co-author of three published machine learning papers.
+
+\section{Skills}
+\skill{Languages}{TypeScript, JavaScript, Python, Dart, SQL, PHP, Java}
+\skill{Web and mobile}{Angular, RxJS, Tailwind CSS, HTML5, SCSS, Flutter, Riverpod, GetX, Firebase}
+\skill{Backend and databases}{REST APIs, Node.js, Laravel, PostgreSQL, MySQL, DynamoDB}
+\skill{Cloud and DevOps}{AWS (Lambda, API Gateway, S3, CloudFront, SES, EC2, SQS, SNS), AWS SAM, CodeBuild, CI/CD, Docker, Git}
+
+\section{Work Experience}
+\role{Software Developer}{Aug 2023 - Present}{XORGeek, Dhaka, Bangladesh}
+\begin{itemize}
+\item Built most of a Python serverless backend on AWS for a Japanese insurance company, helping move 68 online forms from a PHP server to Lambda, API Gateway, DynamoDB, S3 and CloudFront (Ginsen).
+\item Built XorOne, an employee HR app on Google Play, almost single-handedly: GPS check-in, biometric sign-in, leave, PDF payslips, admin approvals and 5 languages.
+\item Developed background GPS tracking that keeps recording through battery savers and app kills, and a 3-layer anti-cheat engine, as a core developer of RunMate Club.
+\item Built two-step tablet sign-in, session handling and invoice exports for a hospital logistics system in Angular 21, as one of three main frontend developers (Koyama Shokai).
+\item Work in Agile sprints with code reviews and CI/CD releases across web, iOS and Android.
+\end{itemize}
+\vspace{4pt}
+\role{Software Development Intern}{Jun 2023 - Jul 2023}{XORGeek, Dhaka, Bangladesh}
+\begin{itemize}
+\item Built Flutter screens and helped design MySQL schemas and REST APIs, and was promoted to full-time within 2 months.
+\end{itemize}
+
+\section{Projects}
+\begin{itemize}
+\project{RunMate Club}{Flutter, Firebase, Cloud Functions, SSLCommerz}{Marathon platform on Google Play and the App Store with live race leaderboards, offline-first sync and online payments.}
+\project{Pet App}{Angular, Flutter, Python, DynamoDB}{Real-time pet auction platform for a Japanese client. Built the web interface and the mobile app.}
+\project{Izumi}{Angular, Python, DynamoDB}{Dashboards for a car repair company that combine job data across service bays to show bottlenecks and completion rates.}
+\project{MELO}{TypeScript, Supabase, PostgreSQL}{Personal online store with an admin dashboard for stock, orders, landed cost and net profit per item.}
+\end{itemize}
+
+\section{Education}
+\role{B.Sc. in Computer Science and Engineering}{2018 - 2023}{Ahsanullah University of Science and Technology, Dhaka | CGPA: 3.208/4.00}
+
+\section{Publications}
+\begin{itemize}
+\item Drought Forecast Using Traditional and Custom Models for Dhaka, Bangladesh. Research in Ecology, 2025.
+\item A Deep Learning Approach to Analyze the Relationship Between Gender, Height, Weight, and Basal Metabolic Rate from Face Images. IEEE PEEIACON, 2024.
+\item Traditional Bengali Food Classification and Calorie Measurement Using Machine Learning. JSTR, 2024.
+\end{itemize}
+
+\end{document}

@@ -2,6 +2,8 @@
 
 | Folder | File | Use it for |
 |---|---|---|
+| `compact/` | `Nafi_Ahmed_Compact.tex` | **Use for online applications.** One page, ATS-friendly: no icons, tables or split words |
+| `full/` | `Nafi_Ahmed_Full_Photo.tex` | Two pages with a photo (`full/profile.jpg`), for employers who ask for one. City only, no national ID, family details or referees |
 | `compact/` | `Nafi_Ahmed_Latex.tex` | Standard 1-page résumé. `npm run compile:resume` builds it to `src/assets/PDF/Nafi_Ahmed_Resume.pdf`, the file the site's "Download CV" buttons link to |
 | `compact/` | `Nafi_Ahmed_Latex_5y.tex` | 5-years-experience framing. Also built by `compile:resume` |
 | `compact/` | `Nafi_Ahmed_Latex_devops.tex` | DevOps / cloud-focused roles |
