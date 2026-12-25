@@ -85,7 +85,7 @@ Limits until Part 2: entries don't sync between phone and laptop, and clearing t
 | Text and labels | `src/app/i18n/en.ts` |
 | Keep it out of search results | Set a `noindex` tag while on the page. Don't list the URL in `robots.txt` or `sitemap.xml` |
 
-Checks: `npm run lint`, `npm run test:ci`, then update `SYSTEM_ARCHITECTURE.md` and `CLAUDE.md`.
+Checks: `npm run lint`, `npm run test:ci`, then update `SYSTEM_ARCHITECTURE.md` and your local `CLAUDE.md`.
 
 ---
 
