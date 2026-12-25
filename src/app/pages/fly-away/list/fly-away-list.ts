@@ -1,6 +1,7 @@
-import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
 
 import {
   FLY_AWAY_KINDS,
@@ -11,34 +12,35 @@ import {
   FlyAwayKind,
   FlyAwayStatus
 } from '@models/fly-away.models';
+import { FlyAwayDueComponent } from '@pages/fly-away/due/fly-away-due';
 import { FlyAwayService } from '@services/fly-away.service';
 import { TranslateService } from '@services/translate.service';
 import { daysUntil, formatIsoDate } from '@utils/date.util';
 
-/** Colour of the days left: red, yellow, green, or grey when no deadline is ahead. */
-type Urgency = 'urgent' | 'soon' | 'later' | 'none';
-
-/** An entry with the texts its list row shows. */
+/** An entry with the small text its list row shows. */
 interface FlyAwayRow {
-  item:      FlyAwayItem;
-  meta:      string;
-  countdown: string;
-  urgency:   Urgency;
+  item: FlyAwayItem;
+  meta: string;
 }
 
 /**
  * The lists (applications, scholarships, professors and migration) and the form
- * that adds or edits an entry.
+ * that adds or edits an entry. The URL holds the open tab (`?tab=`), and `?edit=`
+ * opens the form of an entry straight from its details page.
  */
 @Component({
     selector: 'app-fly-away-list',
-    imports: [FormsModule, RouterLink],
+    imports: [FormsModule, RouterLink, FlyAwayDueComponent],
     templateUrl: './fly-away-list.html',
     styleUrl: './fly-away-list.scss'
 })
 export class FlyAwayListComponent {
   public readonly t = inject(TranslateService);
   private readonly flyAway = inject(FlyAwayService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly injector = inject(Injector);
+  private readonly query = toSignal<ParamMap>(this.route.queryParamMap);
 
   /** The lists, in tab order. */
   public readonly kinds: ReadonlyArray<FlyAwayKind> = FLY_AWAY_KINDS;
@@ -46,8 +48,9 @@ export class FlyAwayListComponent {
   /** Choices of the status field. */
   public readonly statuses: ReadonlyArray<FlyAwayStatus> = FLY_AWAY_STATUSES;
 
-  /** The list on screen. */
-  public readonly kind = signal<FlyAwayKind>('application');
+  /** The list on screen, from the URL. */
+  public readonly kind = computed<FlyAwayKind>(() =>
+    FLY_AWAY_KINDS.find((kind: FlyAwayKind) => kind === this.query()?.get('tab')) ?? 'application');
 
   /** Values of the open form, or null while the list is showing. */
   public readonly draft = signal<FlyAwayDraft | null>(null);
@@ -70,9 +73,18 @@ export class FlyAwayListComponent {
 
   private readonly nameInput = viewChild<ElementRef<HTMLInputElement>>('nameInput');
 
+  /** Id of the details page that opened the form, or null when the list did. */
+  private openedFrom: string | null = null;
+
   constructor() {
-    // Start typing right away when the form opens.
-    effect(() => this.nameInput()?.nativeElement.focus());
+    const id: string | null = this.route.snapshot.queryParamMap.get('edit');
+    const item: FlyAwayItem | undefined = this.flyAway.items().find((entry: FlyAwayItem) => entry.id === id);
+    if (item) {
+      this.openForm(item.id, structuredClone(item));
+      this.openedFrom = item.id;
+    } else {
+      this.restoreScroll();
+    }
   }
 
   /**
@@ -81,12 +93,19 @@ export class FlyAwayListComponent {
    * @param kind - List to show
    */
   public selectKind(kind: FlyAwayKind): void {
-    this.kind.set(kind);
     this.message.set(null);
+    this.scrollTo(0);
+    void this.router.navigate([], { relativeTo: this.route, queryParams: { tab: kind }, replaceUrl: true });
+  }
+
+  /** Keeps the place in the list, to return to it later. */
+  public rememberScroll(): void {
+    this.flyAway.listScroll = window.scrollY;
   }
 
   /** Opens an empty form for the list on screen. */
   public add(): void {
+    this.rememberScroll();
     this.openForm(null, {
       kind: this.kind(),
       name: null,
@@ -102,6 +121,8 @@ export class FlyAwayListComponent {
       notes: null,
       info: []
     });
+    // Start typing right away. Not when editing, where a phone keyboard would hide the form.
+    afterNextRender(() => this.nameInput()?.nativeElement.focus({ preventScroll: true }), { injector: this.injector });
   }
 
   /**
@@ -110,14 +131,20 @@ export class FlyAwayListComponent {
    * @param item - Entry to edit
    */
   public edit(item: FlyAwayItem): void {
+    this.rememberScroll();
     this.openForm(item.id, structuredClone(item));
   }
 
-  /** Closes the form without saving. */
+  /** Closes the form without saving and goes back to the page that opened it. */
   public close(): void {
+    if (this.openedFrom) {
+      void this.router.navigate(['/fly-away', this.openedFrom], { replaceUrl: true });
+      return;
+    }
     this.draft.set(null);
     this.editingId.set(null);
     this.message.set(null);
+    this.restoreScroll();
   }
 
   /**
@@ -142,6 +169,11 @@ export class FlyAwayListComponent {
   public remove(): void {
     const id: string | null = this.editingId();
     if (id && this.flyAway.remove(id)) {
+      if (this.openedFrom) {
+        // Its details page is gone, so show the list and drop `?edit=` from the URL.
+        this.openedFrom = null;
+        this.selectKind(this.kind());
+      }
       this.close();
     } else {
       this.message.set(this.t.t('fly_away.save_failed'));
@@ -213,10 +245,26 @@ export class FlyAwayListComponent {
     this.confirmingDelete.set(false);
     this.editingId.set(id);
     this.draft.set(draft);
+    this.scrollTo(0);
+  }
+
+  /** Goes back to the remembered place in the list, once. */
+  private restoreScroll(): void {
+    this.scrollTo(this.flyAway.listScroll);
+    this.flyAway.listScroll = 0;
   }
 
   /**
-   * Prepares the texts of a list row.
+   * Scrolls the page after the next render.
+   *
+   * @param top - Distance from the top, in pixels
+   */
+  private scrollTo(top: number): void {
+    afterNextRender(() => window.scrollTo({ top, behavior: 'instant' }), { injector: this.injector });
+  }
+
+  /**
+   * Prepares a list row.
    *
    * @param item - Entry to show
    * @returns The row
@@ -225,7 +273,6 @@ export class FlyAwayListComponent {
     const sent: boolean = this.flyAway.isSent(item);
     const opensLater: boolean = !sent && item.opensOn !== null && (daysUntil(item.opensOn) ?? 0) > 0;
     const done: number = item.checklist.filter((check: FlyAwayChecklistItem) => check.done).length;
-    const days: number | null = item.deadline ? daysUntil(item.deadline) : null;
     return {
       item,
       meta: [
@@ -235,44 +282,7 @@ export class FlyAwayListComponent {
         opensLater && item.opensOn ? `${this.t.t('fly_away.opens')} ${formatIsoDate(item.opensOn)}` : null,
         item.deadline ? `${this.t.t('fly_away.due')} ${formatIsoDate(item.deadline)}` : null,
         item.checklist.length ? `${done}/${item.checklist.length} ${this.t.t('fly_away.done')}` : null
-      ].filter(Boolean).join(' · '),
-      countdown: this.countdown(days),
-      urgency: sent ? 'none' : this.urgency(days)
+      ].filter(Boolean).join(' · ')
     };
-  }
-
-  /**
-   * Picks the colour of the days left.
-   *
-   * @param days - Days left, negative when the deadline has passed, or null without one
-   * @returns Red within a week, yellow within 30 days, green after that, else grey
-   */
-  private urgency(days: number | null): Urgency {
-    if (days === null || days < 0) {
-      return 'none';
-    }
-    if (days <= 7) {
-      return 'urgent';
-    }
-    return days <= 30 ? 'soon' : 'later';
-  }
-
-  /**
-   * Words the time left until a deadline.
-   *
-   * @param days - Days left, negative when the deadline has passed, or null without one
-   * @returns Text such as "12 days left"
-   */
-  private countdown(days: number | null): string {
-    if (days === null) {
-      return this.t.t('fly_away.no_deadline');
-    }
-    if (days < 0) {
-      return this.t.t('fly_away.passed');
-    }
-    if (days === 0) {
-      return this.t.t('fly_away.today');
-    }
-    return days === 1 ? this.t.t('fly_away.day_left') : this.t.t('fly_away.days_left').replace('{n}', String(days));
   }
 }

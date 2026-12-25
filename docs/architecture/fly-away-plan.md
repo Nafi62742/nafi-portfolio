@@ -25,10 +25,10 @@ University B · Canada                     Researching
 ```
 
 - Four tabs show the same kind of list. The nearest deadline is at the top; past deadlines and finished entries go to the bottom.
-- Clicking a row, or **Add**, opens the same form. Delete is inside the form and asks for confirmation.
+- Tapping a row opens its details page. **Edit** (on the row or the details page) and **Add** open the same form. Delete is inside the form and asks for confirmation.
 - Every row says how many days are left. Only that text has colour: green over 30 days, yellow within 30, red within 7, and grey when there is no deadline, it has passed, or the entry was already submitted.
 - Plain rows using the existing `var(--…)` colours, so light and dark both work. No cards, charts, dashboard or animations.
-- An entry with research has an **Info** link to its own subpages (`/fly-away/<id>/professors` and so on). Each fact has a title, a short text and its source link. The menu has two rows, the groups and the subpages of the open group, and shows only what has content:
+- The details page shows the entry's fields, checklist and notes. An entry with research also has its own subpages there (`/fly-away/<id>/professors` and so on). Each fact has a title, a short text and its source link. The menu has two rows, the groups and the subpages of the open group, and shows only what has content:
 
 | Group | Subpages |
 |---|---|

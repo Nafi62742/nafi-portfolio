@@ -353,6 +353,8 @@ export interface TranslationSchema {
     days_left:                string;
     no_deadline:              string;
     open_link:                string;
+    edit:                     string;
+    website:                  string;
     info:                     string;
     all_entries:              string;
     not_found:                string;
@@ -755,10 +757,12 @@ export const EN: TranslationSchema = {
     days_left:                '{n} days left',
     no_deadline:              'No deadline',
     open_link:                'Open the link of',
+    edit:                     'Edit',
+    website:                  'Open website',
     info:                     'Info',
     all_entries:              'All entries',
     not_found:                'This entry is not saved in this browser.',
-    no_info:                  'No info yet. Import a file that has it.',
+    no_info:                  'No research for this entry yet.',
     group_eligibility:        'Eligibility',
     group_process:            'Process',
     group_program:            'Program',

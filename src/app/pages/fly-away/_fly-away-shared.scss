@@ -2,6 +2,11 @@
 
 .fly-end { margin-left: auto; }
 
+/* Phones, where the list and the menus change shape. */
+@mixin phone {
+  @media (max-width: 539px) { @content; }
+}
+
 /* ── Buttons ── */
 .fly-text-btn,
 .fly-tab {
@@ -17,9 +22,12 @@
   cursor: pointer;
 
   &:hover { color: var(--text-primary); }
+
+  @include phone { min-height: 2.75rem; }
 }
 
-a.fly-text-btn {
+a.fly-text-btn,
+a.fly-tab {
   display: inline-flex;
   align-items: center;
 }
@@ -60,6 +68,13 @@ a.fly-text-btn {
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
+
+  @include phone { min-height: 2.75rem; }
+}
+
+.fly-checked {
+  color: var(--text-muted);
+  text-decoration: line-through;
 }
 
 .fly-message {

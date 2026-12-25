@@ -9,9 +9,12 @@ describe('FlyAwayListComponent', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 21, 12) });
     localStorage.clear();
+    // jsdom has no layout, so it cannot scroll.
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.useRealTimers();
     localStorage.clear();
   });
@@ -35,8 +38,8 @@ describe('FlyAwayListComponent', () => {
     await fixture.whenStable();
 
     const page: HTMLElement = fixture.nativeElement;
-    const texts: Array<string> = [...page.querySelectorAll('.fly-row .fly-side:not(.fly-meta)')]
-      .map((label: Element) => `${label.textContent}: ${[...label.classList].find((name: string) => name !== 'fly-side')}`);
+    const texts: Array<string> = [...page.querySelectorAll('.fly-row .fly-due')]
+      .map((label: Element) => `${label.textContent}: ${[...label.classList].find((name: string) => name !== 'fly-due')}`);
     expect(texts).toEqual([
       'Due today: fly-urgent',
       '1 day left: fly-urgent',
