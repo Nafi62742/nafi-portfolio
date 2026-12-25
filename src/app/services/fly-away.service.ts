@@ -44,6 +44,9 @@ export class FlyAwayService {
   /** Every built-in and saved entry, in no particular order. */
   public readonly items = this._items.asReadonly();
 
+  /** How far the list was scrolled when another page or the form opened. */
+  public listScroll: number = 0;
+
   /**
    * Lists the entries of one kind: upcoming deadlines first (nearest at the
    * top), then entries without a deadline, passed deadlines, and sent ones.

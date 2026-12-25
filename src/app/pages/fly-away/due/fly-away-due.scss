@@ -1,0 +1,15 @@
+/* The --due-* colours are set in fly-away.scss. */
+.fly-due {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fly-urgent { color: var(--due-urgent); }
+.fly-soon   { color: var(--due-soon); }
+.fly-later  { color: var(--due-later); }
+
+.fly-none {
+  color: var(--text-secondary);
+  font-weight: 400;
+}

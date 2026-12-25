@@ -1,4 +1,4 @@
-@use '../fly-away-shared';
+@use '../fly-away-shared' as *;
 
 .fly-info-title {
   margin: 0.5rem 0.5rem 0;
@@ -8,12 +8,101 @@
 }
 
 .fly-info-org {
-  margin: 0.2rem 0.5rem 1rem;
+  margin: 0.2rem 0.5rem 0;
   color: var(--text-secondary);
   font-size: 0.875rem;
 }
 
-.fly-sections { border-bottom: 1px solid var(--border-color); }
+/* ── Summary ── */
+.fly-state {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0.4rem 0.5rem 0;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+
+.fly-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 1rem 0.5rem 0;
+
+  dt {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+  }
+
+  dd {
+    margin: 0.1rem 0 0;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.fly-info-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0.5rem;
+}
+
+.fly-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--text-muted);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover { background: var(--highlight-bg); }
+
+  @include phone {
+    flex: 1;
+    min-height: 2.75rem;
+  }
+}
+
+.fly-fold {
+  padding: 0 0.5rem;
+  border-top: 1px solid var(--border-color);
+
+  summary {
+    padding: 0.75rem 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  p {
+    margin: 0 0 0.9rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+}
+
+.fly-tick {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* ── Research ── */
+.fly-sections {
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
 
 .fly-links {
   display: flex;
@@ -23,6 +112,15 @@
   a {
     display: inline-flex;
     align-items: center;
+  }
+
+  /* One line that scrolls sideways when a menu is too long */
+  @include phone {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    a { flex-shrink: 0; }
   }
 }
 

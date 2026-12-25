@@ -1,18 +1,35 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, ParamMap, RouterLink } from '@angular/router';
 
-import { FLY_AWAY_GROUPS, FlyAwayGroup, FlyAwayInfo, FlyAwayItem, FlyAwaySection } from '@models/fly-away.models';
+import {
+  FLY_AWAY_GROUPS,
+  FlyAwayChecklistItem,
+  FlyAwayDraft,
+  FlyAwayGroup,
+  FlyAwayInfo,
+  FlyAwayItem,
+  FlyAwaySection
+} from '@models/fly-away.models';
+import { FlyAwayDueComponent } from '@pages/fly-away/due/fly-away-due';
 import { FlyAwayService } from '@services/fly-away.service';
 import { TranslateService } from '@services/translate.service';
+import { formatIsoDate } from '@utils/date.util';
+
+/** A labelled value in the summary of an entry. */
+interface FlyAwayDetail {
+  label: string;
+  value: string;
+}
 
 /**
- * Research about one application: a row of groups, and the sub-pages of the
- * open group. The content ships with the site or comes from an imported file.
+ * The details of one entry: a summary of its fields, then its research as a row
+ * of groups and the sub-pages of the open group. The research ships with the
+ * site or comes from an imported file.
  */
 @Component({
     selector: 'app-fly-away-info',
-    imports: [RouterLink],
+    imports: [RouterLink, FlyAwayDueComponent],
     templateUrl: './fly-away-info.html',
     styleUrl: './fly-away-info.scss'
 })
@@ -24,6 +41,27 @@ export class FlyAwayInfoComponent {
   /** The entry in the URL, or undefined when this browser does not have it. */
   public readonly item = computed<FlyAwayItem | undefined>(() =>
     this.flyAway.items().find((item: FlyAwayItem) => item.id === this.params()?.get('id')));
+
+  /** The filled-in fields, with their labels. */
+  public readonly details = computed<Array<FlyAwayDetail>>(() => {
+    const item: FlyAwayItem | undefined = this.item();
+    if (!item) {
+      return [];
+    }
+    const fields: Array<[string, string | null]> = [
+      ['deadline', item.deadline && formatIsoDate(item.deadline)],
+      ['opens_on', item.opensOn && formatIsoDate(item.opensOn)],
+      ['country', item.country],
+      ['intake', item.intake],
+      ['amount_' + item.kind, item.amount]
+    ];
+    return fields.flatMap(([key, value]: [string, string | null]) =>
+      value ? [{ label: this.t.t('fly_away.' + key), value }] : []);
+  });
+
+  /** Number of finished checklist lines. */
+  public readonly doneCount = computed<number>(() =>
+    this.item()?.checklist.filter((check: FlyAwayChecklistItem) => check.done).length ?? 0);
 
   /** Menu groups, without the sections and groups that have no content. */
   public readonly groups = computed<Array<FlyAwayGroup>>(() =>
@@ -54,6 +92,22 @@ export class FlyAwayInfoComponent {
 
   /** Result of the last copy, read out by screen readers. */
   public readonly message = signal<string | null>(null);
+
+  constructor() {
+    afterNextRender(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  }
+
+  /**
+   * Ticks or clears a checklist line and saves the entry.
+   *
+   * @param item - Entry that has the line
+   * @param index - Position of the line
+   */
+  public toggleCheck(item: FlyAwayItem, index: number): void {
+    const draft: FlyAwayDraft = structuredClone(item);
+    draft.checklist[index].done = !draft.checklist[index].done;
+    this.message.set(this.flyAway.save(draft, item.id) ? null : this.t.t('fly_away.save_failed'));
+  }
 
   /**
    * Copies part of a draft email.

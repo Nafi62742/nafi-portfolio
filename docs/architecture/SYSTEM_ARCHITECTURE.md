@@ -133,7 +133,7 @@ portfolio/
             ├── hero/ about/ experience/ projects/ runmate/ publications/ education/ contact/
             ├── projects/project-details/         ← /project/:slug
             ├── publications/publication-details/ ← /publication/:slug
-            ├── fly-away/      ← private application, scholarship + migration tracker (own header; list/ and info/ subpages)
+            ├── fly-away/      ← private application, scholarship + migration tracker (own header; list/, info/ and the shared due/ label)
             └── workstation/   ← isolated PC-build lab (own navbar, footer, i18n, 4 child routes)
 ```
 
@@ -153,8 +153,8 @@ Defined in `src/app/routing/app.routes.ts`; path strings come from `AppRoutes` i
 | `workstation/specs`          | `WorkstationSpecsComponent`       | Hardware matrix |
 | `workstation/pressure`       | `WorkstationPressureComponent`    | Chassis pressure / CFM |
 | `workstation/benchmarks`     | `WorkstationBenchmarksComponent`  | Build/AI/thermal benchmarks |
-| `fly-away`                   | `FlyAwayComponent`                | Private application, scholarship and migration tracker (list and form) |
-| `fly-away/:id/:section`      | `FlyAwayInfoComponent`            | Research about one entry, such as costs, professors, draft emails or visa points. `:section` is optional |
+| `fly-away`                   | `FlyAwayComponent`                | Private application, scholarship, professor and migration tracker (list and form). `?tab=` is the open tab, `?edit=<id>` opens the form |
+| `fly-away/:id/:section`      | `FlyAwayInfoComponent`            | Details of one entry: its fields, checklist and notes, then research such as costs, professors, draft emails or visa points. `:section` is optional |
 | `pc_config`                  | → `workstation`                   | Legacy alias |
 | `**`                         | → `''`                            | Catch-all |
 
@@ -290,8 +290,9 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 A private tracker for university applications, scholarships, professors and skilled migration, reached by URL or by the faint plane icon in the footer. The plan, including the later Supabase login and sync, is in [fly-away-plan.md](./fly-away-plan.md).
 
 - **Shell:** `pages/fly-away/fly-away.*` has the header and the router outlet. It sets a `noindex` robots tag while open and restores the old one on leaving.
-- **List and form:** `pages/fly-away/list/` shows either the list (one tab per `FLY_AWAY_KINDS`) or the form, depending on the `draft` signal. Each row says how many days are left, in green, yellow, red or grey.
-- **Info subpages:** `pages/fly-away/info/` shows an entry's `info` array, one section per URL. `FLY_AWAY_GROUPS` sets the two-row menu, and only sections with content are shown. Draft emails have copy buttons. The list shows an "Info" link only for entries that have some. This content ships with the site or is imported, not typed: the form keeps it but does not edit it.
+- **List and form:** `pages/fly-away/list/` shows either the list (one tab per `FLY_AWAY_KINDS`) or the form, depending on the `draft` signal. The open tab is in the URL (`?tab=`), so Back returns to it, and `FlyAwayService.listScroll` returns to the same place in the list. Tapping a row opens its details page, and its **Edit** button opens the form. Each row says how many days are left, in green, yellow, red or grey (`due/fly-away-due.ts`, shared with the details page).
+- **Phone layout (under 540px):** the `phone` mixin in `_fly-away-shared.scss`. Rows stack in one column, the tabs stick to the top, Add floats at the bottom right, and Save sticks to the bottom of the form.
+- **Details page:** `pages/fly-away/info/` shows an entry's filled-in fields, Edit and website buttons, a checklist that can be ticked there, and notes. Edit opens the form with `?edit=<id>`, and Save or Cancel returns to the details. Below that is the entry's `info` array, one section per URL. `FLY_AWAY_GROUPS` sets the two-row menu, and only sections with content are shown. Draft emails have copy buttons. This content ships with the site or is imported, not typed: the form keeps it but does not edit it.
 - **Import files** hold personal data, so they live in the git-ignored `private/` folder.
 - **Built-in entries:** general research ships with the site in `pages/fly-away/data/`, with one file for each tab (universities, scholarships, professors, migration), joined in `fly-away-entries.ts` and built with the helpers in `fly-away-builder.ts`, so a new device is not empty. `FlyAwayService` merges it with the saved entries by `id`: edits are saved locally, while the shipped research is always the latest. Deleted ones are remembered in `localStorage['fly-away-hidden']`. Export leaves out entries that were not edited. Specs replace the data through the `FLY_AWAY_BUILT_IN` token.
 - **State:** `FlyAwayService` keeps every added or edited entry in `localStorage['fly-away-items']`. Nothing is sent to a server, so there is no login. Each change re-reads storage first, so two open tabs don't overwrite each other.
@@ -371,5 +372,5 @@ A private tracker for university applications, scholarships, professors and skil
 - **Supabase document is fetched but unused.** `PortfolioService.remoteDocument` is set by `hydrateFromSupabase()`, but no getter reads it — the page always renders the hard-coded data. In addition, `seed.sql` uses keys `skillCategories` / `experiences` / `profile`, while `RemotePortfolioDocument` expects `skills` / `experience`. Align the keys before wiring the getters to the remote document.
 - **Navigation lists drift:** navbar, `ScrollService.sections` and the scroll rail each keep their own section list (e.g. `runmate` and `education` are not in `ScrollService.sections`, so the navbar never highlights them).
 - **Hard-coded keys:** the Web3Forms access key and the Supabase publishable key are committed in source. Both are public-by-design, but rotate them if abuse appears.
-- **Test coverage is thin.** Vitest runs through `@angular/build:unit-test` in jsdom (`npm test`, `npm run test:ci`, config in `tsconfig.spec.json` and the `test` target in `angular.json`). Specs cover `PortfolioService` slugs, the `WorkstationService` stage/apply flow, `FlyAwayService`, the Fly Away list, the date helpers and the contact form's success and error states. Other pages and the canvas components have none.
+- **Test coverage is thin.** Vitest runs through `@angular/build:unit-test` in jsdom (`npm test`, `npm run test:ci`, config in `tsconfig.spec.json` and the `test` target in `angular.json`). Specs cover `PortfolioService` slugs, the `WorkstationService` stage/apply flow, `FlyAwayService`, the Fly Away list and its navigation, the date helpers and the contact form's success and error states. Other pages and the canvas components have none.
 - **`docs/googlec54f809aee227ae7.html`** is a stray copy of the Search Console token; only `src/googlec54f809aee227ae7.html` is served.

@@ -1,5 +1,5 @@
 /* Fly Away — one column of plain rows. Only the days left have colour. */
-@use './fly-away-shared';
+@use './fly-away-shared' as *;
 
 :host {
   --due-urgent: #b91c1c;
@@ -23,6 +23,8 @@
   max-width: 720px;
   margin: 0 auto;
   padding: 1.25rem 1.25rem 3rem;
+
+  @include phone { padding: 0.5rem 1rem 2rem; }
 }
 
 .fly-header {
@@ -31,6 +33,8 @@
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 2rem;
+
+  @include phone { margin-bottom: 0.25rem; }
 }
 
 .fly-title {
