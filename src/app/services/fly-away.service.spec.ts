@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
-import { FlyAwayDraft, FlyAwayItem } from '@models/fly-away.models';
-import { FLY_AWAY_UNIVERSITIES } from '@pages/fly-away/data/fly-away-universities';
+import { FLY_AWAY_KINDS, FlyAwayDraft, FlyAwayItem, FlyAwayKind } from '@models/fly-away.models';
+import { FLY_AWAY_ENTRIES } from '@pages/fly-away/data/fly-away-entries';
 import { FLY_AWAY_BUILT_IN, FLY_AWAY_STORAGE_KEY, FlyAwayService } from '@services/fly-away.service';
 import { isIsoDate } from '@utils/date.util';
 
@@ -166,21 +166,24 @@ describe('FlyAwayService', () => {
     expect(reload().items()[0].info).toEqual([]);
   });
 
-  describe('with the built-in universities', () => {
-    const [first]: ReadonlyArray<FlyAwayItem> = FLY_AWAY_UNIVERSITIES;
+  describe('with the built-in entries', () => {
+    const [first]: ReadonlyArray<FlyAwayItem> = FLY_AWAY_ENTRIES;
 
     beforeEach(() => {
-      service = reload(FLY_AWAY_UNIVERSITIES);
+      service = reload(FLY_AWAY_ENTRIES);
     });
 
     it('shows them without an import, with valid ids, dates and links', () => {
-      expect(service.items()).toEqual(FLY_AWAY_UNIVERSITIES);
-      expect(new Set(FLY_AWAY_UNIVERSITIES.map((item: FlyAwayItem) => item.id)).size).toBe(FLY_AWAY_UNIVERSITIES.length);
-      for (const item of FLY_AWAY_UNIVERSITIES) {
+      expect(service.items()).toEqual(FLY_AWAY_ENTRIES);
+      expect(new Set(FLY_AWAY_ENTRIES.map((item: FlyAwayItem) => item.id)).size).toBe(FLY_AWAY_ENTRIES.length);
+      for (const item of FLY_AWAY_ENTRIES) {
         expect(item.deadline === null || isIsoDate(item.deadline)).toBe(true);
         expect(item.info.every(info => info.link === null || URL.canParse(info.link))).toBe(true);
-        expect(item.info.every(info => info.mail === null)).toBe(true);
+        expect(item.info.length).toBeGreaterThan(0);
+        // The repo is public, so email templates must never name a recipient.
+        expect(item.info.every(info => !info.mail?.to && !info.mail?.body.includes('@'))).toBe(true);
       }
+      expect(FLY_AWAY_KINDS.every((kind: FlyAwayKind) => service.listByKind(kind, now).length > 0)).toBe(true);
     });
 
     it('keeps edits and own research, and refreshes the shipped research', () => {
@@ -188,9 +191,9 @@ describe('FlyAwayService', () => {
       const outdated = { ...first.info[0], text: 'Old text' };
       service.save({ ...first, status: 'preparing', info: [outdated, own] }, first.id);
 
-      service = reload(FLY_AWAY_UNIVERSITIES);
+      service = reload(FLY_AWAY_ENTRIES);
       const edited: FlyAwayItem | undefined = service.items().find((item: FlyAwayItem) => item.id === first.id);
-      expect(service.items()).toHaveLength(FLY_AWAY_UNIVERSITIES.length);
+      expect(service.items()).toHaveLength(FLY_AWAY_ENTRIES.length);
       expect(edited?.status).toBe('preparing');
       expect(edited?.info).toEqual([...first.info, own]);
     });
@@ -199,8 +202,8 @@ describe('FlyAwayService', () => {
       service.save({ ...first, status: 'preparing' }, first.id);
       expect(service.remove(first.id)).toBe(true);
 
-      service = reload(FLY_AWAY_UNIVERSITIES);
-      expect(service.items()).toHaveLength(FLY_AWAY_UNIVERSITIES.length - 1);
+      service = reload(FLY_AWAY_ENTRIES);
+      expect(service.items()).toHaveLength(FLY_AWAY_ENTRIES.length - 1);
       expect(service.items().some((item: FlyAwayItem) => item.id === first.id)).toBe(false);
     });
 

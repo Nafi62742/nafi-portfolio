@@ -1,51 +1,10 @@
-import { FlyAwayInfo, FlyAwayItem, FlyAwaySection } from '@models/fly-away.models';
-
-/**
- * University research that ships with the site, so Fly Away is not empty on a
- * new device. The repo is public: keep only general facts here, never grades,
- * scores, notes, contacts or draft emails. Those belong in a private import file.
- */
+import { FlyAwayInfo, FlyAwayItem } from '@models/fly-away.models';
+import { entry, fact } from '@pages/fly-away/data/fly-away-builder';
 
 /** When the facts were last checked, as an ISO timestamp. */
 const CHECKED_CANADA: string = '2026-12-21T00:00:00.000Z';
 const CHECKED_GERMANY: string = '2026-12-25T00:00:00.000Z';
 const CHECKED_AUSTRALIA: string = '2026-12-25T00:00:00.000Z';
-
-/** The fields that differ between the universities. */
-type University = Pick<
-  FlyAwayItem,
-  'id' | 'name' | 'organisation' | 'country' | 'intake' | 'opensOn' | 'deadline' | 'amount' | 'link' | 'info' | 'updatedAt'
-> & { documents: Array<string> };
-
-/**
- * Builds one researched fact.
- *
- * @param section - Sub-page it belongs to
- * @param title - Short heading
- * @param text - The fact
- * @param link - Page it comes from, or null
- * @returns The fact
- */
-function fact(section: FlyAwaySection, title: string, text: string, link: string | null = null): FlyAwayInfo {
-  return { section, title, text, link, mail: null };
-}
-
-/**
- * Builds a full entry with nothing started yet.
- *
- * @param university - The researched fields
- * @returns The entry
- */
-function entry({ documents, ...fields }: University): FlyAwayItem {
-  return {
-    ...fields,
-    kind: 'application',
-    status: 'researching',
-    checklist: documents.map((label: string) => ({ label, done: false })),
-    notes: null,
-    createdAt: fields.updatedAt
-  };
-}
 
 const IRCC: string = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada';
 const WINDSOR: string = 'https://www.uwindsor.ca';
@@ -108,10 +67,11 @@ const MEMORIAL_FACULTY: string = `${MEMORIAL}/computerscience/our-people/faculty
 const MEMORIAL_RECRUITING: string = `${MEMORIAL}/computerscience/graduate-students/info-for-applicants/current-recruitment/`;
 const WINDSOR_CALENDAR: string = `${WINDSOR}/secretariat/sites/uwindsor.ca.secretariat/files/graduate_calendar_spring_2026.pdf`;
 
-/** Every built-in university program. Ids are part of the URL and of saved edits, so don't change them. */
+/** Built-in university programs. */
 export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
   entry({
     id: 'windsor-msc-ai',
+    kind: 'application',
     name: 'MSc in Computer Science (AI stream)',
     organisation: 'University of Windsor',
     country: 'Canada',
@@ -150,6 +110,7 @@ export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
   }),
   entry({
     id: 'windsor-mac',
+    kind: 'application',
     name: 'Master of Applied Computing',
     organisation: 'University of Windsor',
     country: 'Canada',
@@ -171,6 +132,7 @@ export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
   }),
   entry({
     id: 'memorial-msc-thesis',
+    kind: 'application',
     name: 'MSc in Computer Science (thesis)',
     organisation: 'Memorial University',
     country: 'Canada',
@@ -200,6 +162,7 @@ export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
   }),
   entry({
     id: 'memorial-msc-course',
+    kind: 'application',
     name: 'MSc in Computer Science (course)',
     organisation: 'Memorial University',
     country: 'Canada',
@@ -222,6 +185,7 @@ export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
   }),
   entry({
     id: 'hildesheim-msc-data-analytics',
+    kind: 'application',
     name: 'International Master in Data Analytics',
     organisation: 'University of Hildesheim',
     country: 'Germany',
@@ -254,6 +218,7 @@ export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
   }),
   entry({
     id: 'curtin-master-of-computing',
+    kind: 'application',
     name: 'Master of Computing',
     organisation: 'Curtin University',
     country: 'Australia',
@@ -287,6 +252,7 @@ export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
   }),
   entry({
     id: 'wollongong-master-of-computer-science',
+    kind: 'application',
     name: 'Master of Computer Science',
     organisation: 'University of Wollongong',
     country: 'Australia',

@@ -1,5 +1,5 @@
 /** The lists on the Fly Away page, in tab order. */
-export const FLY_AWAY_KINDS = ['application', 'scholarship', 'migration'] as const;
+export const FLY_AWAY_KINDS = ['application', 'scholarship', 'professor', 'migration'] as const;
 
 /** One of the lists. */
 export type FlyAwayKind = (typeof FLY_AWAY_KINDS)[number];
@@ -7,7 +7,7 @@ export type FlyAwayKind = (typeof FLY_AWAY_KINDS)[number];
 /** Every status an entry can have, in the order the form lists them. */
 export const FLY_AWAY_STATUSES = ['researching', 'preparing', 'submitted', 'accepted', 'rejected'] as const;
 
-/** Progress of an application or scholarship. */
+/** Progress of an entry. */
 export type FlyAwayStatus = (typeof FLY_AWAY_STATUSES)[number];
 
 /** One document or task to finish before applying. */
@@ -70,7 +70,7 @@ export interface FlyAwayDraft {
   info:         Array<FlyAwayInfo>;
 }
 
-/** A saved application, scholarship or migration option. Timestamps are ISO strings. */
+/** A saved application, scholarship, professor or migration option. Timestamps are ISO strings. */
 export interface FlyAwayItem extends FlyAwayDraft {
   id:        string;
   name:      string;

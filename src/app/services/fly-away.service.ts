@@ -13,7 +13,7 @@ import {
   FlyAwaySection,
   FlyAwayStatus
 } from '@models/fly-away.models';
-import { FLY_AWAY_UNIVERSITIES } from '@pages/fly-away/data/fly-away-universities';
+import { FLY_AWAY_ENTRIES } from '@pages/fly-away/data/fly-away-entries';
 import { daysUntil, isIsoDate } from '@utils/date.util';
 
 /** localStorage key that holds every entry as a JSON array. */
@@ -25,15 +25,15 @@ export const FLY_AWAY_HIDDEN_KEY: string = 'fly-away-hidden';
 /** Entries that ship with the site. Tests replace them with their own. */
 export const FLY_AWAY_BUILT_IN = new InjectionToken<ReadonlyArray<FlyAwayItem>>('FLY_AWAY_BUILT_IN', {
   providedIn: 'root',
-  factory: (): ReadonlyArray<FlyAwayItem> => FLY_AWAY_UNIVERSITIES
+  factory: (): ReadonlyArray<FlyAwayItem> => FLY_AWAY_ENTRIES
 });
 
 /** Statuses that need no more work before the deadline. */
 const SENT_STATUSES: ReadonlyArray<FlyAwayStatus> = ['submitted', 'accepted', 'rejected'];
 
 /**
- * Stores the applications, scholarships and migration options of the Fly Away page.
- * The university research ships with the site. Everything added or edited lives
+ * Stores the applications, scholarships, professors and migration options of the
+ * Fly Away page. The general research ships with the site. Everything added or edited lives
  * only in this browser's localStorage; nothing is sent anywhere.
  */
 @Injectable({ providedIn: 'root' })
