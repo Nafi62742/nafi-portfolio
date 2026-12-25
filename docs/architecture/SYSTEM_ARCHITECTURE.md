@@ -287,13 +287,13 @@ A self-contained interactive "PC build lab" for the author's desktop, unrelated 
 
 ## Fly Away (`/fly-away`)
 
-A private tracker for university applications, scholarships and skilled migration, reached by URL or by the faint plane icon in the footer. The plan, including the later Supabase login and sync, is in [fly-away-plan.md](./fly-away-plan.md).
+A private tracker for university applications, scholarships, professors and skilled migration, reached by URL or by the faint plane icon in the footer. The plan, including the later Supabase login and sync, is in [fly-away-plan.md](./fly-away-plan.md).
 
 - **Shell:** `pages/fly-away/fly-away.*` has the header and the router outlet. It sets a `noindex` robots tag while open and restores the old one on leaving.
 - **List and form:** `pages/fly-away/list/` shows either the list (one tab per `FLY_AWAY_KINDS`) or the form, depending on the `draft` signal. Each row says how many days are left, in green, yellow, red or grey.
 - **Info subpages:** `pages/fly-away/info/` shows an entry's `info` array, one section per URL. `FLY_AWAY_GROUPS` sets the two-row menu, and only sections with content are shown. Draft emails have copy buttons. The list shows an "Info" link only for entries that have some. This content ships with the site or is imported, not typed: the form keeps it but does not edit it.
 - **Import files** hold personal data, so they live in the git-ignored `private/` folder.
-- **Built-in universities:** general research on seven programs (Windsor, Memorial, Hildesheim, Curtin, Wollongong) ships with the site in `pages/fly-away/data/fly-away-universities.ts`, so a new device is not empty. `FlyAwayService` merges it with the saved entries by `id`: edits are saved locally, while the shipped research is always the latest. Deleted ones are remembered in `localStorage['fly-away-hidden']`. Export leaves out entries that were not edited. Specs replace the data through the `FLY_AWAY_BUILT_IN` token.
+- **Built-in entries:** general research ships with the site in `pages/fly-away/data/`, with one file for each tab (universities, scholarships, professors, migration), joined in `fly-away-entries.ts` and built with the helpers in `fly-away-builder.ts`, so a new device is not empty. `FlyAwayService` merges it with the saved entries by `id`: edits are saved locally, while the shipped research is always the latest. Deleted ones are remembered in `localStorage['fly-away-hidden']`. Export leaves out entries that were not edited. Specs replace the data through the `FLY_AWAY_BUILT_IN` token.
 - **State:** `FlyAwayService` keeps every added or edited entry in `localStorage['fly-away-items']`. Nothing is sent to a server, so there is no login. Each change re-reads storage first, so two open tabs don't overwrite each other.
 - **Backup:** Export downloads a JSON file. Import merges by id and keeps whichever version was edited last.
 - **Privacy:** the repo is public. Never commit real entries, and don't list the URL in `robots.txt` or `sitemap.xml`.

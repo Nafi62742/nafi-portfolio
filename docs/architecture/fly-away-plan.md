@@ -13,7 +13,7 @@ The repo is public, so this file, the code and the SQL must never contain real a
 ```
 ← Portfolio            Fly Away                    ☾
 
-[ Applications ] [ Scholarships ] [ Migration ]  + Add
+[ Applications ] [ Scholarships ] [ Professors ] [ Migration ]  + Add
 
 MSc Data Analytics                      12 days left
 University A · Germany                      Preparing
@@ -24,7 +24,7 @@ University B · Canada                     Researching
                                     Export · Import
 ```
 
-- Three tabs show the same kind of list. The nearest deadline is at the top; past deadlines and finished entries go to the bottom.
+- Four tabs show the same kind of list. The nearest deadline is at the top; past deadlines and finished entries go to the bottom.
 - Clicking a row, or **Add**, opens the same form. Delete is inside the form and asks for confirmation.
 - Every row says how many days are left. Only that text has colour: green over 30 days, yellow within 30, red within 7, and grey when there is no deadline, it has passed, or the entry was already submitted.
 - Plain rows using the existing `var(--…)` colours, so light and dark both work. No cards, charts, dashboard or animations.
@@ -46,14 +46,14 @@ University B · Canada                     Researching
 
 All tabs use one model. Only the name is required.
 
-| Field | Application | Scholarship, Migration |
+| Field | Application | Scholarship, Professor, Migration |
 |---|---|---|
-| Name | Program | Scholarship name; visa or program |
-| Organisation | University | Provider; government office |
+| Name | Program | Scholarship name; professor; visa or program |
+| Organisation | University | Provider; university; government office |
 | Country | yes | yes |
 | Intake | such as "Winter 2027" | same; not shown for migration |
 | Opens on, Deadline | dates | dates |
-| Amount | Fees | Award; fees |
+| Amount | Fees | Award; funding; fees |
 | Link | Portal | Official page |
 | Status | Researching, Preparing, Submitted, Accepted, Rejected | same |
 | Checklist | Documents to prepare | same |
@@ -66,7 +66,7 @@ On import, the newer version of an entry wins, so an old file never overwrites l
 
 ## Part 1: without Supabase (built)
 
-Entries are saved in the browser (`localStorage`). There is no login, because nothing leaves the device. General research on seven university programs is built in, so anyone who opens `/fly-away` sees that, but never your edits, notes or added entries.
+Entries are saved in the browser (`localStorage`). There is no login, because nothing leaves the device. General research on universities, scholarships, contacting professors and skilled migration is built in, so anyone who opens `/fly-away` sees that, but never your edits, notes or added entries.
 
 Limits until Part 2: entries don't sync between phone and laptop, and clearing the browser's site data deletes them. **Export** saves a JSON backup and **Import** restores it.
 
@@ -77,7 +77,7 @@ Limits until Part 2: entries don't sync between phone and laptop, and clearing t
 | Header | `src/app/pages/fly-away/fly-away.ts/.html/.scss` |
 | List and form | `src/app/pages/fly-away/list/` and its spec |
 | Info subpages | `src/app/pages/fly-away/info/`, routes in `fly-away.routes.ts` |
-| Built-in university research (public, general facts only) | `src/app/pages/fly-away/data/fly-away-universities.ts` |
+| Built-in research (public, general facts only), one file per tab | `src/app/pages/fly-away/data/` |
 | Import files (personal, git-ignored) | `private/` |
 | Lazy route | `FLY_AWAY` in `src/app/utils/constants.ts`, `src/app/routing/app.routes.ts` |
 | Hide the portfolio navbar and footer | `src/app/app.component.ts/.html`: `isIsolatedPage` covers both areas |
@@ -101,7 +101,7 @@ This adds sync between devices and a login. It uses the Supabase project the sit
    create table if not exists public.fly_away_items (
      id           uuid primary key default gen_random_uuid(),
      user_id      uuid not null default auth.uid() references auth.users (id) on delete cascade,
-     kind         text not null check (kind in ('application', 'scholarship', 'migration')),
+     kind         text not null check (kind in ('application', 'scholarship', 'professor', 'migration')),
      name         text not null check (char_length(trim(name)) between 1 and 200),
      organisation text,
      country      text,

@@ -27,8 +27,8 @@ interface FlyAwayRow {
 }
 
 /**
- * The lists (applications, scholarships and migration) and the form that adds
- * or edits an entry.
+ * The lists (applications, scholarships, professors and migration) and the form
+ * that adds or edits an entry.
  */
 @Component({
     selector: 'app-fly-away-list',

@@ -297,22 +297,28 @@ export interface TranslationSchema {
     back:                     string;
     tab_application:          string;
     tab_scholarship:          string;
+    tab_professor:            string;
     tab_migration:            string;
     add:                      string;
     add_application:          string;
     add_scholarship:          string;
+    add_professor:            string;
     add_migration:            string;
     edit_application:         string;
     edit_scholarship:         string;
+    edit_professor:           string;
     edit_migration:           string;
     empty_application:        string;
     empty_scholarship:        string;
+    empty_professor:          string;
     empty_migration:          string;
     name_application:         string;
     name_scholarship:         string;
+    name_professor:           string;
     name_migration:           string;
     organisation_application: string;
     organisation_scholarship: string;
+    organisation_professor:   string;
     organisation_migration:   string;
     country:                  string;
     intake:                   string;
@@ -320,6 +326,7 @@ export interface TranslationSchema {
     deadline:                 string;
     amount_application:       string;
     amount_scholarship:       string;
+    amount_professor:         string;
     amount_migration:         string;
     link:                     string;
     status:                   string;
@@ -692,22 +699,28 @@ export const EN: TranslationSchema = {
     back:                     'Portfolio',
     tab_application:          'Applications',
     tab_scholarship:          'Scholarships',
+    tab_professor:            'Professors',
     tab_migration:            'Migration',
     add:                      'Add',
     add_application:          'Add application',
     add_scholarship:          'Add scholarship',
+    add_professor:            'Add professor',
     add_migration:            'Add migration option',
     edit_application:         'Edit application',
     edit_scholarship:         'Edit scholarship',
+    edit_professor:           'Edit professor',
     edit_migration:           'Edit migration option',
     empty_application:        'No applications yet.',
     empty_scholarship:        'No scholarships yet.',
+    empty_professor:          'No professors yet.',
     empty_migration:          'No migration options yet.',
     name_application:         'Program',
     name_scholarship:         'Scholarship name',
+    name_professor:           'Professor',
     name_migration:           'Visa or program',
     organisation_application: 'University',
     organisation_scholarship: 'Provider',
+    organisation_professor:   'University',
     organisation_migration:   'Government office',
     country:                  'Country',
     intake:                   'Intake',
@@ -715,6 +728,7 @@ export const EN: TranslationSchema = {
     deadline:                 'Deadline',
     amount_application:       'Fees',
     amount_scholarship:       'Award',
+    amount_professor:         'Funding',
     amount_migration:         'Fees',
     link:                     'Link',
     status:                   'Status',
