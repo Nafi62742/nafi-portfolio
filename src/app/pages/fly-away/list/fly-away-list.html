@@ -87,30 +87,30 @@
   </form>
 } @else {
   <div class="fly-toolbar">
-    @for (option of kinds; track option) {
-      <button type="button" class="fly-tab" [class.fly-active]="kind() === option"
-              [attr.aria-pressed]="kind() === option" (click)="selectKind(option)">
-        {{ t.t('fly_away.tab_' + option) }}
-      </button>
-    }
-    <button type="button" class="fly-primary fly-end" (click)="add()">+ {{ t.t('fly_away.add') }}</button>
+    <div class="fly-tabs">
+      @for (option of kinds; track option) {
+        <button type="button" class="fly-tab" [class.fly-active]="kind() === option"
+                [attr.aria-pressed]="kind() === option" (click)="selectKind(option)">
+          {{ t.t('fly_away.tab_' + option) }}
+        </button>
+      }
+    </div>
+    <button type="button" class="fly-primary fly-add" (click)="add()">+ {{ t.t('fly_away.add') }}</button>
   </div>
 
   <ul class="fly-list">
     @for (row of rows(); track row.item.id) {
       <li class="fly-row">
-        <button type="button" class="fly-row-main" (click)="edit(row.item)">
+        <a class="fly-row-main" [routerLink]="['/fly-away', row.item.id]" (click)="rememberScroll()">
           <span class="fly-name">{{ row.item.name }}</span>
-          <span [class]="'fly-side fly-' + row.urgency">{{ row.countdown }}</span>
           <span class="fly-meta">{{ row.meta }}</span>
-          <span class="fly-side fly-meta">{{ t.t('fly_away.status_' + row.item.status) }}</span>
-        </button>
-        @if (row.item.info.length) {
-          <a class="fly-text-btn" [routerLink]="['/fly-away', row.item.id]"
-             [attr.aria-label]="t.t('fly_away.info') + ': ' + row.item.name">{{ t.t('fly_away.info') }}</a>
-        }
+          <app-fly-away-due class="fly-row-due" [item]="row.item" />
+          <span class="fly-row-status">{{ t.t('fly_away.status_' + row.item.status) }}</span>
+        </a>
+        <button type="button" class="fly-text-btn" (click)="edit(row.item)"
+                [attr.aria-label]="t.t('fly_away.edit') + ': ' + row.item.name">{{ t.t('fly_away.edit') }}</button>
         @if (row.item.link) {
-          <a class="fly-text-btn" [href]="row.item.link" target="_blank" rel="noopener noreferrer"
+          <a class="fly-text-btn fly-row-link" [href]="row.item.link" target="_blank" rel="noopener noreferrer"
              [attr.aria-label]="t.t('fly_away.open_link') + ' ' + row.item.name">↗</a>
         }
       </li>

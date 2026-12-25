@@ -1,24 +1,68 @@
-<a routerLink="/fly-away" class="fly-text-btn">← {{ t.t('fly_away.all_entries') }}</a>
+<a routerLink="/fly-away" [queryParams]="{ tab: item()?.kind }" class="fly-text-btn fly-back">← {{ t.t('fly_away.all_entries') }}</a>
 
 @if (item(); as entry) {
   <h2 class="fly-info-title">{{ entry.name }}</h2>
-  <p class="fly-info-org">{{ entry.organisation }}</p>
+  @if (entry.organisation) {
+    <p class="fly-info-org">{{ entry.organisation }}</p>
+  }
+  <p class="fly-state">
+    <app-fly-away-due [item]="entry" />
+    <span>{{ t.t('fly_away.status_' + entry.status) }}</span>
+  </p>
 
-  <nav class="fly-sections" [attr.aria-label]="t.t('fly_away.info')">
-    <div class="fly-links">
-      @for (option of groups(); track option.name) {
-        <a class="fly-tab" [routerLink]="['/fly-away', entry.id, option.sections[0]]"
-           [class.fly-active]="group()?.name === option.name"
-           [attr.aria-current]="group()?.name === option.name ? 'true' : null">{{ t.t('fly_away.group_' + option.name) }}</a>
+  @if (details().length) {
+    <dl class="fly-details">
+      @for (detail of details(); track detail.label) {
+        <div>
+          <dt>{{ detail.label }}</dt>
+          <dd>{{ detail.value }}</dd>
+        </div>
       }
-    </div>
-    <div class="fly-links fly-sublinks">
-      @for (option of group()?.sections; track option) {
-        <a class="fly-text-btn" [routerLink]="['/fly-away', entry.id, option]" [class.fly-active]="section() === option"
-           [attr.aria-current]="section() === option ? 'page' : null">{{ t.t('fly_away.section_' + option) }}</a>
+    </dl>
+  }
+
+  <div class="fly-info-actions">
+    <a class="fly-outline" routerLink="/fly-away" [queryParams]="{ tab: entry.kind, edit: entry.id }" replaceUrl>{{ t.t('fly_away.edit') }}</a>
+    @if (entry.link) {
+      <a class="fly-outline" [href]="entry.link" target="_blank" rel="noopener noreferrer">{{ t.t('fly_away.website') }} ↗</a>
+    }
+  </div>
+
+  @if (entry.checklist.length) {
+    <details class="fly-fold">
+      <summary>{{ t.t('fly_away.checklist') }} · {{ doneCount() }}/{{ entry.checklist.length }} {{ t.t('fly_away.done') }}</summary>
+      @for (check of entry.checklist; track $index) {
+        <label class="fly-tick">
+          <input type="checkbox" [checked]="check.done" (change)="toggleCheck(entry, $index)" />
+          <span [class.fly-checked]="check.done">{{ check.label }}</span>
+        </label>
       }
-    </div>
-  </nav>
+    </details>
+  }
+  @if (entry.notes) {
+    <details class="fly-fold" open>
+      <summary>{{ t.t('fly_away.notes') }}</summary>
+      <p>{{ entry.notes }}</p>
+    </details>
+  }
+
+  @if (groups().length) {
+    <nav class="fly-sections" [attr.aria-label]="t.t('fly_away.info')">
+      <div class="fly-links">
+        @for (option of groups(); track option.name) {
+          <a class="fly-tab" [routerLink]="['/fly-away', entry.id, option.sections[0]]"
+             [class.fly-active]="group()?.name === option.name"
+             [attr.aria-current]="group()?.name === option.name ? 'true' : null">{{ t.t('fly_away.group_' + option.name) }}</a>
+        }
+      </div>
+      <div class="fly-links fly-sublinks">
+        @for (option of group()?.sections; track option) {
+          <a class="fly-text-btn" [routerLink]="['/fly-away', entry.id, option]" [class.fly-active]="section() === option"
+             [attr.aria-current]="section() === option ? 'page' : null">{{ t.t('fly_away.section_' + option) }}</a>
+        }
+      </div>
+    </nav>
+  }
 
   <ul class="fly-list">
     @for (info of entries(); track info) {

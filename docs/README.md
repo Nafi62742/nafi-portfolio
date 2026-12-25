@@ -11,9 +11,10 @@ Docs for the Nafi Ahmed portfolio (Angular 22 standalone, zoneless, deployed on 
 | [portfolio-design-system-and-architecture.pdf](./architecture/portfolio-design-system-and-architecture.pdf) | PDF export of the design system doc (regenerate with `npm run md:pdf -- docs/architecture/portfolio-design-system-and-architecture.md`) |
 | [ANGULAR_PROJECT_GUIDELINES.md](./architecture/ANGULAR_PROJECT_GUIDELINES.md) | Reusable blueprint: folder layout, code conventions, signals, typed i18n, reveal animations, feature checklist |
 | [keyvo-card-redesign-plan.md](./architecture/keyvo-card-redesign-plan.md) | Historical design analysis (Sept 2026) of the Keyvo website and the card redesign plan; the shipped result is described in the design system doc §5.3 |
-| [fly-away-plan.md](./architecture/fly-away-plan.md) | Plan for `/fly-away`, a private tracker for university applications and scholarships. Part 1 is built; it also has the steps for the later Supabase setup |
+| [fly-away-plan.md](./architecture/fly-away-plan.md) | Plan for `/fly-away`, a private tracker for university applications, scholarships, professors and skilled migration. Part 1 is built; it also has the steps for the later Supabase setup |
+| [astro-portfolio-plan.md](./architecture/astro-portfolio-plan.md) | Plan for a new portfolio in Astro with the same structure: decisions, folders, what to reuse and the build steps |
 
-Step-by-step agent recipes (create page / service / model, fix lint, pre-merge) live in [`../.agents/workflows/`](../.agents/workflows/).
+Step-by-step agent recipes (create page / service / model, fix lint, pre-merge, git workflow) live in [`../.agents/workflows/`](../.agents/workflows/).
 
 ## Research — `research/`
 

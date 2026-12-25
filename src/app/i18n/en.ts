@@ -214,6 +214,9 @@ export interface TranslationSchema {
     error_fallback:      string;
     or_reach:            string;
     location:            string;
+    view_address:        string;
+    hide_address:        string;
+    open_map:            string;
     channels_title:  string;
     channels_sla:    string;
     copied:          string;
@@ -353,6 +356,8 @@ export interface TranslationSchema {
     days_left:                string;
     no_deadline:              string;
     open_link:                string;
+    edit:                     string;
+    website:                  string;
     info:                     string;
     all_entries:              string;
     not_found:                string;
@@ -615,7 +620,10 @@ export const EN: TranslationSchema = {
     error_msg:           'Your message couldn\'t be sent. Please try again, or',
     error_fallback:      'message me on WhatsApp.',
     or_reach:            'Or reach me directly',
-    location:            '305-306, Pirerbag, Jhillpar, Mirpur, Dhaka',
+    location:            'Location',
+    view_address:        'View full address',
+    hide_address:        'Hide address',
+    open_map:            'Open map',
     channels_title:  'Direct Channels',
     channels_sla:    'Replies within 24h',
     copied:          'Copied!',
@@ -755,10 +763,12 @@ export const EN: TranslationSchema = {
     days_left:                '{n} days left',
     no_deadline:              'No deadline',
     open_link:                'Open the link of',
+    edit:                     'Edit',
+    website:                  'Open website',
     info:                     'Info',
     all_entries:              'All entries',
     not_found:                'This entry is not saved in this browser.',
-    no_info:                  'No info yet. Import a file that has it.',
+    no_info:                  'No research for this entry yet.',
     group_eligibility:        'Eligibility',
     group_process:            'Process',
     group_program:            'Program',

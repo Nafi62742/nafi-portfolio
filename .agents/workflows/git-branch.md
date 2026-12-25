@@ -1,56 +1,62 @@
 ---
-description: Git workflow — stage and commit changes after completing work
+description: Git workflow: one branch per task, merged into dev
 ---
 
-# Git Commit Workflow
+# Git Workflow
 
-Run this workflow after completing a task to properly stage and commit your work.
-
-> **Note**: This workflow does NOT push, merge, or create branches automatically. All git operations beyond committing require your explicit approval.
+Every task gets its own branch from `dev`, except small document-only changes, which are committed straight to `dev`. When it is finished, the agent merges it into `dev` and pushes `dev`. The owner merges `dev` into `live`, which is the only branch that deploys.
 
 ## Steps
 
-// turbo
-1. **Check for uncommitted changes** — see what files were modified:
+1. **Look at the starting point.** Note any uncommitted work that belongs to something else, and leave it alone:
 ```bash
-git status
+git fetch origin
+git status -sb
 ```
 
-2. **Review the diff** — confirm the changes look correct before staging:
+2. **Create the branch** from an up-to-date `dev`:
+```bash
+git switch dev
+git pull --ff-only origin dev
+git switch -c feature/<short-description>
+```
+
+3. **Do the task,** and update the docs it affects.
+
+4. **Check it.** Both must pass:
+```bash
+npm run lint
+npm run test:ci
+```
+
+5. **Commit only the task's own files,** by name. Don't use `git add .`:
 ```bash
 git diff
+git add <files>
+git commit -m "<what changed>"
 ```
 
-3. **Stage all changes**:
+6. **Merge into `dev` and push:**
 ```bash
-git add .
+git switch dev
+git pull --ff-only origin dev
+git merge --no-ff feature/<short-description>
+git push origin dev
 ```
 
-4. **Commit with a descriptive message** — you provide the commit message, or confirm a suggested one:
+7. **Delete the merged branch:**
 ```bash
-git commit -m "<descriptive commit message>"
+git branch -d feature/<short-description>
 ```
 
-Commit message format examples:
-- `feat: add testimonials section with EN labels`
-- `fix: remove relative imports in project-details component`
-- `refactor: add JSDoc to portfolio service methods`
-- `style: move inline styles to SCSS in contact component`
-- `docs: update workflow files for portfolio project`
+## Branch names
 
-## Branch Naming Convention
+Use a type and a short kebab-case description: `feature/fly-away-scholarships`, `bugfix/project-details-scroll`, `docs/git-workflow`.
 
-If you create a new branch manually, use this format: `feature/<short-description>`
+## Rules
 
-Examples:
-- `feature/add-testimonials`
-- `feature/fix-contact-form`
-- `bugfix/project-details-scroll`
-- `hotfix/vercel-routing`
-
-## Notes
-
-- Always branch from `dev`, never from `main` or another feature branch
-- Use kebab-case for branch names
-- Keep branch names short but descriptive
-- Pushing and creating pull requests must be done manually by you
+- Always branch from `dev`, never from `main` or another task's branch.
+- Never merge into or push to `live` or `main`, and never force-push.
+- If the merge has a conflict that isn't clearly yours to settle, stop and ask the owner.
+- Never commit `CLAUDE.md`, `private/` or `latex/private/`. They are git-ignored.
+- `CLAUDE.md` exists only on each computer. Older branches still track it, and git overwrites or deletes an ignored file when you switch to or from them. Copy it somewhere safe first.

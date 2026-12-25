@@ -8,3 +8,6 @@ latex/private/
 
 # Personal files for the Fly Away tracker (import files, backups). Never commit.
 /private/
+
+# Local agent instructions. Each computer keeps its own copy.
+/CLAUDE.md
