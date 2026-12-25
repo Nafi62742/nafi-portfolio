@@ -59,6 +59,23 @@ describe('ContactComponent', () => {
     vi.restoreAllMocks();
   });
 
+  it('keeps the full address and its map off the page until asked', () => {
+    const page: HTMLElement = fixture.nativeElement;
+    const button: HTMLButtonElement | null = page.querySelector('button.channel-action');
+    expect(page.innerHTML).toContain(component.area);
+    expect(page.innerHTML).not.toContain(component.fullAddress);
+    expect(page.innerHTML).not.toContain(component.mapLink);
+
+    button?.click();
+    fixture.detectChanges();
+    expect(page.innerHTML).toContain(component.fullAddress);
+    expect(page.innerHTML).toContain(component.mapLink);
+
+    button?.click();
+    fixture.detectChanges();
+    expect(page.innerHTML).not.toContain(component.fullAddress);
+  });
+
   it('does not send anything while a field is empty', () => {
     component.name = 'Only a name';
 

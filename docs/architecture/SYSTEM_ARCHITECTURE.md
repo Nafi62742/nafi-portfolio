@@ -232,6 +232,9 @@ Project screenshots are resolved with `getProjectScreenshots(key)` from the gene
 - `trackEvent(eventType, target)` — fire-and-forget insert into `portfolio_views`; appends the visitor's IANA time zone to `target`.
 - Tracked event types: `research_section_view`, `paper_link_click`, `bibtex_copy`, `paper_view`.
 
+### Contact details
+The location row shows only the area. **View full address** (`addressShown` in `ContactComponent`) adds the street address and the map link to the page, and hides them again. They are still in the public JavaScript and repo, so this keeps them out of sight, not secret.
+
 ### Contact form
 `ContactComponent.onSubmit()` sends to Supabase **and** Web3Forms (`api.web3forms.com/submit`) in parallel. It reports success if either succeeds; the form clears and a success state shows for 5 s. The email row copies the address to the clipboard and opens Gmail compose.
 

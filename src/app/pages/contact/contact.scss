@@ -153,6 +153,27 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+
+  &--wrap { white-space: normal; }
+}
+
+.channel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.channel-action {
+  padding: 0.35rem 0;
+  border: none;
+  background: none;
+  color: var(--hero-accent);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 .channel-arrow {

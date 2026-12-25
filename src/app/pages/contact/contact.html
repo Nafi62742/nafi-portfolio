@@ -25,7 +25,7 @@
           @for (info of contactInfo; track info) {
             @if (info.href) {
               <a [href]="info.href"
-                [target]="info.label === 'WhatsApp' || info.label === 'Location' ? '_blank' : '_self'"
+                [target]="info.label === 'WhatsApp' ? '_blank' : '_self'"
                 rel="noopener noreferrer"
                 (click)="info.label === 'Email' ? copyEmail(info.value, $event) : null"
                 class="channel-row channel-row--interactive">
@@ -50,6 +50,26 @@
               </div>
             }
           }
+
+          <!-- The full address and its map link are not on the page until asked for -->
+          <div class="channel-row">
+            <span class="channel-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </span>
+            <span class="channel-meta">
+              <span class="channel-label">{{ t.t('contact.location') }}</span>
+              <span class="channel-value channel-value--wrap" aria-live="polite">{{ addressShown() ? fullAddress : area }}</span>
+              <span class="channel-actions">
+                <button type="button" class="channel-action" [attr.aria-expanded]="addressShown()"
+                  (click)="addressShown.set(!addressShown())">
+                  {{ t.t(addressShown() ? 'contact.hide_address' : 'contact.view_address') }}
+                </button>
+                @if (addressShown()) {
+                  <a class="channel-action" [href]="mapLink" target="_blank" rel="noopener noreferrer">{{ t.t('contact.open_map') }}</a>
+                }
+              </span>
+            </span>
+          </div>
         </div>
 
         <div class="channels-socials">
