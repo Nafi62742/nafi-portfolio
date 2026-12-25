@@ -29,6 +29,7 @@ A new portfolio with the same structure and main features as this one, built wit
 | Screenshot slider and lightbox | Same, using the browser's `<dialog>` |
 | Scroll reveal, reading progress, scroll rail | Reveal and progress first. The rail is optional |
 | Starfield and hero tech sphere | One of them, in the last phase |
+| Location row with a **View full address** button | Same: the area first, the street address and map link on request |
 | Contact form (Supabase and Web3Forms) | Web3Forms only, with the email address as the fallback |
 | BibTeX copy and paper figures | Same |
 | Screenshot map made by `sync:assets` | Not needed: each project lists its own images |
@@ -61,7 +62,7 @@ new-portfolio/
     │   ├── project/[id].astro
     │   ├── publication/[id].astro
     │   └── 404.astro
-    ├── scripts/              ← theme.ts, reveal.ts, project-search.ts, gallery.ts, contact.ts
+    ├── scripts/              ← theme.ts, reveal.ts, project-search.ts, gallery.ts, contact.ts (form and address)
     └── styles/               ← global.scss and the partials copied from this repo
 ```
 
@@ -136,7 +137,7 @@ Each step ends with something that works.
 2. **Content.** Write the schemas and move all projects, papers, jobs, education and skills. *Done when* the build passes and the counts match the current site (21 projects, 3 papers).
 3. **Home page.** Build the eight sections with no scripts. *Done when* everything can be read with JavaScript turned off.
 4. **Detail pages.** Build the project and publication pages, the gallery and the 404 page. *Done when* every card opens a page and Back returns to its section.
-5. **Interactive parts.** Mobile menu, search and filter, contact form, copy buttons, scroll reveal. *Done when* a test message arrives and it all works with the keyboard.
+5. **Interactive parts.** Mobile menu, search and filter, contact form, **View full address**, copy buttons, scroll reveal. *Done when* a test message arrives and it all works with the keyboard.
 6. **Search and sharing.** Title, description and preview image for each page, JSON-LD, sitemap, robots.txt. *Done when* a shared project link shows its own title and image.
 7. **Deploy.** Connect the new repo to Vercel with its own address. A static Astro site needs no adapter.
 8. **Polish.** The starfield or the sphere, page transitions, and the scroll rail if it still seems useful.
@@ -169,7 +170,7 @@ Pick the empty template in the wizard.
 - **Images** in `public/` are not optimised. Put screenshots in `src/assets/` and show them with `<Image />` from `astro:assets`.
 - **Theme flash:** set `data-theme` with a small inline script in `<head>`, before the page draws. A normal Astro script runs too late.
 - **Contact form key:** the Web3Forms key is visible in the browser by design. Make a new one for the new site.
-- **Contact details:** the site is public. Show the city, not the street address, and decide whether the phone number is needed.
+- **Full address:** Astro writes everything in the markup into the HTML, so hiding it with CSS or `<details>` would still leave it in the page source for search engines. Show the area in the HTML, and let `scripts/contact.ts` add the street address and map link when **View full address** is clicked. It stays readable in the script file, so this keeps it out of sight, not secret. Never put it in the JSON-LD.
 - **Moving the address:** if the new site takes over `nafi-ahmed.vercel.app`, Workstation and Fly Away move away from it. Fly Away entries are saved per address, so use **Export** there first and **Import** at the new address.
 
 ## To decide before starting
