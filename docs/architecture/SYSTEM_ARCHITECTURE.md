@@ -5,7 +5,7 @@
 
 > [!IMPORTANT]
 > **Developer Work Rules:**
-> 1. **No Git Actions:** DO NOT run any Git commands (such as `git add`, `git commit`, `git push`, `git pull`). Staging, committing, and pushing/pulling must be managed manually by the user. Do not push, commit, or pull on GitHub.
+> 1. **One Branch per Task:** Branch from `dev`, commit there, then merge the branch into `dev` and push `dev`. Stage only the task's own files. Never merge into or push to `live` or `main`: the owner merges `dev` into `live`. Steps: [git-branch.md](../../.agents/workflows/git-branch.md). `CLAUDE.md` is a local, git-ignored file, so never commit it.
 > 2. **Do Not Build:** DO NOT run build commands (`npm run build` or `ng build`) during development unless explicitly requested or needed to check production bundle outputs.
 > 3. **Run Lint After Every Change:** ALWAYS run the linter (`npm run lint` or `ng lint`) after making any code or styling changes to ensure zero warnings or errors are introduced.
 > 4. **No Unnecessary Testing:** DO NOT test the project (e.g. running browser tests or launch tests) unless it is explicitly needed to debug a specific issue.
