@@ -166,6 +166,42 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* ── Typing animation (name, then role) ───────────────────────────── */
+.type-rest {
+  visibility: hidden;
+}
+
+/* Zero-width anchor: the bar is absolutely placed, so it never pushes letters */
+.type-caret {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0.06em;
+    bottom: 0.2em;
+    width: max(2px, 0.05em);
+    height: 0.95em;
+    border-radius: 1px;
+    background: var(--hero-accent);
+  }
+
+  /* Blink a few times once typing ends, then disappear */
+  &--done::after {
+    animation: caretBlink 0.9s step-end 4 forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+@keyframes caretBlink {
+  0%   { opacity: 1; }
+  50%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
 /* ── Pitch ────────────────────────────────────────────────────────── */
 .hero-pitch {
   margin: 0;

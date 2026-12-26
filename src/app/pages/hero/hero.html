@@ -7,8 +7,16 @@
     <div class="hero-content">
       <div class="hero-header-group">
         <p class="hero-greeting">{{ t.t("hero.greeting") }}</p>
-        <h1 class="hero-name">{{ t.t("hero.name") }}</h1>
-        <p class="hero-role-text">{{ t.t("hero.role") }}</p>
+        <!-- Typed out letter by letter. The untyped rest stays in the layout but hidden, so nothing shifts;
+             screen readers get the full text at once. Keep each typed line free of extra whitespace. -->
+        <h1 class="hero-name">
+          <span class="sr-only">{{ name }}</span>
+          <span aria-hidden="true">{{ name.slice(0, nameTyped()) }}@if (!isRoleActive()) {<span class="type-caret" [class.type-caret--done]="isTypingDone()"></span>}<span class="type-rest">{{ name.slice(nameTyped()) }}</span></span>
+        </h1>
+        <p class="hero-role-text">
+          <span class="sr-only">{{ role }}</span>
+          <span aria-hidden="true">{{ role.slice(0, roleTyped()) }}@if (isRoleActive()) {<span class="type-caret" [class.type-caret--done]="isTypingDone()"></span>}<span class="type-rest">{{ role.slice(roleTyped()) }}</span></span>
+        </p>
       </div>
 
       <p class="hero-pitch">
