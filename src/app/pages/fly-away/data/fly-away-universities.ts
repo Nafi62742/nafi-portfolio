@@ -1,10 +1,12 @@
 import { FlyAwayInfo, FlyAwayItem } from '@models/fly-away.models';
 import { entry, fact } from '@pages/fly-away/data/fly-away-builder';
+import { SWEDEN } from '@pages/fly-away/data/fly-away-sweden';
 
 /** When the facts were last checked, as an ISO timestamp. */
 const CHECKED_CANADA: string = '2026-12-21T00:00:00.000Z';
 const CHECKED_GERMANY: string = '2026-12-25T00:00:00.000Z';
 const CHECKED_AUSTRALIA: string = '2026-12-25T00:00:00.000Z';
+const CHECKED_SWEDEN: string = '2026-12-26T00:00:00.000Z';
 
 const IRCC: string = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada';
 const WINDSOR: string = 'https://www.uwindsor.ca';
@@ -17,6 +19,9 @@ const CURTIN_UNITS: string = 'https://handbook.curtin.edu.au/courses/course-pg-c
 const UOW: string = 'https://www.uow.edu.au';
 const UOW_COMPUTER_SCIENCE: string = `${UOW}/study/courses/master-of-computer-science/`;
 const UOW_HANDBOOK: string = 'https://courses.uow.edu.au/courses/2027/431';
+const ADMISSIONS_SWEDEN: string = 'https://www.universityadmissions.se/en';
+const ADMISSIONS_DATES: string = `${ADMISSIONS_SWEDEN}/key-dates-and-deadlines/autumn-semester-dates/`;
+const ADMISSIONS_FEE: string = `${ADMISSIONS_SWEDEN}/apply-to-masters/pay-your-application-fee-non-eueea-masters/`;
 
 /** Rules that are the same for every Canadian university. */
 const CANADA: Array<FlyAwayInfo> = [
@@ -91,7 +96,8 @@ export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
       fact('apply', 'Study plan form', 'Send it with transcripts, CV, two references and IELTS. The application fee is $125.', `${WINDSOR}/graduate-studies/sites/uwindsor.ca.graduate-studies/files/msc-study_plan-research_statement_feb.2022.pdf`),
       fact('timeline', '6 January 2027', 'Deadline of the Ontario Graduate Scholarship.', `${WINDSOR}/graduate-studies/620/ogs`),
       fact('timeline', '15 April 2027', 'Application deadline for Fall 2027.', `${WINDSOR}/graduate-studies/494/computer-science`),
-      fact('costs', 'Tuition', '$8,785 per term, or $26,355 for three terms. With living costs, a first year comes to about $52,600.', `${WINDSOR}/finance/fee-estimator`),
+      fact('costs', 'Tuition', '$8,785 per term, or $26,355 for three terms.', `${WINDSOR}/finance/fee-estimator`),
+      fact('costs', 'First year in all', 'About $52,600: $26,355 tuition, $2,800 other fees and $23,448 for living.', `${WINDSOR}/finance/fee-estimator`),
       fact('funding', 'Graduate Assistantship', '$6,183.80 per term for 140 hours of work. Offered by the school, not guaranteed.', `${WINDSOR}/graduate-studies/473/gas-and-tas`),
       fact('funding', 'Master\'s Research Entrance Award', '$7,500 with an 80% average, or 70% for Bangladesh as a guideline.', `${WINDSOR}/graduate-studies/456/scholarships-and-awards`),
       fact('funding', 'Ontario Graduate Scholarship', 'Up to $15,000 with 80% in each of the last two years.', `${WINDSOR}/graduate-studies/620/ogs`),
@@ -125,6 +131,7 @@ export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
       fact('study', 'What it is', '16 months, 10 courses with an internship or project. No supervisor is needed.', `${WINDSOR}/graduate-studies/305/applied-computing`),
       fact('timeline', '15 May 2027', 'Application deadline.', `${WINDSOR}/graduate-studies/305/applied-computing`),
       fact('costs', 'Tuition', '$10,600 per term for four terms, $42,400 in total.', `${WINDSOR}/graduate-studies/305/applied-computing`),
+      fact('costs', 'First year in all', 'About $58,050: $31,800 tuition for three terms, $2,800 other fees and $23,448 for living.', `${WINDSOR}/finance/fee-estimator`),
       fact('funding', 'Entrance award', 'None for this program.', `${WINDSOR}/graduate-studies/305/applied-computing`),
       ...WINDSOR_SHARED,
       ...CANADA
@@ -148,7 +155,8 @@ export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
       fact('apply', 'Supervisor', 'Required for admission.', MEMORIAL_RECRUITING),
       fact('timeline', '1 April 2027', 'Deadline to start in January 2028.', `${MEMORIAL}/computerscience/graduate-students/info-for-applicants/`),
       fact('timeline', 'Fall 2027', 'That deadline was 1 December 2026. Later applications are considered only with a supervisor\'s support.', `${MEMORIAL}/computerscience/graduate-students/info-for-applicants/`),
-      fact('costs', 'Tuition', '$1,611 per semester for six semesters, $9,666 in total. A year costs about $27,000 in all, by Memorial\'s 2025–26 estimate.', `${MEMORIAL}/finance/graduate-student-tuition-and-fees/`),
+      fact('costs', 'Tuition', '$1,611 per semester for six semesters, $9,666 in total.', `${MEMORIAL}/finance/graduate-student-tuition-and-fees/`),
+      fact('costs', 'First year in all', 'About $27,000 with tuition, fees and living, by Memorial\'s 2025–26 estimate.', `${MEMORIAL}/sgs/MinimumExpense.pdf`),
       fact('funding', 'Funding package', 'Considered automatically. It can include a fellowship of $4,000 to $12,000 a year, an assistantship of $3,000 to $6,000, and $3,000 to $15,000 a year from the supervisor.', `${MEMORIAL}/become/graduate/tuition-fees-and-funding/graduate-funding--scholarships/`),
       fact('professors', 'Kaiyang Liu', 'Cloud computing, distributed deep learning. Looking for MSc and PhD students.', MEMORIAL_RECRUITING),
       fact('professors', 'Karteek Popuri', 'Medical image analysis, computer vision. Advertises funded PhD places.', MEMORIAL_RECRUITING),
@@ -178,6 +186,7 @@ export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
       fact('study', 'Another option', 'The Master of Artificial Intelligence takes 16 months and costs about $29,948 in total.', `${MEMORIAL}/computerscience/graduate-students/graduate-programs/master-of-ai/`),
       fact('timeline', '15 March 2027', 'Deadline for Fall 2027, with fewer seats.', `${MEMORIAL}/computerscience/graduate-students/info-for-applicants/`),
       fact('costs', 'Tuition', '$2,600 per semester, $15,600 in total.', `${MEMORIAL}/finance/graduate-student-tuition-and-fees/`),
+      fact('costs', 'First year in all', 'About $30,000: $7,800 tuition for three semesters, plus about $22,200 for fees and living, worked out from Memorial\'s 2025–26 estimate for the thesis route.', `${MEMORIAL}/sgs/MinimumExpense.pdf`),
       fact('funding', 'Funding', 'None for the course route.', `${MEMORIAL}/computerscience/graduate-students/graduate-programs/msc-course-route/`),
       ...MEMORIAL_SHARED,
       ...CANADA
@@ -209,6 +218,7 @@ export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
       fact('timeline', '1 October 2027', 'The semester starts. Lectures begin in the second week of October.', `${HILDESHEIM}/index_en.html`),
       fact('costs', 'Fees', 'No tuition fees. The semester fee is €439.85.', `${HILDESHEIM}/index_en.html`),
       fact('costs', 'Living', 'About €1,000 a month.', `${HILDESHEIM}/faq_en.html`),
+      fact('costs', 'First year in all', 'About €12,880: two semester fees and 12 months of living.', `${HILDESHEIM}/faq_en.html`),
       fact('funding', 'From the university', 'No scholarships or teaching assistant posts are offered at the moment.', `${HILDESHEIM}/faq_en.html`),
       fact('professors', 'Lars Schmidt-Thieme', 'Director of the program.', 'https://www.ismll.uni-hildesheim.de/personen/index_en.html'),
       fact('professors', 'Tom Hanika', 'Professor at the Information Systems and Machine Learning Lab.', 'https://www.ismll.uni-hildesheim.de/personen/index_en.html'),
@@ -240,6 +250,7 @@ export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
       fact('timeline', '10 May 2027', 'Deadline for Semester 2 for applicants from Curtin\'s 10-week list, which includes Bangladesh. Other countries have until 21 June. Both are counted back from the start date.', `${CURTIN}/study/applying/application-deadlines/?segment=int`),
       fact('timeline', '19 July 2027', 'Semester 2 starts. Orientation is the week before.', `${CURTIN}/students/essentials/academic-calendar/`),
       fact('costs', 'Tuition', 'A$42,980 for the first year and A$85,960 in total (2027, indicative). Fees may rise each year.', `${CURTIN_COMPUTING}?segment=int`),
+      fact('costs', 'First year in all', 'About A$72,690: A$42,980 tuition and A$29,710 for living, the visa figure. Health cover and flights are extra. A 20% Global Merit Scholarship would save A$8,596.', `${CURTIN_COMPUTING}?segment=int`),
       fact('costs', 'First week', 'Curtin suggests at least A$800 on arrival and another A$2,500 for the bond and two weeks\' rent.', `${CURTIN}/study/campus-life/living-australia/budget-planning/`),
       fact('funding', 'Global Merit Scholarship', '20% off tuition for the whole course, for distinction-level grades. Open until 1 October 2027.', 'https://scholarships.curtin.edu.au/Scholarship/?id=7986'),
       fact('funding', 'Global Future Leaders Scholarship', 'A$10,000 off tuition, for credit-level grades. Open until 1 October 2027.', 'https://scholarships.curtin.edu.au/Scholarship/?id=7987'),
@@ -275,6 +286,7 @@ export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
       fact('timeline', 'By 26 March 2027', 'No fixed deadline was found for international students. The university recommends applying at least 4 months before the session, which gives this date.', `${UOW}/study/international/apply/`),
       fact('timeline', '26 July 2027', 'Spring session starts. The Autumn session starts on 1 March 2027.', UOW_COMPUTER_SCIENCE),
       fact('costs', 'Tuition', 'A$22,728 per session and A$90,912 in total (2027, indicative). Fees are reviewed each year.', UOW_COMPUTER_SCIENCE),
+      fact('costs', 'First year in all', 'About A$75,170: A$45,456 tuition for two sessions and A$29,710 for living, the visa figure. Health cover and flights are extra. The 20% Country Scholarship would save A$9,091.', UOW_COMPUTER_SCIENCE),
       fact('funding', 'Country Scholarship', '20% off tuition for the whole course. Bangladesh is on the list, and it is given automatically with an offer.', `${UOW}/study/scholarships/international/country-scholarship/`),
       fact('funding', 'Postgraduate Academic Excellence Scholarship', '30% off tuition for an average of 85% or equivalent. It cannot be combined with another discount.', `${UOW}/study/scholarships/international/postgraduate-academic-excellence-scholarship/`),
       fact('funding', 'Future Leaders Scholarship', '100% off tuition, with limited places. Applications were closed in December 2026.', `${UOW}/study/scholarships/international/uow-future-leaders-scholarship/`),
@@ -286,6 +298,35 @@ export const FLY_AWAY_UNIVERSITIES: ReadonlyArray<FlyAwayItem> = [
       fact('professors', 'Joonsang Baek', 'Cryptography, data and network security.', 'https://scholars.uow.edu.au/joonsang-baek'),
       fact('living', 'On campus', 'About A$315 to A$578 a week in 2027, plus a A$35 application fee and other one-off fees.', `${UOW}/study/accommodation/live-on-campus/fees/`),
       ...AUSTRALIA
+    ]
+  }),
+  entry({
+    id: 'sweden-masters-application',
+    kind: 'application',
+    name: 'Master\'s programs in Sweden (one application)',
+    organisation: 'University Admissions',
+    country: 'Sweden',
+    intake: 'Autumn 2027',
+    opensOn: '2026-10-16',
+    deadline: '2027-01-15',
+    amount: 'SEK 900 to apply; tuition differs by program',
+    link: `${ADMISSIONS_SWEDEN}/`,
+    updatedAt: CHECKED_SWEDEN,
+    documents: ['Choose up to 4 programs from the SI list', 'Apply by 15 January', 'Pay SEK 900 by 1 February', 'Bachelor\'s certificate and transcript', 'English test result', 'Passport'],
+    info: [
+      fact('study', 'What it is', 'One online application covers every Swedish university. You must do this first to be able to get the SI scholarship.', `${ADMISSIONS_SWEDEN}/`),
+      ...SWEDEN.programs,
+      fact('apply', 'Number of programs', 'Up to 4, in order of preference. A guide to the SI scholarship says so; confirm it in the application.', `${ADMISSIONS_SWEDEN}/`),
+      fact('apply', 'Requirements', 'Each program sets its own entry and English requirements, so read its page.', `${ADMISSIONS_SWEDEN}/`),
+      fact('timeline', '15 January 2027', 'Applications close.', ADMISSIONS_DATES),
+      fact('timeline', '1 February 2027', 'Last day for the documents and the fee to arrive.', ADMISSIONS_DATES),
+      fact('timeline', '1 April 2027', 'Results.', ADMISSIONS_DATES),
+      fact('timeline', 'If you miss it', 'A second round runs from 15 March to 15 April 2027 for some programs, but it is too late for the SI scholarship.', ADMISSIONS_DATES),
+      fact('costs', 'Application fee', 'SEK 900 for applicants from outside the EU. It cannot be waived.', ADMISSIONS_FEE),
+      fact('costs', 'Tuition', 'Set by each program and shown on its page. The SI scholarship pays all of it.', `${ADMISSIONS_SWEDEN}/`),
+      fact('costs', 'First year in all', 'At least SEK 127,872 for 12 months of living, by the 2026 permit rule, plus the tuition of the program.', SWEDEN.permitLink),
+      fact('funding', 'SI scholarship', 'Tuition, SEK 12,000 a month and a travel grant. See the Scholarships tab.', SWEDEN.scholarshipLink),
+      ...SWEDEN.moving
     ]
   })
 ];

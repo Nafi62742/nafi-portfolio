@@ -331,6 +331,8 @@ export interface TranslationSchema {
     amount_scholarship:       string;
     amount_professor:         string;
     amount_migration:         string;
+    in_taka:                  string;
+    taka_note:                string;
     link:                     string;
     status:                   string;
     status_researching:       string;
@@ -738,6 +740,8 @@ export const EN: TranslationSchema = {
     amount_scholarship:       'Award',
     amount_professor:         'Funding',
     amount_migration:         'Fees',
+    in_taka:                  'In taka',
+    taka_note:                'Taka amounts use the Bangladesh Bank rates of {date}. Your bank\'s rate will differ a little.',
     link:                     'Link',
     status:                   'Status',
     status_researching:       'Researching',

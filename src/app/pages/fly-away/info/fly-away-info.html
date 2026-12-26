@@ -70,6 +70,9 @@
         <h3>{{ info.title }}</h3>
         @if (info.text) {
           <p>{{ info.text }}</p>
+          @if (taka(info.text); as amounts) {
+            <p class="fly-taka">{{ amounts }}</p>
+          }
         }
         @if (info.link) {
           <a [href]="info.link" target="_blank" rel="noopener noreferrer"
@@ -107,6 +110,9 @@
       <li class="fly-empty">{{ t.t('fly_away.no_info') }}</li>
     }
   </ul>
+  @if (takaNote(); as note) {
+    <p class="fly-taka-note">{{ note }} <a [href]="takaLink" target="_blank" rel="noopener noreferrer">{{ siteName(takaLink) }} ↗</a></p>
+  }
 } @else {
   <p class="fly-empty">{{ t.t('fly_away.not_found') }}</p>
 }

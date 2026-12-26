@@ -11,6 +11,7 @@ import {
   FlyAwayItem,
   FlyAwaySection
 } from '@models/fly-away.models';
+import { TAKA_RATES_DATE, TAKA_RATES_LINK, takaAmounts } from '@pages/fly-away/data/fly-away-taka';
 import { FlyAwayDueComponent } from '@pages/fly-away/due/fly-away-due';
 import { FlyAwayService } from '@services/fly-away.service';
 import { TranslateService } from '@services/translate.service';
@@ -53,7 +54,8 @@ export class FlyAwayInfoComponent {
       ['opens_on', item.opensOn && formatIsoDate(item.opensOn)],
       ['country', item.country],
       ['intake', item.intake],
-      ['amount_' + item.kind, item.amount]
+      ['amount_' + item.kind, item.amount],
+      ['in_taka', takaAmounts(item.amount, item.country)]
     ];
     return fields.flatMap(([key, value]: [string, string | null]) =>
       value ? [{ label: this.t.t('fly_away.' + key), value }] : []);
@@ -86,6 +88,18 @@ export class FlyAwayInfoComponent {
   /** Content of the open section. */
   public readonly entries = computed<Array<FlyAwayInfo>>(() =>
     this.item()?.info.filter((info: FlyAwayInfo) => info.section === this.section()) ?? []);
+
+  /** Says which day's rates the taka amounts use, or null when the entry has none. */
+  public readonly takaNote = computed<string | null>(() => {
+    const item: FlyAwayItem | undefined = this.item();
+    const texts: Array<string | null> = item ? [item.amount, ...item.info.map((info: FlyAwayInfo) => info.text)] : [];
+    return texts.some((text: string | null) => takaAmounts(text, item?.country ?? null))
+      ? this.t.t('fly_away.taka_note').replace('{date}', formatIsoDate(TAKA_RATES_DATE))
+      : null;
+  });
+
+  /** Page the exchange rates come from. */
+  public readonly takaLink: string = TAKA_RATES_LINK;
 
   /** The text copied last, so its button can say so. */
   public readonly copied = signal<string | null>(null);
@@ -123,6 +137,16 @@ export class FlyAwayInfoComponent {
       this.copied.set(null);
       this.message.set(this.t.t('fly_away.copy_failed'));
     }
+  }
+
+  /**
+   * Converts the amounts in a fact to taka.
+   *
+   * @param text - Text of the fact
+   * @returns The amounts in taka, or null when it has none
+   */
+  public taka(text: string): string | null {
+    return takaAmounts(text, this.item()?.country ?? null);
   }
 
   /**

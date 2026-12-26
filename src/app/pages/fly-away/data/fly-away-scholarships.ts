@@ -1,8 +1,10 @@
 import { FlyAwayInfo, FlyAwayItem } from '@models/fly-away.models';
 import { entry, fact } from '@pages/fly-away/data/fly-away-builder';
+import { SWEDEN } from '@pages/fly-away/data/fly-away-sweden';
 
 /** When the facts were last checked, as an ISO timestamp. */
 const CHECKED: string = '2026-12-25T00:00:00.000Z';
+const CHECKED_SWEDEN: string = '2026-12-26T00:00:00.000Z';
 
 const WINDSOR: string = 'https://www.uwindsor.ca/graduate-studies';
 const VECTOR: string = 'https://vectorinstitute.ai/information-for-prospective-students/';
@@ -18,6 +20,10 @@ const CURTIN_RTP: string = 'https://www.curtin.edu.au/study/scholarships/researc
 const UOW: string = 'https://www.uow.edu.au/study/scholarships/international';
 const UOW_IPTA: string = 'https://www.uow.edu.au/research/graduate-research/scholarships/items/-international-postgraduate-tuition-awards-ipta.php';
 
+const SI_SUMMARY: string = 'https://www.opportunitiesforafricans.com/swedish-institute-scholarships-2027-for-global-professionals-for-masters-level-studies-in-sweden/';
+const SI_GUIDE: string = 'https://opportunitiesforyouth.org/2026/10/21/swedish-institute-si-scholarship-2026-for-global-professionals-fully-funded-masters-in-sweden/';
+const ADMISSIONS_DATES: string = 'https://www.universityadmissions.se/en/key-dates-and-deadlines/autumn-semester-dates/';
+
 /** Rules for studying in the USA. */
 const USA: Array<FlyAwayInfo> = [
   fact('visa', 'Bangladesh', 'Visa bonds are reported for visitor visas (B-1/B-2), not for student visas. US entry rules changed several times in 2026, so check the embassy page before you pay any fee.', 'https://bd.usembassy.gov/'),
@@ -26,7 +32,7 @@ const USA: Array<FlyAwayInfo> = [
   fact('careers', 'STEM extension', '24 more months for a listed STEM degree, with an employer that uses E-Verify.', 'https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students')
 ];
 
-/** Built-in scholarships and other funding in Canada, the USA and Australia. */
+/** Built-in scholarships and other funding in Canada, the USA, Australia and Sweden. */
 export const FLY_AWAY_SCHOLARSHIPS: ReadonlyArray<FlyAwayItem> = [
   entry({
     id: 'scholarship-ontario-graduate',
@@ -333,6 +339,49 @@ export const FLY_AWAY_SCHOLARSHIPS: ReadonlyArray<FlyAwayItem> = [
       fact('apply', 'How to apply', 'The supervisor sends the form, so agree on it with them first.', UOW_IPTA),
       fact('timeline', 'International research scholarships', 'Applications close in May of the year before you start.', 'https://www.uow.edu.au/study/international/apply/'),
       fact('funding', 'Value', 'Tuition for up to 4 years of a PhD or 2 years of a Master of Philosophy.', UOW_IPTA)
+    ]
+  }),
+  entry({
+    id: 'scholarship-si-global-professionals',
+    kind: 'scholarship',
+    name: 'SI Scholarship for Global Professionals',
+    organisation: 'Swedish Institute',
+    country: 'Sweden',
+    intake: 'Autumn 2027',
+    opensOn: '2027-02-08',
+    deadline: '2027-02-24',
+    amount: 'Full tuition, SEK 12,000 a month and SEK 15,000 for travel',
+    link: SWEDEN.scholarshipLink,
+    updatedAt: CHECKED_SWEDEN,
+    documents: [
+      'Apply for the master\'s by 15 January',
+      'Pay the SEK 900 application fee by 1 February',
+      'Count your work hours (3,000 needed)',
+      'CV on the SI form',
+      'Proof of work and leadership on the SI form, signed and stamped',
+      'Two references on the SI form, signed and stamped',
+      'Passport copy',
+      'Motivation'
+    ],
+    info: [
+      fact('study', 'Who can get it', 'Citizens of 34 countries, Bangladesh included, who have work and leadership experience.', SI_SUMMARY),
+      fact('study', 'Do this first', 'Apply for the master\'s itself by 15 January 2027. Without that application you cannot get the scholarship. It has its own entry in the Applications tab.', SI_SUMMARY),
+      fact('study', 'Check on the official page', 'The Swedish Institute\'s site could not be read for this research. The rules here come from scholarship sites that quote it, so confirm them there.', SWEDEN.scholarshipLink),
+      ...SWEDEN.programs,
+      fact('apply', 'Work experience', '3,000 hours before February 2027, from at most 3 employers. Full-time, part-time, freelance and your own business are reported to count.', SI_GUIDE),
+      fact('apply', 'Leadership', 'Show it from a job, a business or voluntary work. No number of hours is set.', SI_SUMMARY),
+      fact('apply', 'Who is excluded', 'Reported: people who study at or have a degree from a Swedish university, have lived in Sweden for 2 years or more, or already had an SI scholarship there.', SI_GUIDE),
+      fact('apply', 'Documents', 'CV (up to 3 pages), proof of work and leadership, two references, a passport copy and a motivation. Use the Swedish Institute\'s own forms, and have the proof and references signed and stamped.', SI_GUIDE),
+      fact('timeline', '15 January 2027', 'Last day to apply for the master\'s at University Admissions.', ADMISSIONS_DATES),
+      fact('timeline', '1 February 2027', 'Last day for the SEK 900 fee and the documents.', ADMISSIONS_DATES),
+      fact('timeline', '8 to 24 February 2027', 'The scholarship application is open. It closes at 14:59 Swedish time, 19:59 in Bangladesh.', SI_SUMMARY),
+      fact('timeline', '1 April 2027', 'Master\'s admission results.', ADMISSIONS_DATES),
+      fact('timeline', '22 April 2027', 'Scholarship results.', SI_SUMMARY),
+      fact('funding', 'Tuition', 'Paid in full, straight to the university.', SI_SUMMARY),
+      fact('funding', 'Living', 'SEK 12,000 a month, or SEK 144,000 for 12 months.', SI_SUMMARY),
+      fact('funding', 'Travel', 'SEK 15,000, once.', SI_SUMMARY),
+      fact('funding', 'Not covered', 'The SEK 900 application fee and anything for family. Insurance is reported as not included, so ask the university.', SI_SUMMARY),
+      ...SWEDEN.moving
     ]
   })
 ];
