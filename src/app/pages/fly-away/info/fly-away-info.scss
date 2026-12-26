@@ -37,6 +37,7 @@
   dd {
     margin: 0.1rem 0 0;
     font-size: 0.9rem;
+    white-space: pre-line;
     overflow-wrap: anywhere;
   }
 }
@@ -99,6 +100,14 @@
 }
 
 /* ── Research ── */
+.fly-taka-note {
+  margin: 1rem 0.5rem 0;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+
+  a { color: inherit; }
+}
+
 .fly-sections {
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
@@ -172,6 +181,8 @@
     /* Keeps the line breaks of the imported text */
     white-space: pre-line;
   }
+
+  .fly-taka { color: var(--text-primary); }
 
   a {
     display: inline-block;

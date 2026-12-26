@@ -40,6 +40,7 @@ University B · Canada                     Researching
 | Moving | Study permit, Housing |
 | Work | Part-time jobs, Careers |
 
+- Amounts in other currencies also show in taka, at fixed Bangladesh Bank rates with their date.
 - **Emails** holds draft emails with buttons that copy the address, the subject or the text. Nothing is sent from the page.
 
 ### Fields
